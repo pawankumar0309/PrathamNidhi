@@ -13,7 +13,7 @@ Follow these rules strictly on every task in `d:\ParthamNidhi`:
 
 3. **Security, Privacy & Git Hygiene**
    - **Zero Data Tracking / 100% Offline-First:** Zero telemetry, zero analytics, zero cloud storage, and zero third-party tracking SDKs.
-   - **Vault & IPC Security:** No exposed `.mdf`/`.db` files (`.hdbx` hardware-bound TDE vault only); Local IPC only (zero open localhost HTTP ports); enforce Auto-Midnight Day-Lock, field-level role isolation, and append-only audit logs.
+   - **Vault & IPC Security:** No exposed `.mdf`/`.db` files (`.hdbx` hardware-bound TDE vault only); enforce 4-environment `.hdbx` isolation (`Development`, `Testing`, `Staging`, `Production`); Local IPC only (zero open localhost HTTP ports); enforce Auto-Midnight Day-Lock, field-level role isolation, and append-only audit logs.
    - **NEVER** stage, commit, or push `docs/private/`, `.env`, secrets, or `Recovery_Key.txt` test artifacts.
 
 4. **Plan-First & Mandatory Verification Gate**

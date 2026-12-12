@@ -38,3 +38,12 @@ public enum AppErrorCode
     ClockTampering,
     BackupPending
 }
+
+/// <summary>Isolated runtime environments so DEV/TEST/STAGING never touch PROD data.</summary>
+public enum AppEnvironment
+{
+    Development,
+    Testing,
+    Staging,
+    Production
+}

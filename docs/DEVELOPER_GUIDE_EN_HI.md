@@ -21,6 +21,11 @@
 2. **Input Validation:** Never trust raw UI/voice input—validate strings, `yyyy-MM-dd` dates, and non-negative amounts in `Application`.
 3. **Zero Cloud / Zero Tracking:** Never add analytics, telemetry, or HTTP localhost endpoints.
 4. **Upgrade `.NET 10` → `.NET 11`:** Edit **only 1 line** (`<BaseTargetFramework>`) in `windows/Directory.Build.props`.
+5. **4-Environment `.hdbx` Isolation:** Never mix environments (`AppEnvironmentPaths.GetDatabasePath`):
+   * `Development`: `%LocalAppData%\PrathamNidhi\dev\prathamnidhi_dev.hdbx`
+   * `Testing`: `%Temp%\prathamnidhi_test_<id>\prathamnidhi_test.hdbx` (auto-deleted)
+   * `Staging` (Pre-Prod UAT): `%LocalAppData%\PrathamNidhi\staging\prathamnidhi_staging.hdbx`
+   * `Production` (Real User): `%LocalAppData%\PrathamNidhi\prod\prathamnidhi.hdbx`
 
 ### 3. Daily Developer Commands (PowerShell)
 ```powershell

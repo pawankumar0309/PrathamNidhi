@@ -17,6 +17,7 @@ Detailed standards live in [`code-guidelines-main/`](./code-guidelines-main/READ
 ## 3. Security, Privacy & Vault Rules (`PrathamNidhi`)
 - **Zero Data Tracking:** Strictly zero telemetry, zero analytics, zero third-party tracking SDKs, and zero cloud storage.
 - **No Exposed `.mdf` / `.db`:** All data resides in the hardware-bound `.hdbx` vault with TDE, field-level role isolation (hide purchase rates & profit dashboards from Staff), and append-only audit logs.
+- **4-Environment DB Isolation (`DEV` / `TEST` / `STAGING` / `PROD`):** Keep separate `.hdbx` paths per environment (`dev\prathamnidhi_dev.hdbx`, `%Temp%\prathamnidhi_test_*`, `staging\prathamnidhi_staging.hdbx`, `prod\prathamnidhi.hdbx`) so development, testing, and pre-prod UAT (`Staging`) never touch real user `Production` data.
 - **Local IPC Only:** Use Windows Named Pipes / Android Binder (`LocalSocket`) — zero open localhost HTTP ports.
 - **No Back-Dating:** Enforce Auto-Midnight Day-Lock (`11:59 PM`), soft-delete (`IsActive = 0`), and current-date-only `Adjustment / Wapsi` entries.
 

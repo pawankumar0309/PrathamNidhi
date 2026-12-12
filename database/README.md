@@ -5,6 +5,7 @@ This folder documents the complete **SQLCipher (AES-256)** database schema, inde
 - **Total Tables:** `10` core business tables (`AppUser` → `SyncQueue`) + `1` `SchemaInfo` version table.
 - **No `Stock` Table in v1.0:** By design, v1.0 stores clean `Bill` and `BillItem` records without strict stock-blocking.
 - **Future-Proof:** Code in `PrathamNidhi.Core` / `PrathamNidhi.Application` depends only on interfaces, so changing the DB engine only touches `PrathamNidhi.Infrastructure`.
+- **4-Environment Isolation (`AppEnvironmentPaths`):** `Development` (`dev/`), `Testing` (`%Temp%`), `Staging` (`staging/` for UAT), and `Production` (`prod/` for real users) always use separate `.hdbx` files.
 
 ## Hinglish Overview (Aasaan Bhasha Mein)
 Is folder mein `prathamnidhi.hdbx` database ke saare **10 tables**, **indexes**, aur **queries** ek jagah rakhe gaye hain taaki koi bhi developer dekh kar samajh sake ki kaunse table mein kya data hai aur kaunsi query chal rahi hai.
