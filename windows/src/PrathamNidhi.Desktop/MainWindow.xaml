@@ -34,7 +34,7 @@
 
     <!-- Public Security & Zero-Data-Tracking Trust Bar -->
     <UniformGrid Grid.Row="1" Columns="3" Margin="0,14,0,14">
-      <Border Background="{StaticResource SuccessLightBrush}" BorderBrush="#A5D6A7" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,6,0">
+      <Border Background="{StaticResource SuccessLightBrush}" BorderBrush="{StaticResource SuccessBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,6,0">
         <TextBlock Text="✓ Zero Data Tracking • No Cloud / No Server" FontWeight="SemiBold" FontSize="12"
                    Foreground="{StaticResource SuccessDarkBrush}" HorizontalAlignment="Center" />
       </Border>

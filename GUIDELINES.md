@@ -10,7 +10,12 @@ Detailed standards live in [`code-guidelines-main/`](./code-guidelines-main/READ
 - **Readable File & Function Size:** Keep UI screen/component files **<= 150 lines** (sub-components ideally **50–120 lines**) and pure helpers/functions **<= 15–20 lines** (braces/blank lines excluded). Extract state/side-effects into hooks/view-models and UI sections into `presentation/features/<module>/`.
 
 ## 2. Bilingual, Offline-First & Accessibility Rules
-- All user-facing strings, popups (`MessageBox`), labels, and error messages must live in central localization JSON (`i18n/en.json`, `i18n/hi.json`, etc.) via `IAppTextService` — **never hardcode UI/message strings inside `.cs` or code-behind**.
+- **Single Source of Truth (Zero Hardcoding):** Change once, update everywhere:
+  - **Messages / Labels / Errors:** `i18n/*.json` via `IAppTextService` (never hardcode in `.cs`).
+  - **Colors / Theme:** `Theme/ThemeTokens.xaml` (never hardcode `#HEX` in views).
+  - **`.NET` Version:** `windows/Directory.Build.props`.
+  - **DB Paths / Env:** `AppEnvironmentPaths.cs`.
+  - **Schema & Queries:** `SchemaSql.cs` synced with `database/`.
 - Core billing, voice entry, `.hdbx` storage, and printing must work **100% offline** with zero network dependency.
 - Handle async operations safely with `try / catch / finally` so loading states never get stuck, and surface the 7 defined offline error states (`NO_CONNECTIVITY`, `SYNC_FAILED`, `CONFLICT_DETECTED`, `VAULT_LOCKED`, `PIN_FAILED`, `CLOCK_TAMPERING`, `BACKUP_PENDING`) consistently.
 

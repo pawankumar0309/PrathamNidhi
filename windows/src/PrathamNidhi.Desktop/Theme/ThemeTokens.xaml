@@ -11,6 +11,7 @@
 
   <Color x:Key="SuccessDarkColor">#2E7D32</Color>
   <Color x:Key="SuccessLightColor">#E8F5E9</Color>
+  <Color x:Key="SuccessBorderColor">#A5D6A7</Color>
   <Color x:Key="DangerDarkColor">#EF4444</Color>
   <Color x:Key="DangerLightColor">#FEF2E2</Color>
 
@@ -30,6 +31,7 @@
   <SolidColorBrush x:Key="BrandTilakBrush" Color="{StaticResource BrandTilakColor}" />
   <SolidColorBrush x:Key="SuccessDarkBrush" Color="{StaticResource SuccessDarkColor}" />
   <SolidColorBrush x:Key="SuccessLightBrush" Color="{StaticResource SuccessLightColor}" />
+  <SolidColorBrush x:Key="SuccessBorderBrush" Color="{StaticResource SuccessBorderColor}" />
   <SolidColorBrush x:Key="AppBgBrush" Color="{StaticResource AppBgColor}" />
   <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
   <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}" />
