@@ -24,9 +24,12 @@
   <SolidColorBrush x:Key="BrandPrimaryBrush" Color="{StaticResource BrandPrimaryColor}" />
   <SolidColorBrush x:Key="BrandPrimaryDarkBrush" Color="{StaticResource BrandPrimaryDarkColor}" />
   <SolidColorBrush x:Key="BrandPrimaryLightBrush" Color="{StaticResource BrandPrimaryLightColor}" />
+  <SolidColorBrush x:Key="BrandPrimarySubtleBrush" Color="{StaticResource BrandPrimarySubtleColor}" />
+  <SolidColorBrush x:Key="BrandPrimaryBorderBrush" Color="{StaticResource BrandPrimaryBorderColor}" />
   <SolidColorBrush x:Key="BrandGoldBrush" Color="{StaticResource BrandGoldColor}" />
   <SolidColorBrush x:Key="BrandTilakBrush" Color="{StaticResource BrandTilakColor}" />
   <SolidColorBrush x:Key="SuccessDarkBrush" Color="{StaticResource SuccessDarkColor}" />
+  <SolidColorBrush x:Key="SuccessLightBrush" Color="{StaticResource SuccessLightColor}" />
   <SolidColorBrush x:Key="AppBgBrush" Color="{StaticResource AppBgColor}" />
   <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
   <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}" />
