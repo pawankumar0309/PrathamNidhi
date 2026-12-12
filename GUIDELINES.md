@@ -29,4 +29,4 @@ Detailed standards live in [`code-guidelines-main/`](./code-guidelines-main/READ
   - Update `database/` whenever tables or queries change (`README.md`, `Tables/*.sql`, `Queries/*.sql`).
   - Update `docs/DEVELOPER_GUIDE_EN_HI.md` (English + Hinglish) when dev setup or architecture changes.
   - Update `docs/user-manual/USER_MANUAL_EN_HI.md` (English + Hinglish) with **real UI screenshots** (`docs/user-manual/screenshots/*.png`) and a **Self-Check Checklist** for every new feature.
-  - Update `docs/qa/PrathamNidhi_QA_Tracker.csv` and `MODULE_STATUS.md` after every phase, work on `feature/<kebab-case>` branches, and merge/push to `main` only after all tests + UI screenshot smoke pass and the user confirms.
+  - **NEVER commit directly on `main`:** Always work on `feature/<kebab-case>` or `bugfix/<kebab-case>` branches first, update `docs/qa/PrathamNidhi_QA_Tracker.csv` and `MODULE_STATUS.md` after every phase, and merge/push to `main` **ONLY after explicit user confirmation**.

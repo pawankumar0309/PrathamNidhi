@@ -23,7 +23,7 @@ Follow these rules strictly on every task in `d:\ParthamNidhi`:
    - **Tracker, User Manual (EN+Hinglish + Screenshots), DB Project & `main` Push Gate:**
      - Keep `database/` (`Tables/*.sql`, `Queries/*.sql`, `README.md`) in sync with `.hdbx` schema changes.
      - Keep `docs/DEVELOPER_GUIDE_EN_HI.md` and `docs/user-manual/USER_MANUAL_EN_HI.md` (with real screenshots in `docs/user-manual/screenshots/` and a Self-Check Checklist) updated for every feature.
-     - Work on `feature/<kebab-case>` branches, update `docs/qa/PrathamNidhi_QA_Tracker.csv` and `MODULE_STATUS.md` after every phase, and ask for user confirmation before merging/pushing to `main`.
+     - **NEVER commit directly on `main`:** Always work on `feature/<kebab-case>` or `bugfix/<kebab-case>` branches first, update `docs/qa/PrathamNidhi_QA_Tracker.csv` and `MODULE_STATUS.md`, and ask for explicit user confirmation before merging/pushing to `main`.
 
 5. **Communication**
    - Reply concisely in clear Hinglish with clickable `file://` links for referenced files.
