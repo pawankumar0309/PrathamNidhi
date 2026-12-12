@@ -9,13 +9,15 @@ public sealed class AppTextServiceTests
     public void Get_ReturnsEnglishAndHindiFromCentralJsonWithFallback()
     {
         JsonAppTextService text = new("en");
-        Assert.Contains("Phase 6A Foundation Ready", text.Get("phase6a.ready_body"));
+        Assert.Contains("Everything is set up and ready", text.Get("phase6a.ready_body"));
+        Assert.Equal("Get Started", text.Get("cta.get_started"));
 
         text.SetLocale("hi");
-        Assert.Contains("Phase 6A तैयार है", text.Get("phase6a.ready_body"));
+        Assert.Contains("सब कुछ तैयार है", text.Get("phase6a.ready_body"));
+        Assert.Equal("शुरू करें", text.Get("cta.get_started"));
 
         // Unknown locale falls back safely to English
         text.SetLocale("unknown");
-        Assert.Contains("Phase 6A Foundation Ready", text.Get("phase6a.ready_body"));
+        Assert.Contains("Everything is set up and ready", text.Get("phase6a.ready_body"));
     }
 }
