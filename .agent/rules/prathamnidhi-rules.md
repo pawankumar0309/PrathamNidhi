@@ -20,7 +20,10 @@ Follow these rules strictly on every task in `d:\ParthamNidhi`:
    - **Plan First & Confirm:** For every task, read `GUIDELINES.md`, `MODULE_STATUS.md`, and this rules file first, share a concise plan, and wait for user confirmation before editing code.
    - **Input Validation & UI Screenshot Smoke:** Always include negative input validation tests, and verify the Desktop UI launches cleanly with a screenshot check (cleaning up temp files automatically).
    - **Verify Before Done:** Run `dotnet build --configuration Release` (0 warnings), `dotnet test --configuration Release` (100% unit + smoke pass), and `dotnet list package --vulnerable` (0 vulnerabilities) before reporting completion.
-   - **Tracker, Branch & `main` Push Gate:** Work on `feature/<kebab-case>` branches, update `docs/qa/PrathamNidhi_QA_Tracker.csv` and `MODULE_STATUS.md` after every phase, and ask for user confirmation before merging/pushing to `main`.
+   - **Tracker, User Manual (EN+Hinglish + Screenshots), DB Project & `main` Push Gate:**
+     - Keep `database/` (`Tables/*.sql`, `Queries/*.sql`, `README.md`) in sync with `.hdbx` schema changes.
+     - Keep `docs/DEVELOPER_GUIDE_EN_HI.md` and `docs/user-manual/USER_MANUAL_EN_HI.md` (with real screenshots in `docs/user-manual/screenshots/` and a Self-Check Checklist) updated for every feature.
+     - Work on `feature/<kebab-case>` branches, update `docs/qa/PrathamNidhi_QA_Tracker.csv` and `MODULE_STATUS.md` after every phase, and ask for user confirmation before merging/pushing to `main`.
 
 5. **Communication**
    - Reply concisely in clear Hinglish with clickable `file://` links for referenced files.

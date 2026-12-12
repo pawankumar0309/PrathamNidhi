@@ -24,4 +24,8 @@ Detailed standards live in [`code-guidelines-main/`](./code-guidelines-main/READ
 - **Plan First & Confirm:** Read `GUIDELINES.md`, `MODULE_STATUS.md`, and `.agent/rules/prathamnidhi-rules.md` before starting any task, inspect relevant `Document/` specs, propose a concise plan, and wait for user confirmation before editing code.
 - **Input Validation & Negative Tests:** Validate all user/voice/API inputs (non-empty strings, valid `yyyy-MM-dd` dates, non-negative amounts, positive quantities) and include negative unit tests.
 - **Verify Before Done + UI Screenshot Smoke:** Run `dotnet build --configuration Release` (0 warnings), `dotnet test --configuration Release` (100% unit + smoke pass), `dotnet list package --vulnerable` (0 vulnerabilities), and launch the Desktop UI to capture & verify a live screenshot (cleaning up temp files afterwards).
-- **Tracker & Final `main` Push Gate:** Update `docs/qa/PrathamNidhi_QA_Tracker.csv` and `MODULE_STATUS.md` after every phase, work on `feature/<kebab-case>` branches, and merge/push to `main` only after all tests + UI smoke pass and the user confirms.
+- **Tracker, User Manual (with Screenshots), DB Project & `main` Push Gate:**
+  - Update `database/` whenever tables or queries change (`README.md`, `Tables/*.sql`, `Queries/*.sql`).
+  - Update `docs/DEVELOPER_GUIDE_EN_HI.md` (English + Hinglish) when dev setup or architecture changes.
+  - Update `docs/user-manual/USER_MANUAL_EN_HI.md` (English + Hinglish) with **real UI screenshots** (`docs/user-manual/screenshots/*.png`) and a **Self-Check Checklist** for every new feature.
+  - Update `docs/qa/PrathamNidhi_QA_Tracker.csv` and `MODULE_STATUS.md` after every phase, work on `feature/<kebab-case>` branches, and merge/push to `main` only after all tests + UI screenshot smoke pass and the user confirms.
