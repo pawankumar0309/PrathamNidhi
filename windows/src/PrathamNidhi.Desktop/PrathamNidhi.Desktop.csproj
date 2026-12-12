@@ -1,10 +1,14 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>$(BaseTargetFramework)-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <ApplicationIcon Condition="Exists('Assets\prathamnidhi.ico')">Assets\prathamnidhi.ico</ApplicationIcon>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Wpf" Version="10.0.*" />
+    <PackageReference Include="Microsoft.Extensions.Validation" Version="10.0.*" />
+  </ItemGroup>
   <ItemGroup>
     <Resource Include="Assets\pratham-logo.png" />
     <Resource Include="Assets\prathamnidhi.ico" />

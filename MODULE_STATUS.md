@@ -35,7 +35,7 @@
 
 ## 2. Phase 6A Completed (Windows `.NET 10 LTS` Foundation)
 - **Solution & Future-Proof Config:** [`windows/PrathamNidhi.slnx`](./windows/PrathamNidhi.slnx), [`windows/Directory.Build.props`](./windows/Directory.Build.props) (1-line `.NET 10` → `.NET 11` upgrade), `.editorconfig`, `.gitignore`.
-- **Clean Architecture Layers:** `PrathamNidhi.Core` (pure entities/interfaces), `PrathamNidhi.Application` (`InitDatabaseUseCase`, `SaveBillUseCase` + input validation), `PrathamNidhi.Utils` (`PinHashHelper`), `PrathamNidhi.Infrastructure` (SQLCipher `.hdbx` `AppDbContext`, 10-Table `SchemaSql`, `RecoveryKeyService`), `PrathamNidhi.Desktop` (`ThemeTokens.xaml` PrathamDocs Saffron Palette), `PrathamNidhi.Tests` (10/10 Unit + Smoke + Validation tests).
+- **Clean Architecture Layers:** `PrathamNidhi.Core` (pure entities/interfaces), `PrathamNidhi.Application` (`InitDatabaseUseCase`, `SaveBillUseCase` + input validation), `PrathamNidhi.Utils` (`PinHashHelper`), `PrathamNidhi.Infrastructure` (SQLCipher `.hdbx` `AppDbContext`, 10-Table `SchemaSql`, `RecoveryKeyService`, `AppEnvironmentPaths`), `PrathamNidhi.Desktop` (`.NET 10` **Blazor Hybrid HTML + CSS + Razor** with `PrathamDocs` Saffron Palette & Logo), `PrathamNidhi.Tests` (11/11 Unit + Smoke + Validation + Env tests).
 - **Database Project, Guides & User Manual:** [`database/README.md`](./database/README.md) (10 tables + queries), [`docs/DEVELOPER_GUIDE_EN_HI.md`](./docs/DEVELOPER_GUIDE_EN_HI.md), [`docs/user-manual/USER_MANUAL_EN_HI.md`](./docs/user-manual/USER_MANUAL_EN_HI.md) (with real screenshot `01_desktop_home.png`), and [`docs/qa/PrathamNidhi_QA_Tracker.csv`](./docs/qa/PrathamNidhi_QA_Tracker.csv).
 
 ## 3. Next Pending / Future Phases

@@ -1,0 +1,33 @@
+<main class="shell">
+  <header class="header-card">
+    <img src="images/pratham-logo.png" alt="PrathamNidhi Official Logo" />
+    <div>
+      <div class="brand-title">प्रथम निधि • PrathamNidhi</div>
+      <div class="tagline-en">Smart &amp; Fast Voice AI — 100% Offline, 100% Secure, Your Data Stays Only With You.</div>
+      <div class="tagline-hi">स्मार्ट और तेज़ वॉइस AI — 100% ऑफलाइन, 100% सुरक्षित, आपका डेटा सिर्फ़ आपके पास।</div>
+    </div>
+  </header>
+
+  <TrustBar />
+  <FeatureCards />
+
+  @if (_showPhaseStatus)
+  {
+    <div class="status-banner" role="status" aria-live="polite">
+      ✓ Phase 6A Blazor Hybrid Ready! SQLCipher .hdbx (10 Tables) + 4-Env Isolation (DEV/TEST/STAGING/PROD) active. Phase 6B (Owner PIN &amp; Daily Billing) is next.
+    </div>
+  }
+
+  <footer class="footer-bar">
+    <div>
+      <div class="footer-title">Phase 6A Ready: .NET 10 Blazor Hybrid (HTML + CSS) + SQLCipher .hdbx</div>
+      <div class="footer-sub">Next: Phase 6B — Master PIN Setup, Login &amp; 3-in-1 Daily Billing Screen</div>
+    </div>
+    <button type="button" class="btn-primary" @onclick="ToggleStatus">Get Started / शुरू करें →</button>
+  </footer>
+</main>
+
+@code {
+  private bool _showPhaseStatus;
+  private void ToggleStatus() => _showPhaseStatus = !_showPhaseStatus;
+}

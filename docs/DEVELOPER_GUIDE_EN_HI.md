@@ -12,7 +12,7 @@
 * **`windows/src/PrathamNidhi.Application`** — Use Cases (`InitDatabaseUseCase`, `SaveBillUseCase`) and input validation.
 * **`windows/src/PrathamNidhi.Infrastructure`** — SQLCipher `.hdbx` (`AppDbContext`, `SchemaSql`), Repositories, and `RecoveryKeyService`.
 * **`windows/src/PrathamNidhi.Utils`** — Shared helpers (`PinHashHelper` using PBKDF2-SHA256).
-* **`windows/src/PrathamNidhi.Desktop`** — WPF UI using `Theme/ThemeTokens.xaml` (PrathamDocs Auspicious Saffron Palette).
+* **`windows/src/PrathamNidhi.Desktop`** — `.NET 10` Blazor Hybrid (`WPF + BlazorWebView`) using pure **HTML + CSS (`wwwroot/css/theme.css` Saffron Palette)** and small Razor components (`Components/Home.razor`, `TrustBar.razor`, `FeatureCards.razor`).
 * **`windows/tests/PrathamNidhi.Tests`** — Unit, Smoke (`SmokeTests.cs`), and Negative Input Validation (`InputValidationTests.cs`) tests.
 * **`database/`** — Dedicated SQL documentation project showing all 10 tables, indexes, and queries.
 
@@ -56,7 +56,7 @@ dotnet list D:\ParthamNidhi\windows\PrathamNidhi.slnx package --vulnerable
 * **`PrathamNidhi.Core`:** Sirf data models (`Bill`, `BillItem`, `Customer`) aur interfaces. Ismein koi database ya UI package nahi hai.
 * **`PrathamNidhi.Application`:** Main kaam karne wale Use Cases (jaise `InitDatabaseUseCase`, `SaveBillUseCase`) aur galat input rokne wala validation.
 * **`PrathamNidhi.Infrastructure`:** Asli SQLCipher `.hdbx` database code, 10 tables ka SQL, aur `Recovery_Key.txt` generator.
-* **`PrathamNidhi.Desktop`:** Windows UI (`PrathamDocs` Saffron theme `#FF6B00` ke saath).
+* **`PrathamNidhi.Desktop`:** `.NET 10` Blazor Hybrid (`HTML + CSS + Razor`, `PrathamDocs` Saffron theme `#FF6B00` ke saath — koi mushkil XAML nahi).
 * **`database/`:** Is folder mein saare 10 tables aur queries alag `.sql` files mein hain taaki koi bhi aasaani se dekh sake.
 
 ### 2. Code Likhte Waqt Dhyan Rakhne Wale Rules

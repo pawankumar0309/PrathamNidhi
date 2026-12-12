@@ -35,7 +35,7 @@ Every feature is split into 4 simple, strict layers so code stays clean and easy
 
 | Layer / Component | Chosen Technology | Why It Was Chosen (Simple Reason) |
 | :--- | :--- | :--- |
-| **Windows Desktop App** | **.NET 10 (LTS) — WPF / WinUI 3 (Native AOT Single-File `.exe`)** | Latest LTS, super-fast startup, single obfuscated `.exe` (no loose `.dll`/`.sql` files), built-in UI Automation for screen readers. |
+| **Windows Desktop App** | **.NET 10 (LTS) — Blazor Hybrid (`WPF + BlazorWebView`, HTML/CSS/Razor)** | Latest LTS, super-easy HTML/CSS UI (no complex XAML), single `.exe` packaging, built-in web accessibility for screen readers. |
 | **Android Mobile App** | **Kotlin + Jetpack Compose** | Official native Android stack, clean `DeviceAdminReceiver` kiosk lock, smooth TalkBack screen-reader support, direct Bluetooth/USB-OTG access. |
 | **`.hdbx` Encrypted Vault** | **SQLCipher (AES-256-CBC + HMAC-SHA512 TDE)** | Industry-standard encrypted SQLite engine. File extension is `.hdbx` and key is bound to device hardware (`DPAPI/TPM` on Windows, `Keystore` on Android). |
 | **Offline Voice AI** | **Silero VAD + Sherpa-ONNX / Quantized Whisper + Custom Fuzzy Matcher** | Runs 100% on-device (< 2 sec), filters shop background noise, and learns local item/customer names offline. |
@@ -285,7 +285,7 @@ CREATE INDEX idx_sync_pending ON SyncQueue(Status, LogicalClock, OriginDeviceId)
 
 | हिस्सा | चुनी गई टेक्नोलॉजी | क्यों चुनी गई (सरल कारण) |
 | :--- | :--- | :--- |
-| **Windows Desktop App** | **.NET 10 (LTS) — WPF / WinUI 3 (Single-File `.exe`)** | सबसे नया LTS, तेज़ स्पीड, सिंगल ऑबफस्केटेड `.exe` (कोई खुली `.dll`/`.sql` फाइल नहीं), और स्क्रीन रीडर के लिए मजबूत सपोर्ट। |
+| **Windows Desktop App** | **.NET 10 (LTS) — Blazor Hybrid (`HTML + CSS + Razor`)** | सबसे नया LTS, आसान HTML/CSS UI (कठिन XAML की जगह), और स्क्रीन रीडर के लिए मजबूत सपोर्ट। |
 | **Android Mobile App** | **Kotlin + Jetpack Compose** | Android का सबसे मजबूत नेटिव स्टैक—Device Admin लॉक, TalkBack स्क्रीन रीडर और Bluetooth/USB-OTG के लिए बेस्ट। |
 | **`.hdbx` वॉल्ट इंजन** | **SQLCipher (AES-256-CBC + HMAC-SHA512 TDE)** | भरोसेमंद एन्क्रिप्टेड डेटाबेस। फाइल `.hdbx` नाम से हार्डवेयर लॉक के साथ सेव होती है। |
 | **ऑफलाइन वॉइस AI** | **Silero VAD + Sherpa-ONNX / Quantized Whisper** | 100% फ़ोन/PC पर चलता है (< 2 सेकंड), दुकान का शोर हटाता है और लोकल आइटम/ग्राहक नाम खुद सीखता है। |
