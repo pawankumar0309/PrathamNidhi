@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.hdbx
+*.hdbx-wal
+*.hdbx-shm
+Recovery_Key.txt
+TestResults/
+.env

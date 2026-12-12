@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>$(BaseTargetFramework)-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon Condition="Exists('Assets\prathamnidhi.ico')">Assets\prathamnidhi.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PrathamNidhi.Core\PrathamNidhi.Core.csproj" />
+    <ProjectReference Include="..\PrathamNidhi.Application\PrathamNidhi.Application.csproj" />
+    <ProjectReference Include="..\PrathamNidhi.Infrastructure\PrathamNidhi.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

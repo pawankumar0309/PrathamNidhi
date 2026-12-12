@@ -1,0 +1,43 @@
+# PrathamNidhi — Module Status & Phase Handover
+
+**Last Updated:** 2026-12-12 (Phase 6A Complete • Windows `.NET 10` Clean Architecture + SQLCipher `.hdbx` + Saffron Theme)  
+**Product Name:** `PrathamNidhi` (प्रथम निधि)  
+**Baseline Version:** `v1.0.0`  
+**Audit Tracker:** [`Document/00_Project_Audit_Tracker_v1.0.0.md`](./Document/00_Project_Audit_Tracker_v1.0.0.md)
+
+---
+
+## 1. Completed Documentation & Governance
+
+### A. Project Documentation (`Document/`)
+- **Step 0 — Audit & Change Plan + Master Tracker:**
+  - [`Document/00_Project_Audit_Tracker_v1.0.0.md`](./Document/00_Project_Audit_Tracker_v1.0.0.md): Master version matrix, change log (`CHG-001` → `CHG-015`), and audit compliance checklist (`AUD-01` → `AUD-11`).
+  - [`Document/00_Audit_and_Change_Plan_v1.0.1.md`](./Document/00_Audit_and_Change_Plan_v1.0.1.md): Audit summary and downstream priority plan.
+- **Step 1 — Project Scope (`APPROVED / LOCKED`):**
+  - [`Document/01_Project_Scope_v1.0.0.md`](./Document/01_Project_Scope_v1.0.0.md): Bilingual (`-EN` + `-HI`) AS-IS, TO-BE, In-Scope (`A`–`E`), Out-of-Scope, and sign-off block.
+- **Step 2 — BRD & Compatibility BOM (`COMPLETE / APPROVED`):**
+  - [`Document/02_BRD_v1.0.0.md`](./Document/02_BRD_v1.0.0.md): Bilingual Business Requirements (`BR-01` → `BR-32`), workflows (`WF-01` → `WF-07`), and RTM.
+  - [`Document/02_BRD_v1.0.0_BOM.md`](./Document/02_BRD_v1.0.0_BOM.md): Hardware/Software/Printer compatibility BOM (Android, Windows `.exe`, `.hdbx`, Local IPC, E2EE P2P, `Recovery_Key.txt`, 58mm/80mm Thermal + A4 PDF).
+- **Step 3 — SRS & Implementation Plan (`Complete`):**
+  - [`Document/03_SRS_v1.0.0.md`](./Document/03_SRS_v1.0.0.md): Functional/technical specs (`BR-01` → `BR-34`, 1:1 clean mapping), NFRs, and RTM.
+  - [`Document/Implementation_Plan.md`](./Document/Implementation_Plan.md): Consolidated `C-001` → `C-015` implementation plan and workflows (`WF-01` → `WF-07`).
+- **Step 4 — Architecture & DB (`Complete`):**
+  - [`Document/04_Architecture_DB_v1.0.0.md`](./Document/04_Architecture_DB_v1.0.0.md): Simple, example-driven bilingual (`-EN` + `-HI`) architecture covering `.NET 10 (LTS)` + `Kotlin` + `SQLCipher .hdbx` 10-table SQL DDL, 24-language UI & modular offline voice packs (`BR-33`), GIGW 3.0 / WCAG 2.1 AA screen reader accessibility (`BR-34`), Local IPC, and E2EE P2P sync.
+- **Step 5 — QA & UAT (`Complete`):**
+  - [`Document/05_Test_Cases_UAT_v1.0.0.md`](./Document/05_Test_Cases_UAT_v1.0.0.md): Simple, example-driven test suite (`TC-01` → `TC-36`, `UAT-01` → `UAT-07`) covering `BR-01` → `BR-34`, 24-language RTL, and TalkBack/Narrator accessibility.
+
+### B. Engineering Guidelines & Rules (Imported from `D:\PrathamDocs`)
+- [`GEMINI.md`](./GEMINI.md), [`GUIDELINES.md`](./GUIDELINES.md), [`MODULE_STATUS.md`](./MODULE_STATUS.md), and [`.agent/rules/prathamnidhi-rules.md`](./.agent/rules/prathamnidhi-rules.md).
+- [`code-guidelines-main/`](./code-guidelines-main/README.md) (Clean Architecture, `.NET`, Git, Security).
+- [`docs/coding-guidelines/`](./docs/coding-guidelines/README.md) (PR Checklist, React, .NET Core, Database, Security & Compliance).
+
+---
+
+## 2. Phase 6A Completed (Windows `.NET 10 LTS` Foundation)
+- **Solution & Future-Proof Config:** [`windows/PrathamNidhi.slnx`](./windows/PrathamNidhi.slnx), [`windows/Directory.Build.props`](./windows/Directory.Build.props) (1-line `.NET 10` → `.NET 11` upgrade), `.editorconfig`, `.gitignore`.
+- **Clean Architecture Layers:** `PrathamNidhi.Core` (pure entities/interfaces), `PrathamNidhi.Application` (`InitDatabaseUseCase`, `SaveBillUseCase`), `PrathamNidhi.Utils` (`PinHashHelper`), `PrathamNidhi.Infrastructure` (SQLCipher `.hdbx` `AppDbContext`, 10-Table `SchemaSql`, `RecoveryKeyService`), `PrathamNidhi.Desktop` (`ThemeTokens.xaml` PrathamDocs Saffron Palette), `PrathamNidhi.Tests` (xUnit).
+
+## 3. Next Pending / Future Phases
+- **Phase 6B (Onboarding, Roles & Day-Lock):** Master PIN login screen, Staff Role Isolation, `11:59 PM` Auto-Day-Lock, `CLOCK_TAMPERING`, and `Adjustment / Wapsi`.
+- **Phase 6C (3-in-1 Billing, Offline Voice AI & Print):** 1-tap mic (Silero VAD + Sherpa-ONNX), 58mm/80mm ESC/POS + A4 PDF.
+- **Phase 6D (24 Languages, GIGW 3.0 Accessibility & Sync):** 24-locale JSON, Narrator/NVDA + Accessibility Drawer, `SYSTEM` ACL guard, E2EE P2P / USB Force-Pull.

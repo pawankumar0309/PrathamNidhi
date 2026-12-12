@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PrathamNidhi.Core/PrathamNidhi.Core.csproj" />
+    <Project Path="src/PrathamNidhi.Application/PrathamNidhi.Application.csproj" />
+    <Project Path="src/PrathamNidhi.Infrastructure/PrathamNidhi.Infrastructure.csproj" />
+    <Project Path="src/PrathamNidhi.Utils/PrathamNidhi.Utils.csproj" />
+    <Project Path="src/PrathamNidhi.Desktop/PrathamNidhi.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PrathamNidhi.Tests/PrathamNidhi.Tests.csproj" />
+  </Folder>
+</Solution>

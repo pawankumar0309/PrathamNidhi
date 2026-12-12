@@ -1,0 +1,15 @@
+# Build & IDE
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+
+# Sensitive & Local Vault Artifacts
+*.hdbx
+*.hdbx-wal
+*.hdbx-shm
+Recovery_Key.txt
+.env
+docs/private/

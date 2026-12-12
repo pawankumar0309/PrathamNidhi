@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.13.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.0.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PrathamNidhi.Core\PrathamNidhi.Core.csproj" />
+    <ProjectReference Include="..\..\src\PrathamNidhi.Application\PrathamNidhi.Application.csproj" />
+    <ProjectReference Include="..\..\src\PrathamNidhi.Infrastructure\PrathamNidhi.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\PrathamNidhi.Utils\PrathamNidhi.Utils.csproj" />
+  </ItemGroup>
+</Project>
