@@ -22,6 +22,8 @@ public sealed class InitDatabaseUseCase(
         ArgumentException.ThrowIfNullOrWhiteSpace(dbPath);
         ArgumentException.ThrowIfNullOrWhiteSpace(encryptionKey);
         ArgumentException.ThrowIfNullOrWhiteSpace(ownerName);
+        ArgumentException.ThrowIfNullOrWhiteSpace(pinHash);
+        ArgumentException.ThrowIfNullOrWhiteSpace(recoveryFolder);
 
         await dbInitializer.InitializeAsync(dbPath, encryptionKey, cancellationToken);
 

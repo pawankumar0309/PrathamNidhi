@@ -20,8 +20,8 @@ Detailed standards live in [`code-guidelines-main/`](./code-guidelines-main/READ
 - **Local IPC Only:** Use Windows Named Pipes / Android Binder (`LocalSocket`) — zero open localhost HTTP ports.
 - **No Back-Dating:** Enforce Auto-Midnight Day-Lock (`11:59 PM`), soft-delete (`IsActive = 0`), and current-date-only `Adjustment / Wapsi` entries.
 
-## 4. Plan-First, Verification & Commit Gate
+## 4. Plan-First, Verification, UI Smoke & `main` Push Gate
 - **Plan First & Confirm:** Read `GUIDELINES.md`, `MODULE_STATUS.md`, and `.agent/rules/prathamnidhi-rules.md` before starting any task, inspect relevant `Document/` specs, propose a concise plan, and wait for user confirmation before editing code.
-- **Verify Before Done:** Run the project's linter (`--max-warnings 0`), unit/integration tests, security/dependency audit, and production build before reporting completion.
-- **Branch & Ask-Before-Commit:** Create a backup/feature branch when requested, clean up any temporary test artifacts, and always ask for user confirmation before committing or merging to `main`.
-- **Phase Handover:** Update `MODULE_STATUS.md` (and `Document/00_Project_Audit_Tracker_v1.0.0.md` when docs change) at the end of every completed phase.
+- **Input Validation & Negative Tests:** Validate all user/voice/API inputs (non-empty strings, valid `yyyy-MM-dd` dates, non-negative amounts, positive quantities) and include negative unit tests.
+- **Verify Before Done + UI Screenshot Smoke:** Run `dotnet build --configuration Release` (0 warnings), `dotnet test --configuration Release` (100% unit + smoke pass), `dotnet list package --vulnerable` (0 vulnerabilities), and launch the Desktop UI to capture & verify a live screenshot (cleaning up temp files afterwards).
+- **Tracker & Final `main` Push Gate:** Update `docs/qa/PrathamNidhi_QA_Tracker.csv` and `MODULE_STATUS.md` after every phase, work on `feature/<kebab-case>` branches, and merge/push to `main` only after all tests + UI smoke pass and the user confirms.

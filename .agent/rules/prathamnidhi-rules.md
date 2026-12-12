@@ -18,9 +18,9 @@ Follow these rules strictly on every task in `d:\ParthamNidhi`:
 
 4. **Plan-First & Mandatory Verification Gate**
    - **Plan First & Confirm:** For every task, read `GUIDELINES.md`, `MODULE_STATUS.md`, and this rules file first, share a concise plan, and wait for user confirmation before editing code.
-   - **Verify Before Done:** Run the project's linter (`--max-warnings 0`), test suite, dependency/security audit, and production build before reporting completion. Clean up any temporary test files/outputs automatically.
-   - **Branch & Ask-Before-Commit:** Create a backup/feature branch when requested, and always ask for user confirmation before committing or merging to `main`.
-   - Update `MODULE_STATUS.md` (and `Document/00_Project_Audit_Tracker_v1.0.0.md` for doc phases) at the end of every phase.
+   - **Input Validation & UI Screenshot Smoke:** Always include negative input validation tests, and verify the Desktop UI launches cleanly with a screenshot check (cleaning up temp files automatically).
+   - **Verify Before Done:** Run `dotnet build --configuration Release` (0 warnings), `dotnet test --configuration Release` (100% unit + smoke pass), and `dotnet list package --vulnerable` (0 vulnerabilities) before reporting completion.
+   - **Tracker, Branch & `main` Push Gate:** Work on `feature/<kebab-case>` branches, update `docs/qa/PrathamNidhi_QA_Tracker.csv` and `MODULE_STATUS.md` after every phase, and ask for user confirmation before merging/pushing to `main`.
 
 5. **Communication**
    - Reply concisely in clear Hinglish with clickable `file://` links for referenced files.
