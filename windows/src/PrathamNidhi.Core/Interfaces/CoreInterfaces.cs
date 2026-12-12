@@ -28,3 +28,11 @@ public interface IRecoveryKeyService
     string GenerateRecoveryPhrase();
     Task<string> SaveRecoveryKeyFileAsync(string targetDirectory, string recoveryPhrase, CancellationToken cancellationToken = default);
 }
+
+/// <summary>Centralized localization &amp; message provider (zero hardcoded UI strings).</summary>
+public interface IAppTextService
+{
+    string CurrentLocale { get; }
+    void SetLocale(string locale);
+    string Get(string key);
+}

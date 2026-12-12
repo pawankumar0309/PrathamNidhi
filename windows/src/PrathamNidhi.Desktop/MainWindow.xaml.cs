@@ -1,9 +1,13 @@
 using System.Windows;
+using PrathamNidhi.Core.Interfaces;
+using PrathamNidhi.Infrastructure.Localization;
 
 namespace PrathamNidhi.Desktop;
 
 public partial class MainWindow : Window
 {
+    private readonly IAppTextService _textService = new JsonAppTextService();
+
     public MainWindow()
     {
         InitializeComponent();
@@ -12,11 +16,8 @@ public partial class MainWindow : Window
     private void OnGetStartedClick(object sender, RoutedEventArgs e)
     {
         MessageBox.Show(
-            "Phase 6A Foundation Ready!\n\n" +
-            "• 100% Offline SQLCipher (.hdbx) Vault & 10 Tables Active\n" +
-            "• Zero Data Tracking & Local-Only Storage\n\n" +
-            "Phase 6B (Master PIN Setup & Daily Billing Screen) will open here next.",
-            "PrathamNidhi — Phase 6A",
+            _textService.Get("phase6a.ready_body"),
+            _textService.Get("phase6a.ready_title"),
             MessageBoxButton.OK,
             MessageBoxImage.Information);
     }

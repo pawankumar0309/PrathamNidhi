@@ -8,7 +8,7 @@ Follow these rules strictly on every task in `d:\ParthamNidhi`:
    - Follow [`code-guidelines-main/`](../../code-guidelines-main/README.md) and [`docs/coding-guidelines/`](../../docs/coding-guidelines/README.md) for `.NET`, database, Git branching/commit messages, and security.
 
 2. **Bilingual Parity & Strings**
-   - All user-facing UI strings must live in externalized localization files (`en` and `hi`) — never hardcode multi-language conditionals inside components.
+   - **Single Source of Truth (Zero Hardcoding):** Never hardcode messages in `.cs` (use `i18n/*.json` via `IAppTextService`), never hardcode `#HEX` colors in views (use `ThemeTokens.xaml`), keep `.NET` version in `Directory.Build.props`, and keep DB paths in `AppEnvironmentPaths.cs` so changing one place updates everywhere.
    - Maintain English (`-EN`) and Hindi (`-HI`) parity across documentation and UI.
 
 3. **Security, Privacy & Git Hygiene**
