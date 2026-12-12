@@ -10,7 +10,7 @@ Detailed standards live in [`code-guidelines-main/`](./code-guidelines-main/READ
 - **Readable File & Function Size:** Keep UI screen/component files **<= 150 lines** (sub-components ideally **50–120 lines**) and pure helpers/functions **<= 15–20 lines** (braces/blank lines excluded). Extract state/side-effects into hooks/view-models and UI sections into `presentation/features/<module>/`.
 
 ## 2. Bilingual, Offline-First & Accessibility Rules
-- All user-facing strings must live in localization config (`en.json` / `hi.json`) — never hardcode multi-language conditionals inside UI components.
+- All user-facing strings, popups (`MessageBox`), labels, and error messages must live in central localization JSON (`i18n/en.json`, `i18n/hi.json`, etc.) via `IAppTextService` — **never hardcode UI/message strings inside `.cs` or code-behind**.
 - Core billing, voice entry, `.hdbx` storage, and printing must work **100% offline** with zero network dependency.
 - Handle async operations safely with `try / catch / finally` so loading states never get stuck, and surface the 7 defined offline error states (`NO_CONNECTIVITY`, `SYNC_FAILED`, `CONFLICT_DETECTED`, `VAULT_LOCKED`, `PIN_FAILED`, `CLOCK_TAMPERING`, `BACKUP_PENDING`) consistently.
 

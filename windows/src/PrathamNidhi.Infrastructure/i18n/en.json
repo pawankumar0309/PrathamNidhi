@@ -1,0 +1,8 @@
+{
+  "app.title": "PrathamNidhi — Smart & Fast Voice AI",
+  "phase6a.ready_title": "PrathamNidhi — Phase 6A",
+  "phase6a.ready_body": "Phase 6A Foundation Ready!\n\n• 100% Offline SQLCipher (.hdbx) Vault & 10 Tables Active\n• Zero Business-Data Tracking & Local-Only Storage\n\nPhase 6B (Master PIN Setup & Daily Billing Screen) will open here next.",
+  "error.no_connectivity": "Offline — entry saved safely and queued for sync.",
+  "error.pin_failed": "Incorrect PIN. Please try again.",
+  "error.clock_tampering": "Device date rollback detected. Entry blocked."
+}
