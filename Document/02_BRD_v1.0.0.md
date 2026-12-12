@@ -8,7 +8,7 @@
 
 ---
 
-## 1. Business Requirements (BR-01 to BR-34)
+## 1. Business Requirements (BR-01 to BR-35)
 
 ### BR-01 to BR-10: Onboarding & Staff Security
 | BR ID | Requirement (EN) | आवश्यकता (HI) | Priority |
@@ -38,7 +38,7 @@
 | BR-19 | Soft-delete (IsActive = 0) preserved in audit logs | सॉफ्ट-डिलीट `IsActive = 0` ऑडिट लॉग में सुरक्षित | Medium |
 | BR-20 | Past dates auto-lock at midnight even when Owner away | मालिक के बाहर रहने पर भी मध्यरात्रि को पिछला दिन लॉक | High |
 
-### BR-21 to BR-34: Offline Resilience, Sync, Analytics, Languages & Accessibility
+### BR-21 to BR-35: Offline Resilience, Sync, Analytics, Languages, Accessibility & SuperAdmin Count
 | BR ID | Requirement (EN) | आवश्यकता (HI) | Priority |
 |-------|------------------|-------------------|----------|
 | BR-21 | Uninterrupted local `.hdbx` recording during power cuts; in-shop: Wi-Fi Hotspot/Wi-Fi Direct/Bluetooth (zero internet), outside-shop: E2EE P2P Tunnel | बिजली कटने पर निर्बाध लोकल `.hdbx` रिकॉर्डिंग; अंदर-शॉप: Wi-Fi Hotspot/Wi-Fi Direct/Bluetooth (शून्य इंटरनेट), बहार-शॉप: E2EE P2P Tunnel | High |
@@ -55,6 +55,7 @@
 | BR-32 | Bilingual Parity (English + Hindi) Across All UI and Technical Specifications | पूरे UI और तकनीकी विशिष्टताओं में बाइलिंगुअल समानता (English + Hindi) | High |
 | BR-33 | 24-Language All-India UI (`en`, `hi`, `mwr`, `ur` RTL + 22 8th-Schedule languages) & Modular Offline Regional Voice Packs with TTS readout | 24-भाषा ऑल-इंडिया UI (`en`, `hi`, `mwr` मारवाड़ी, `ur` RTL + 22 8वीं अनुसूची की भाषाएँ) और ऑफलाइन क्षेत्रीय वॉइस पैक्स (TTS जवाब सहित) | High |
 | BR-34 | GIGW 3.0 / WCAG 2.1 AA Accessibility: Full Screen Reader (TalkBack, Narrator, NVDA), High Contrast, Font Scaling (`A−/A/A+`), and Keyboard/Voice Navigation | GIGW 3.0 / WCAG 2.1 AA एक्सेसिबिलिटी: पूरा स्क्रीन रीडर (TalkBack, Narrator, NVDA), हाई कॉन्ट्रास्ट, बड़े अक्षर (`A−/A/A+`) और कीबोर्ड/वॉइस नेविगेशन | High |
+| BR-35 | Anonymous Install/Online Count & Non-Intrusive SuperAdmin Notice/Ad Strip (0 KB business data leaves device; skips silently when offline) | अनाम इंस्टॉल/ऑनलाइन काउंट और बिना काम रोके SuperAdmin नोटिस/विज्ञापन पट्टी (0 KB व्यापार डेटा बाहर जाए; ऑफलाइन पर चुपचाप स्किप हो) | Medium |
 
 ---
 
@@ -128,7 +129,7 @@
 | **Tagline & Zero Data Tracking** | BR-01, BR-31, BR-32 (privacy clauses) | 1:1 |
 
 **RTM Summary:**
-- **Total BRs:** 34 (BR-01 to BR-34)
+- **Total BRs:** 35 (BR-01 to BR-35)
 - **Covered from Scope:** 100% (all Scope Sec A-E mapped)
 - **Traceability:** Each BR references exact Scope section (e.g., BR-07 → Sec 3.A.7 Android Device Admin)
 - **Out-of-Scope items** (Cloud, WhatsApp reminders, GST, UPI, credit blocks) explicitly not mapped

@@ -42,6 +42,7 @@
 | `CHG-017` | 12-Dec-2026 | All Docs & Rules | `v1.0.0` | Brand Rename | Standardized product brand name to **`PrathamNidhi`** (`प्रथम निधि`), removing `Secure` / `सिक्योर` across all documents, IDs, and governance files. | Project Lead |
 | `CHG-018` | 12-Dec-2026 | Scope, BRD, SRS, Arch | `v1.0.0` | Step 4 & Accessibility | Added `BR-33` (24-language All-India UI + modular offline voice packs + TTS) & `BR-34` (GIGW 3.0 / WCAG 2.1 AA screen readers + Accessibility Drawer), upgraded Windows stack to `.NET 10 (LTS)`, and created `04_Architecture_DB_v1.0.0.md` in simple example-driven EN/HI. | System Architect |
 | `CHG-019` | 12-Dec-2026 | QA & UAT | `v1.0.0` | Step 5 Complete | Created `05_Test_Cases_UAT_v1.0.0.md` (`TC-01`→`TC-36`, `UAT-01`→`UAT-07`) in simple example-driven EN/HI covering all 34 BRs, 24 languages, and GIGW 3.0 accessibility. | QA Lead |
+| `CHG-020` | 12-Dec-2026 | Scope, BRD, SRS, Status | `v1.0.0` | BR-35 SuperAdmin Count | Added `BR-35` (Anonymous Install/Online Count + Non-Intrusive SuperAdmin Notice/Ad Strip, 0 KB shop data) and scheduled as Phase 7 after core billing Phases 6B–6D. | Project Lead |
 
 ---
 

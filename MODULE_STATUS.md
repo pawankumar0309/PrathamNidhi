@@ -42,3 +42,4 @@
 - **Phase 6B (Onboarding, Roles & Day-Lock):** Master PIN login screen, Staff Role Isolation, `11:59 PM` Auto-Day-Lock, `CLOCK_TAMPERING`, and `Adjustment / Wapsi`.
 - **Phase 6C (3-in-1 Billing, Offline Voice AI & Print):** 1-tap mic (Silero VAD + Sherpa-ONNX), 58mm/80mm ESC/POS + A4 PDF.
 - **Phase 6D (24 Languages, GIGW 3.0 Accessibility & Sync):** 24-locale JSON, Narrator/NVDA + Accessibility Drawer, `SYSTEM` ACL guard, E2EE P2P / USB Force-Pull.
+- **Phase 7 (SuperAdmin Anonymous Count & Notice/Ad Strip — `BR-35`):** Background anonymous install/online heartbeat (`0 KB` shop data, skips offline) + non-intrusive footer/side notice/ad toggle managed from SuperAdmin dashboard.
