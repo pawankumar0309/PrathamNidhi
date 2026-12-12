@@ -56,7 +56,7 @@ This SRS defines the technical and functional specifications for implementing al
 | BR-19 | Soft-delete (IsActive = 0) preserved in audit logs | सॉफ्ट-डिलीट `IsActive = 0` ऑडिट लॉग में सुरक्षित | SQL/NoSQL soft-delete pattern, audit trail preservation, recovery path via admin API |
 | BR-20 | Past dates auto-lock at midnight even when Owner away | मालिक के बाहर रहने पर भी मध्यरात्रि को पिछला दिन लॉक | Server-side midnight trigger, independent of Owner device state, audit log entry for auto-lock |
 
-### 2.3 Offline Resilience, Sync, Analytics, Languages & Accessibility (BR-21 to BR-34)
+### 2.3 Offline Resilience, Sync, Analytics, Languages, Accessibility & SuperAdmin (BR-21 to BR-35)
 
 | BR ID | English Requirement | Hindi Requirement | Technical Specification |
 |-------|---------------------|-------------------|------------------------|
@@ -74,6 +74,7 @@ This SRS defines the technical and functional specifications for implementing al
 | BR-32 | Bilingual Parity (English + Hindi) Across All UI and Technical Specifications | पूरे UI और तकनीकी विशिष्टताओं में बाइलिंगुअल समानता (English + Hindi) | Parallel EN/HI localization keys (`en.json`/`hi.json`), bilingual technical specs verified against AUD-04 |
 | BR-33 | 24-Language All-India UI & Modular Offline Regional Voice Packs with TTS confirmation | 24-भाषा ऑल-इंडिया UI और ऑफलाइन क्षेत्रीय वॉइस पैक्स (बोलकर पुष्टि सहित) | Externalized 24-locale JSON (`en.json` base + `mergeLocale` fallback, `ur` RTL), modular ONNX/Sherpa-ONNX offline voice packs, local TTS confirmation |
 | BR-34 | GIGW 3.0 / WCAG 2.1 AA Accessibility (Screen Readers, High Contrast, Font Scaling, Voice-Guided Mode) | GIGW 3.0 / WCAG 2.1 AA एक्सेसिबिलिटी (स्क्रीन रीडर, हाई कॉन्ट्रास्ट, बड़े अक्षर, वॉइस-गाइडेड मोड) | Android TalkBack (`semantics`/`LiveRegion`), Windows `.NET 10` UI Automation (`Narrator`/`NVDA`), Accessibility Drawer (`A−/A/A+`, High Contrast, Invert, Reduce Motion) |
+| BR-35 | Anonymous Install/Online Count & Non-Intrusive SuperAdmin Notice/Ad Strip | अनाम इंस्टॉल/ऑनलाइन काउंट और नॉन-इंट्रूसिव SuperAdmin नोटिस/विज्ञापन पट्टी | Low-priority background heartbeat (`randomInstallId`, `platform`, `version`, 2s timeout, skips offline) + SuperAdmin web dashboard & footer/side notice toggle; 0 KB shop data |
 
 ---
 
@@ -161,7 +162,7 @@ Each BR-01 to BR-32 must satisfy:
 | **Tagline & Zero Data Tracking** | BR-01, BR-31, BR-32 (privacy clauses) | SRS Section 3.2 |
 
 **SRS Summary:**
-- **Total BRs:** 34 (BR-01 to BR-34)
+- **Total BRs:** 35 (BR-01 to BR-35)
 - **Covered from BRD:** 100%
 - **Traceability:** Each BR references exact Scope section and SRS technical spec
 - **Out-of-Scope items** (Cloud, WhatsApp reminders, GST, UPI, credit blocks) explicitly not implemented

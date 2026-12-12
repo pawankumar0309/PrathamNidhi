@@ -12,7 +12,7 @@
 * **`windows/src/PrathamNidhi.Application`** — Use Cases (`InitDatabaseUseCase`, `SaveBillUseCase`) and input validation.
 * **`windows/src/PrathamNidhi.Infrastructure`** — SQLCipher `.hdbx` (`AppDbContext`, `SchemaSql`), Repositories, and `RecoveryKeyService`.
 * **`windows/src/PrathamNidhi.Utils`** — Shared helpers (`PinHashHelper` using PBKDF2-SHA256).
-* **`windows/src/PrathamNidhi.Desktop`** — WPF UI using `Theme/ThemeTokens.xaml` (PrathamDocs Auspicious Saffron Palette).
+* **`windows/src/PrathamNidhi.Desktop`** — Pure **WPF (`.NET 10`)** UI using `Theme/ThemeTokens.xaml` (PrathamDocs Auspicious Saffron Palette `#FF6B00` / `#E65100`) — fast `< 1 sec` startup, `~30–45 MB` RAM, zero WebView2 dependency on old 4 GB PCs.
 * **`windows/tests/PrathamNidhi.Tests`** — Unit, Smoke (`SmokeTests.cs`), and Negative Input Validation (`InputValidationTests.cs`) tests.
 * **`database/`** — Dedicated SQL documentation project showing all 10 tables, indexes, and queries.
 
@@ -47,6 +47,29 @@ dotnet list D:\ParthamNidhi\windows\PrathamNidhi.slnx package --vulnerable
 * Work on a `feature/<kebab-case>` branch (never commit directly to `main`).
 * Commit format: `[<MODULE>]-<feature|fix|refactor>: Message`
 * Before merging to `main`: verify all tests pass, capture Desktop UI screenshot for `docs/user-manual/`, update `docs/qa/PrathamNidhi_QA_Tracker.csv` and `MODULE_STATUS.md`, and get user approval.
+
+---
+
+### 6. Code Map: Kaunsi File Kisliye Hai (What Each File Does)
+
+| Layer | File | Kisliye Likha Hai (Purpose in English + Hinglish) |
+| :--- | :--- | :--- |
+| **Root** | `windows/Directory.Build.props` | Central `.NET` version (`net10.0`) — `.NET 11` upgrade karne ke liye sirf 1 line badalni hai. |
+| **Core** | `Enums/AppEnums.cs` | Roles (`Owner`/`Staff`), `BillType`, `PaymentMode`, `AppErrorCode`, aur `AppEnvironment` (`DEV`/`TEST`/`STAGING`/`PROD`). |
+| **Core** | `Entities/CoreEntities.cs` | Pure data classes (`AppUser`, `Customer`, `Bill`, `BillItem`) — bina kisi DB ya UI dependency ke. |
+| **Core** | `Interfaces/CoreInterfaces.cs` | Contracts (`IDbInitializer`, `IBillRepository`, `IUserRepository`, `IRecoveryKeyService`) taaki DB badalne par `Core` na toote. |
+| **Application** | `UseCases/InitDatabaseUseCase.cs` | Naya `.hdbx` database banana, Owner user create karna, aur 24-word `Recovery_Key.txt` save karna. |
+| **Application** | `UseCases/SaveBillUseCase.cs` | Input validate karna (date `yyyy-MM-dd`, amount >= 0, qty > 0) aur `Bill` + `BillItem` save karna. |
+| **Utils** | `Security/PinHashHelper.cs` | PBKDF2-SHA256 se PIN securely hash aur verify karna. |
+| **Infrastructure** | `Database/AppDbContext.cs` | SQLCipher AES-256 encryption key ke saath `.hdbx` connection open karna. |
+| **Infrastructure** | `Database/SchemaSql.cs` | Saare 10 tables (`AppUser` → `SyncQueue`) aur fast reporting indexes create karne wala SQL. |
+| **Infrastructure** | `Database/AppEnvironmentPaths.cs` | `DEV`, `TEST`, `STAGING`, `PROD` ke liye alag-alag `.hdbx` file paths dena. |
+| **Infrastructure** | `Repositories/SqlCipherBillRepository.cs` | `Bill` save/read karna aur Staff role ke liye Purchase rate hide karna. |
+| **Infrastructure** | `Security/RecoveryKeyService.cs` | 24-word offline recovery key generate karke `Recovery_Key.txt` save karna. |
+| **Desktop (WPF)** | `Theme/ThemeTokens.xaml` | `PrathamDocs` Saffron palette (`#FF6B00`, `#E65100`, `#FFF3E0`, `#2E7D32`) ek jagah define karna. |
+| **Desktop (WPF)** | `MainWindow.xaml` & `.cs` | Pratham Logo, Zero-Tracking Trust Bar, 4 Feature Cards, aur `Get Started` action button. |
+| **Tests** | `SqlCipherDbTests.cs` / `SmokeTests.cs` / `InputValidationTests.cs` / `EnvironmentPathsTests.cs` | Encryption check, 10-table smoke test, galat input rejection, aur 4-environment isolation tests. |
+| **Database** | `database/` (`Tables/`, `Indexes/`, `Queries/`) | Visual SQL documentation taaki har developer ko tables aur queries saaf dikhen. |
 
 ---
 
