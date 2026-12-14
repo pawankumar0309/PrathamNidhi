@@ -45,6 +45,7 @@ public partial class AuthWorkspaceWindow : Window
         LblRecoveryKey.Text = _text.Get("login.recovery_label");
         BtnRecoveryUnlock.Content = _text.Get("login.btn_recovery");
         BtnRunDayLock.Content = _text.Get("home.btn_lock_past");
+        BtnOpenEntries.Content = _text.Get("home.btn_open_entries");
     }
 
     private void SwitchInitialPanel()
@@ -127,6 +128,13 @@ public partial class AuthWorkspaceWindow : Window
         DayLockAndAdjustmentUseCase useCase = new(new SqlCipherDayLockRepository(db), new SqlCipherBillRepository(db), new SqlCipherActivityLogRepository(db));
         int locked = await useCase.LockPastDaysAsync(DateTime.Now.ToString("yyyy-MM-dd"), _currentUser.UserId, Environment.MachineName);
         TxtDayLockStatus.Text = $"{_text.Get("home.daylock_ok")} ({locked})";
+    }
+
+    private void OnOpenEntriesClick(object sender, RoutedEventArgs e)
+    {
+        if (_currentUser is null) { return; }
+        DailyEntryWindow window = new(_text, new AppDbContext(_dbPath, _dbKey), _currentUser) { Owner = this };
+        window.ShowDialog();
     }
 
     private OwnerLoginUseCase CreateLoginUseCase()

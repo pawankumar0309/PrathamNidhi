@@ -53,3 +53,23 @@
 - [ ] **Setup Check:** Pehli baar `Get Started` click karne par Owner Name + PIN form khulta hai aur `Recovery_Key.txt` save hoti hai.
 - [ ] **Lockout Check:** 5 baar galat PIN daalne par `Recovery Key` box dikhta hai.
 - [ ] **Automated Test Check:** `.\test.ps1` chalane par **15/15 tests PASS** dikhte hain.
+
+---
+
+## Feature 3: 3-in-1 Daily Entries, Cashflow, Receivables & Print (`Phase 6C`)
+
+### English Steps
+1. After unlocking with your Master PIN, click **Open Daily Entries & Cashflow →**.
+2. **Quick Auto-Fill:** Type or speak (e.g., `Rahul 500 chai udhaar`) and click **Auto-Fill** — the form fills automatically.
+3. **Save First:** Review Sale/Purchase/Expense & Cash/Credit, then click **Save Entry**. The top cards (**Cash in Hand**, **Today's Sales**, **Net Profit**, **Pending Credit**) update immediately.
+4. **Print On-Demand:** Select any entry from the list on the right and click **Print Receipt** to preview the 58mm/80mm thermal receipt.
+
+### Hinglish Steps
+1. Master PIN se kholne ke baad **दैनिक हिसाब और गल्ला खोलें →** par click karein.
+2. **Quick Auto-Fill:** Jaise `Rahul 500 chai udhaar` likhein aur **ऑटो-भरें** dabayein — form apne aap bhar jayega.
+3. **Save First:** **एंट्री सेव करें** dabayein. Upar ke 4 card (गल्ला नकद, आज की बिक्री, मुनाफा, बाकी उधार) turant update honge.
+4. **Print On-Demand:** Zaroorat ho toh list se entry chun kar **रसीद प्रिंट करें** dabayein.
+
+### Self-Check Checklist (Phase 6C)
+- [ ] **Cashflow Check:** Cash Sale se `Cash in Hand` badhta hai; Expense se ghatta hai; Udhaar Sale se `Pending Credit` badhta hai.
+- [ ] **Automated Test Check:** `.\test.ps1` chalane par **18/18 tests PASS** dikhte hain.
