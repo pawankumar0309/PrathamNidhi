@@ -73,6 +73,7 @@ dotnet list D:\ParthamNidhi\windows\PrathamNidhi.slnx package --vulnerable
 | **Application** | `RecordEntryUseCase` / `GetBusinessSummaryUseCase` / `ParseQuickEntryUseCase` | 3-in-1 Entry save, Customer credit update, Item auto-learn, aur Role-isolated Summary. |
 | **Infrastructure** | `ReceiptFormatter.cs` / `SqlCipherCustomerRepository` / `SqlCipherItemRepository` | 58mm/80mm Thermal + A4 HTML receipt, Customer Udhaar, aur ItemRateHistory (last 10). |
 | **Infrastructure** | `SupportedLocales.cs` / `EncryptedBackupService.cs` / `SqlCipherSyncQueueRepository` | 24 Indian languages (+ RTL), 7-day `BACKUP_PENDING` + USB export, aur AES-256-GCM `SyncQueue`. |
+| **Infrastructure** | `ShadowSnapshotService.cs` / `NamedPipeIpcServer.cs` / `WindowsSapiSpeechService.cs` | Read-only `.hdbx` shadow recovery, zero-port Named Pipe IPC, aur offline SAPI5 TTS readout. |
 | **Application** | `OwnerLoginUseCase` / `ClockTamperingGuard` / `DayLockAndAdjustmentUseCase` | 4–8 digit PIN lockout, system clock rollback check, midnight `IsLocked`, aur `Adjustment`. |
 | **Tests** | `SqlCipherDbTests.cs` / `SmokeTests.cs` / `InputValidationTests.cs` / `EnvironmentPathsTests.cs` | Encryption check, 10-table smoke test, galat input rejection, aur 4-environment isolation tests. |
 | **Database** | `database/` (`Tables/`, `Indexes/`, `Queries/`) | Visual SQL documentation taaki har developer ko tables aur queries saaf dikhen. |

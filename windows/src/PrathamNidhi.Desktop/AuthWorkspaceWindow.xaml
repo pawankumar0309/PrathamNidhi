@@ -55,9 +55,12 @@
           <Button x:Name="BtnRunDayLock" Padding="16,10" FontWeight="Bold" BorderThickness="0" Margin="0,0,0,10"
                   Background="{StaticResource BrandPrimaryBrush}" Foreground="{StaticResource SurfaceBrush}"
                   Cursor="Hand" Click="OnRunDayLockClick" />
-          <Button x:Name="BtnOpenEntries" Padding="16,11" FontWeight="Bold" BorderThickness="0"
+          <Button x:Name="BtnOpenEntries" Padding="16,11" FontWeight="Bold" BorderThickness="0" Margin="0,0,0,10"
                   Background="{StaticResource BrandPrimaryDarkBrush}" Foreground="{StaticResource SurfaceBrush}"
                   Cursor="Hand" Click="OnOpenEntriesClick" />
+          <Button x:Name="BtnExportBackup" Padding="16,10" FontWeight="Bold" BorderThickness="0"
+                  Background="{StaticResource SuccessDarkBrush}" Foreground="{StaticResource SurfaceBrush}"
+                  Cursor="Hand" Click="OnExportBackupClick" />
         </StackPanel>
 
         <TextBlock x:Name="TxtFeedback" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource BrandTilakBrush}"

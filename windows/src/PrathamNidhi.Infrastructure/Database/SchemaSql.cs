@@ -124,5 +124,6 @@ internal static class SchemaSql
         CREATE INDEX IF NOT EXISTS idx_sync_pending ON SyncQueue(Status, LogicalClock, OriginDeviceId);
 
         INSERT OR IGNORE INTO SchemaInfo(Version, AppliedAtUtc) VALUES (1, datetime('now'));
+        PRAGMA wal_checkpoint(TRUNCATE);
         """;
 }

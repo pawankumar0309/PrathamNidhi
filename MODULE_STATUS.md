@@ -1,6 +1,6 @@
 # PrathamNidhi — Module Status & Phase Handover
 
-**Last Updated:** 2026-12-14 (Phase 6D Complete • 24 Languages, Urdu RTL, GIGW 3.0 Accessibility, Encrypted Backup & E2EE SyncQueue)  
+**Last Updated:** 2026-12-14 (Windows Phase 6E Complete • Shadow Snapshot, Named Pipe IPC, Offline TTS & Backup UI • Ready for Android Phase 7A)  
 **Product Name:** `PrathamNidhi` (प्रथम निधि)  
 **Baseline Version:** `v1.0.0`  
 **Audit Tracker:** [`Document/00_Project_Audit_Tracker_v1.0.0.md`](./Document/00_Project_Audit_Tracker_v1.0.0.md)
@@ -53,6 +53,11 @@
 - **GIGW 3.0 Accessibility:** `AccessibilitySettings`, `A−`/`A+` font scaling, High Contrast toggle in `MainWindow.xaml`.
 - **Backup & E2EE Sync:** `EncryptedBackupService` (7-day `BACKUP_PENDING`), `SyncCryptoHelper` (AES-256-GCM), `SqlCipherSyncQueueRepository`, `database/Queries/06_SyncAndBackupQueries.sql`.
 
-## 6. Next Pending / Future Phases
-- **Phase 6E (Hardware Security & Android App):** Windows `SYSTEM` ACL Guard Service, Offline Silero VAD + Sherpa-ONNX Voice Engine, Android (`Kotlin + Jetpack Compose`) Dual-Mode App (`DeviceAdminReceiver`).
+## 6. Windows Phase 6E Completed (Shadow Recovery, Local IPC & Offline Voice)
+- **Shadow Recovery:** `ShadowSnapshotService.cs` + `RecoveryCoordinatorUseCase.cs` (read-only `.hdbx.bak` snapshots + auto-restore).
+- **Zero-Port Local IPC:** `NamedPipeIpcServer.cs` (`PrathamNidhi_IPC` Windows Named Pipe, zero open localhost HTTP ports).
+- **Offline Voice & Backup UI:** `WindowsSapiSpeechService.cs` (zero-dependency SAPI5 TTS) + `Export Encrypted Backup` button in `AuthWorkspaceWindow`.
+
+## 7. Next Pending / Future Phases
+- **Android App (Kotlin + Jetpack Compose):** Clean Architecture (`core-domain` → `core-application` → `core-infrastructure` → `app`), SQLCipher `.hdbx`, `DeviceAdminReceiver` kiosk lock, TalkBack, 24 languages, and Bluetooth/Wi-Fi Direct / E2EE P2P sync.
 - **Phase 7 (SuperAdmin Anonymous Count & Notice/Ad Strip — `BR-35`):** Background anonymous install/online heartbeat (`0 KB` shop data, skips offline) + non-intrusive notice/ad toggle managed from SuperAdmin dashboard.

@@ -46,6 +46,7 @@ public partial class AuthWorkspaceWindow : Window
         BtnRecoveryUnlock.Content = _text.Get("login.btn_recovery");
         BtnRunDayLock.Content = _text.Get("home.btn_lock_past");
         BtnOpenEntries.Content = _text.Get("home.btn_open_entries");
+        BtnExportBackup.Content = _text.Get("home.btn_backup");
     }
 
     private void SwitchInitialPanel()
@@ -135,6 +136,16 @@ public partial class AuthWorkspaceWindow : Window
         if (_currentUser is null) { return; }
         DailyEntryWindow window = new(_text, new AppDbContext(_dbPath, _dbKey), _currentUser) { Owner = this };
         window.ShowDialog();
+    }
+
+    private async void OnExportBackupClick(object sender, RoutedEventArgs e)
+    {
+        if (_currentUser is null) { return; }
+        AppDbContext db = new(_dbPath, _dbKey);
+        BackupAndSyncUseCase backup = new(new EncryptedBackupService(), new SqlCipherSyncQueueRepository(db), new SqlCipherActivityLogRepository(db));
+        string saved = await backup.ExportBackupAsync(_dbPath, Path.Combine(_recoveryFolder, "Backups"), _currentUser.UserId, Environment.MachineName);
+        TxtFeedback.Foreground = (System.Windows.Media.Brush)FindResource("SuccessDarkBrush");
+        TxtFeedback.Text = $"{_text.Get("home.backup_saved")} {saved}";
     }
 
     private OwnerLoginUseCase CreateLoginUseCase()
