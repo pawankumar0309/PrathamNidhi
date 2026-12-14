@@ -24,5 +24,22 @@
   "phase6a.ready_body": "आपके डिवाइस पर सब कुछ तैयार है।\n\nआपका व्यापार डेटा पूरी तरह सुरक्षित और ऑफलाइन आपके पास रहेगा। आगे यहाँ मालिक PIN सेटअप और डेली बिलिंग स्क्रीन खुलेगी।",
   "error.no_connectivity": "ऑफलाइन — एंट्री सुरक्षित सेव हो गई है, सिंक कतार में है।",
   "error.pin_failed": "गलत PIN। कृपया फिर से प्रयास करें।",
-  "error.clock_tampering": "फ़ोन/PC की तारीख़ पीछे की गई है। एंट्री ब्लॉक है।"
+  "error.pin_locked": "कई बार गलत PIN डाला गया। अपनी 24-शब्दों की Recovery Key से खोलें।",
+  "error.clock_tampering": "फ़ोन/PC की तारीख़ पीछे की गई है। एंट्री ब्लॉक है।",
+  "setup.title": "अपना व्यापार सेटअप करें",
+  "setup.subtitle": "अपना मास्टर PIN बनाएं। सारा डेटा ऑफलाइन आपके डिवाइस पर रहेगा।",
+  "setup.owner_label": "मालिक का नाम",
+  "setup.pin_label": "मास्टर PIN (4–8 अंक)",
+  "setup.btn_create": "अकाउंट बनाएं और Recovery Key सेव करें",
+  "setup.invalid_pin": "कृपया 4 से 8 अंकों का सही PIN डालें।",
+  "setup.invalid_name": "कृपया मालिक का नाम लिखें।",
+  "setup.success": "अकाउंट बन गया! आपकी 24-शब्दों की Recovery_Key.txt यहाँ सेव हुई है:",
+  "login.title": "मालिक लॉगिन",
+  "login.subtitle": "अपना हिसाब खोलने के लिए मास्टर PIN डालें।",
+  "login.btn_unlock": "खोलें",
+  "login.recovery_label": "24-शब्दों की Recovery Key",
+  "login.btn_recovery": "Recovery Key से खोलें",
+  "home.welcome": "स्वागत है",
+  "home.daylock_ok": "डे-लॉक सुरक्षा: सक्रिय (रात 11:59 बजे ऑटो-लॉक)",
+  "home.btn_lock_past": "पिछले दिन लॉक चेक चलाएं"
 }

@@ -1,6 +1,6 @@
 # PrathamNidhi — Module Status & Phase Handover
 
-**Last Updated:** 2026-12-12 (Phase 6A Complete • Windows `.NET 10` Clean Architecture + SQLCipher `.hdbx` + Saffron Theme)  
+**Last Updated:** 2026-12-14 (Phase 6B Complete • Owner PIN Setup, 5-Try Lockout, ClockTamperingGuard, Midnight Day-Lock & Adjustment)  
 **Product Name:** `PrathamNidhi` (प्रथम निधि)  
 **Baseline Version:** `v1.0.0`  
 **Audit Tracker:** [`Document/00_Project_Audit_Tracker_v1.0.0.md`](./Document/00_Project_Audit_Tracker_v1.0.0.md)
@@ -38,8 +38,12 @@
 - **Clean Architecture Layers:** `PrathamNidhi.Core` (pure entities/interfaces), `PrathamNidhi.Application` (`InitDatabaseUseCase`, `SaveBillUseCase` + input validation), `PrathamNidhi.Utils` (`PinHashHelper`), `PrathamNidhi.Infrastructure` (SQLCipher `.hdbx` `AppDbContext`, 10-Table `SchemaSql`, `RecoveryKeyService`), `PrathamNidhi.Desktop` (`ThemeTokens.xaml` PrathamDocs Saffron Palette), `PrathamNidhi.Tests` (10/10 Unit + Smoke + Validation tests).
 - **Database Project, Guides & User Manual:** [`database/README.md`](./database/README.md) (10 tables + queries), [`docs/DEVELOPER_GUIDE_EN_HI.md`](./docs/DEVELOPER_GUIDE_EN_HI.md), [`docs/user-manual/USER_MANUAL_EN_HI.md`](./docs/user-manual/USER_MANUAL_EN_HI.md) (with real screenshot `01_desktop_home.png`), and [`docs/qa/PrathamNidhi_QA_Tracker.csv`](./docs/qa/PrathamNidhi_QA_Tracker.csv).
 
-## 3. Next Pending / Future Phases
-- **Phase 6B (Onboarding, Roles & Day-Lock):** Master PIN login screen, Staff Role Isolation, `11:59 PM` Auto-Day-Lock, `CLOCK_TAMPERING`, and `Adjustment / Wapsi`.
-- **Phase 6C (3-in-1 Billing, Offline Voice AI & Print):** 1-tap mic (Silero VAD + Sherpa-ONNX), 58mm/80mm ESC/POS + A4 PDF.
+## 3. Phase 6B Completed (Onboarding, Auth & Day-Lock)
+- **Use Cases:** `OwnerLoginUseCase` (4–8 digit PIN, 5-try `PIN_FAILED` lockout, `Recovery_Key.txt` unlock), `ClockTamperingGuard` (`CLOCK_TAMPERING`), `DayLockAndAdjustmentUseCase` (`11:59 PM` `IsLocked = 1`, `SoftDelete`, `Adjustment` via `RefBillId`).
+- **Infrastructure & DB:** `SqlCipherActivityLogRepository`, `SqlCipherDayLockRepository`, `SqlCipherAuthRepository`, `database/Queries/04_DayLockAndActivityQueries.sql`.
+- **Pure WPF UI:** `AuthWorkspaceWindow.xaml` & `.cs` wired to `Get Started →` with zero hardcoded text/colors.
+
+## 4. Next Pending / Future Phases
+- **Phase 6C (3-in-1 Billing, Offline Voice AI & Print):** Daily 3-in-1 billing screen, live Galla & Udhaar ledger, 1-tap mic (Silero VAD + Sherpa-ONNX), 58mm/80mm ESC/POS + A4 PDF.
 - **Phase 6D (24 Languages, GIGW 3.0 Accessibility & Sync):** 24-locale JSON, Narrator/NVDA + Accessibility Drawer, `SYSTEM` ACL guard, E2EE P2P / USB Force-Pull.
 - **Phase 7 (SuperAdmin Anonymous Count & Notice/Ad Strip — `BR-35`):** Background anonymous install/online heartbeat (`0 KB` shop data, skips offline) + non-intrusive footer/side notice/ad toggle managed from SuperAdmin dashboard.

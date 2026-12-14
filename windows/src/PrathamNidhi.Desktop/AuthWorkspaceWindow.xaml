@@ -1,0 +1,65 @@
+<Window x:Class="PrathamNidhi.Desktop.AuthWorkspaceWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PrathamNidhi"
+        Icon="/Assets/prathamnidhi.ico"
+        Height="560" Width="620" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource AppBgBrush}"
+        AutomationProperties.Name="PrathamNidhi Account Setup and Login">
+  <Grid Margin="24">
+    <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderLightBrush}"
+            BorderThickness="1" CornerRadius="14" Padding="28">
+      <StackPanel VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+          <Image Source="/Assets/pratham-logo.png" Width="42" Height="42" Margin="0,0,12,0" />
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock x:Name="TxtHeaderTitle" FontSize="20" FontWeight="Bold" Foreground="{StaticResource BrandPrimaryDarkBrush}" />
+            <TextBlock x:Name="TxtHeaderSub" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" />
+          </StackPanel>
+        </StackPanel>
+
+        <!-- Setup Panel -->
+        <StackPanel x:Name="PanelSetup" Visibility="Collapsed">
+          <TextBlock x:Name="LblOwnerName" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+          <TextBox x:Name="TxtOwnerName" Padding="10,8" Margin="0,5,0,14" FontSize="14" AutomationProperties.Name="Owner Name" />
+          <TextBlock x:Name="LblSetupPin" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+          <PasswordBox x:Name="PwdSetupPin" Padding="10,8" Margin="0,5,0,18" FontSize="14" MaxLength="8" AutomationProperties.Name="Master PIN" />
+          <Button x:Name="BtnCreateAccount" Padding="18,11" FontWeight="Bold" FontSize="14" BorderThickness="0"
+                  Background="{StaticResource BrandPrimaryBrush}" Foreground="{StaticResource SurfaceBrush}"
+                  Cursor="Hand" Click="OnCreateAccountClick" />
+        </StackPanel>
+
+        <!-- Login Panel -->
+        <StackPanel x:Name="PanelLogin" Visibility="Collapsed">
+          <TextBlock x:Name="LblLoginPin" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+          <PasswordBox x:Name="PwdLoginPin" Padding="10,8" Margin="0,5,0,14" FontSize="14" MaxLength="8" AutomationProperties.Name="Login PIN" />
+          <Button x:Name="BtnUnlock" Padding="18,11" FontWeight="Bold" FontSize="14" BorderThickness="0"
+                  Background="{StaticResource BrandPrimaryBrush}" Foreground="{StaticResource SurfaceBrush}"
+                  Cursor="Hand" Click="OnUnlockClick" />
+          <StackPanel x:Name="PanelRecovery" Visibility="Collapsed" Margin="0,16,0,0">
+            <TextBlock x:Name="LblRecoveryKey" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource BrandTilakBrush}" />
+            <TextBox x:Name="TxtRecoveryPhrase" Padding="10,8" Margin="0,5,0,10" FontSize="12.5" />
+            <Button x:Name="BtnRecoveryUnlock" Padding="14,9" FontWeight="Bold" BorderThickness="0"
+                    Background="{StaticResource BrandPrimaryDarkBrush}" Foreground="{StaticResource SurfaceBrush}"
+                    Cursor="Hand" Click="OnRecoveryUnlockClick" />
+          </StackPanel>
+        </StackPanel>
+
+        <!-- Authenticated Workspace Panel -->
+        <StackPanel x:Name="PanelWorkspace" Visibility="Collapsed">
+          <TextBlock x:Name="TxtWelcomeUser" FontSize="18" FontWeight="Bold" Foreground="{StaticResource SuccessDarkBrush}" Margin="0,0,0,8" />
+          <Border Background="{StaticResource SuccessLightBrush}" BorderBrush="{StaticResource SuccessBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,16">
+            <TextBlock x:Name="TxtDayLockStatus" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource SuccessDarkBrush}" />
+          </Border>
+          <Button x:Name="BtnRunDayLock" Padding="16,10" FontWeight="Bold" BorderThickness="0"
+                  Background="{StaticResource BrandPrimaryBrush}" Foreground="{StaticResource SurfaceBrush}"
+                  Cursor="Hand" Click="OnRunDayLockClick" />
+        </StackPanel>
+
+        <TextBlock x:Name="TxtFeedback" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource BrandTilakBrush}"
+                   Margin="0,14,0,0" TextWrapping="Wrap" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>
