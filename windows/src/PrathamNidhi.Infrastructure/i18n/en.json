@@ -70,5 +70,18 @@
   "a11y.voice_guide": "Voice Guide",
   "home.btn_backup": "Export Encrypted Backup",
   "home.backup_saved": "Encrypted backup saved to:",
-  "error.backup_pending": "Backup pending: 7+ days since your last encrypted USB backup."
+  "error.backup_pending": "Backup pending: 7+ days since your last encrypted USB backup.",
+  "setup.confirm_pin_label": "Confirm Master PIN",
+  "setup.pin_mismatch": "PIN and Confirm PIN do not match.",
+  "pin.view": "👁 View",
+  "pin.hide": "🙈 Hide",
+  "entry.btn_speak": "🎤 Speak",
+  "entry.btn_reports": "📊 Reports",
+  "entry.btn_delete": "🗑️ Delete",
+  "entry.btn_lock": "🔒 Lock",
+  "entry.deleted_ok": "Entry soft-deleted safely.",
+  "entry.delete_locked": "Past date is locked. Record an Adjustment entry for today instead.",
+  "entry.search_hint": "Search bill # or type...",
+  "entry.voice_hint": "Offline Voice AI: Speak or type 'Rahul 500 chai udhaar' then click AI Auto-Fill.",
+  "report.title": "Business Summary & Udhaar Report"
 }

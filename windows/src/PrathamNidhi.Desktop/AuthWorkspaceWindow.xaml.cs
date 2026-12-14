@@ -1,5 +1,6 @@
 using System.IO;
 using System.Windows;
+using System.Windows.Controls;
 using PrathamNidhi.Application.UseCases;
 using PrathamNidhi.Core.Entities;
 using PrathamNidhi.Core.Enums;
@@ -18,7 +19,8 @@ public partial class AuthWorkspaceWindow : Window
     private readonly string _recoveryFolder;
     private readonly string _dbKey = Environment.MachineName + "-PrathamNidhi-LocalKey";
     private OwnerLoginUseCase? _loginUseCase;
-    private AppUser? _currentUser;
+    private bool _showSetupPin;
+    private bool _showLoginPin;
 
     public AuthWorkspaceWindow(IAppTextService textService)
     {
@@ -39,14 +41,14 @@ public partial class AuthWorkspaceWindow : Window
         Title = _text.Get("brand.name");
         LblOwnerName.Text = _text.Get("setup.owner_label");
         LblSetupPin.Text = _text.Get("setup.pin_label");
+        LblConfirmPin.Text = _text.Get("setup.confirm_pin_label");
         BtnCreateAccount.Content = _text.Get("setup.btn_create");
         LblLoginPin.Text = _text.Get("setup.pin_label");
         BtnUnlock.Content = _text.Get("login.btn_unlock");
         LblRecoveryKey.Text = _text.Get("login.recovery_label");
         BtnRecoveryUnlock.Content = _text.Get("login.btn_recovery");
-        BtnRunDayLock.Content = _text.Get("home.btn_lock_past");
-        BtnOpenEntries.Content = _text.Get("home.btn_open_entries");
-        BtnExportBackup.Content = _text.Get("home.btn_backup");
+        BtnToggleSetupPin.Content = _text.Get("pin.view");
+        BtnToggleLoginPin.Content = _text.Get("pin.view");
     }
 
     private void SwitchInitialPanel()
@@ -56,18 +58,41 @@ public partial class AuthWorkspaceWindow : Window
         PanelLogin.Visibility = exists ? Visibility.Visible : Visibility.Collapsed;
         TxtHeaderTitle.Text = _text.Get(exists ? "login.title" : "setup.title");
         TxtHeaderSub.Text = _text.Get(exists ? "login.subtitle" : "setup.subtitle");
-        if (exists)
-        {
-            _loginUseCase = CreateLoginUseCase();
-        }
+        if (exists) { _loginUseCase = CreateLoginUseCase(); }
     }
+
+    private void OnToggleSetupPinClick(object sender, RoutedEventArgs e)
+    {
+        _showSetupPin = !_showSetupPin;
+        TogglePinPair(PwdSetupPin, TxtSetupPinVisible, _showSetupPin);
+        TogglePinPair(PwdConfirmPin, TxtConfirmPinVisible, _showSetupPin);
+        BtnToggleSetupPin.Content = _text.Get(_showSetupPin ? "pin.hide" : "pin.view");
+    }
+
+    private void OnToggleLoginPinClick(object sender, RoutedEventArgs e)
+    {
+        _showLoginPin = !_showLoginPin;
+        TogglePinPair(PwdLoginPin, TxtLoginPinVisible, _showLoginPin);
+        BtnToggleLoginPin.Content = _text.Get(_showLoginPin ? "pin.hide" : "pin.view");
+    }
+
+    private static void TogglePinPair(PasswordBox pwd, TextBox txt, bool show)
+    {
+        if (show) { txt.Text = pwd.Password; pwd.Visibility = Visibility.Collapsed; txt.Visibility = Visibility.Visible; }
+        else { pwd.Password = txt.Text; txt.Visibility = Visibility.Collapsed; pwd.Visibility = Visibility.Visible; }
+    }
+
+    private static string ReadPin(PasswordBox pwd, TextBox txt, bool isVisible) =>
+        isVisible ? txt.Text : pwd.Password;
 
     private async void OnCreateAccountClick(object sender, RoutedEventArgs e)
     {
         string name = TxtOwnerName.Text.Trim();
-        string pin = PwdSetupPin.Password;
+        string pin = ReadPin(PwdSetupPin, TxtSetupPinVisible, _showSetupPin);
+        string confirm = ReadPin(PwdConfirmPin, TxtConfirmPinVisible, _showSetupPin);
         if (string.IsNullOrWhiteSpace(name)) { TxtFeedback.Text = _text.Get("setup.invalid_name"); return; }
         if (!OwnerLoginUseCase.IsValidPinFormat(pin)) { TxtFeedback.Text = _text.Get("setup.invalid_pin"); return; }
+        if (pin != confirm) { TxtFeedback.Text = _text.Get("setup.pin_mismatch"); return; }
 
         try
         {
@@ -83,12 +108,9 @@ public partial class AuthWorkspaceWindow : Window
     private async void OnUnlockClick(object sender, RoutedEventArgs e)
     {
         _loginUseCase ??= CreateLoginUseCase();
-        LoginResult res = await _loginUseCase.LoginAsync(PwdLoginPin.Password, Environment.MachineName);
-        if (res.Success && res.User is not null)
-        {
-            await EnterWorkspaceAsync(res.User);
-            return;
-        }
+        string pin = ReadPin(PwdLoginPin, TxtLoginPinVisible, _showLoginPin);
+        LoginResult res = await _loginUseCase.LoginAsync(pin, Environment.MachineName);
+        if (res.Success && res.User is not null) { await OpenDashboardDirectAsync(res.User); return; }
         PanelRecovery.Visibility = _loginUseCase.IsLockedOut ? Visibility.Visible : Visibility.Collapsed;
         TxtFeedback.Text = _text.Get(_loginUseCase.IsLockedOut ? "error.pin_locked" : "error.pin_failed");
     }
@@ -103,49 +125,25 @@ public partial class AuthWorkspaceWindow : Window
             return;
         }
         AppUser? owner = await new SqlCipherAuthRepository(new AppDbContext(_dbPath, _dbKey)).GetPrimaryOwnerAsync();
-        if (owner is not null) { await EnterWorkspaceAsync(owner); }
+        if (owner is not null) { await OpenDashboardDirectAsync(owner); }
     }
 
-    private async Task EnterWorkspaceAsync(AppUser user)
+    private async Task OpenDashboardDirectAsync(AppUser user)
     {
-        ClockTamperingGuard guard = new(new SqlCipherActivityLogRepository(new AppDbContext(_dbPath, _dbKey)));
+        AppDbContext db = new(_dbPath, _dbKey);
+        ClockTamperingGuard guard = new(new SqlCipherActivityLogRepository(db));
         if (await guard.CheckClockAsync(DateTime.UtcNow, user.UserId, Environment.MachineName) == AppErrorCode.ClockTampering)
         {
             TxtFeedback.Text = _text.Get("error.clock_tampering");
             return;
         }
-        _currentUser = user;
-        PanelLogin.Visibility = Visibility.Collapsed;
-        PanelWorkspace.Visibility = Visibility.Visible;
-        TxtWelcomeUser.Text = $"{_text.Get("home.welcome")}, {user.FullName} ({user.Role})";
-        TxtDayLockStatus.Text = _text.Get("home.daylock_ok");
-        TxtFeedback.Text = string.Empty;
-    }
+        DayLockAndAdjustmentUseCase dayLock = new(new SqlCipherDayLockRepository(db), new SqlCipherBillRepository(db), new SqlCipherActivityLogRepository(db));
+        await dayLock.LockPastDaysAsync(DateTime.Now.ToString("yyyy-MM-dd"), user.UserId, Environment.MachineName);
 
-    private async void OnRunDayLockClick(object sender, RoutedEventArgs e)
-    {
-        if (_currentUser is null) { return; }
-        AppDbContext db = new(_dbPath, _dbKey);
-        DayLockAndAdjustmentUseCase useCase = new(new SqlCipherDayLockRepository(db), new SqlCipherBillRepository(db), new SqlCipherActivityLogRepository(db));
-        int locked = await useCase.LockPastDaysAsync(DateTime.Now.ToString("yyyy-MM-dd"), _currentUser.UserId, Environment.MachineName);
-        TxtDayLockStatus.Text = $"{_text.Get("home.daylock_ok")} ({locked})";
-    }
-
-    private void OnOpenEntriesClick(object sender, RoutedEventArgs e)
-    {
-        if (_currentUser is null) { return; }
-        DailyEntryWindow window = new(_text, new AppDbContext(_dbPath, _dbKey), _currentUser) { Owner = this };
-        window.ShowDialog();
-    }
-
-    private async void OnExportBackupClick(object sender, RoutedEventArgs e)
-    {
-        if (_currentUser is null) { return; }
-        AppDbContext db = new(_dbPath, _dbKey);
-        BackupAndSyncUseCase backup = new(new EncryptedBackupService(), new SqlCipherSyncQueueRepository(db), new SqlCipherActivityLogRepository(db));
-        string saved = await backup.ExportBackupAsync(_dbPath, Path.Combine(_recoveryFolder, "Backups"), _currentUser.UserId, Environment.MachineName);
-        TxtFeedback.Foreground = (System.Windows.Media.Brush)FindResource("SuccessDarkBrush");
-        TxtFeedback.Text = $"{_text.Get("home.backup_saved")} {saved}";
+        Hide();
+        DailyEntryWindow dashboard = new(_text, db, user, _dbPath, _recoveryFolder) { Owner = Owner };
+        dashboard.ShowDialog();
+        Close();
     }
 
     private OwnerLoginUseCase CreateLoginUseCase()

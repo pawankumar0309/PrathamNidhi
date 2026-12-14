@@ -3,69 +3,95 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="PrathamNidhi"
         Icon="/Assets/prathamnidhi.ico"
-        Height="700" Width="980" MinHeight="620" MinWidth="860"
+        Height="740" Width="1060" MinHeight="640" MinWidth="900"
         WindowStartupLocation="CenterOwner"
         Background="{StaticResource AppBgBrush}"
         AutomationProperties.Name="Daily Entries and Cashflow">
-  <Grid Margin="20">
+  <Grid Margin="18">
     <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
       <RowDefinition Height="Auto" />
       <RowDefinition Height="Auto" />
       <RowDefinition Height="*" />
     </Grid.RowDefinitions>
 
+    <!-- Top Header Bar -->
+    <DockPanel Grid.Row="0" Margin="0,0,0,14" LastChildFill="False">
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+        <Image Source="/Assets/pratham-logo.png" Width="32" Height="32" Margin="0,0,10,0" />
+        <TextBlock x:Name="TxtOwnerBadge" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+        <Button x:Name="BtnReports" Padding="12,7" Margin="0,0,8,0" FontWeight="SemiBold" BorderThickness="1"
+                BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource BrandPrimaryLightBrush}"
+                Foreground="{StaticResource BrandPrimaryDarkBrush}" Cursor="Hand" Click="OnReportsClick" />
+        <Button x:Name="BtnBackup" Padding="12,7" Margin="0,0,8,0" FontWeight="SemiBold" BorderThickness="0"
+                Background="{StaticResource SuccessDarkBrush}" Foreground="{StaticResource SurfaceBrush}"
+                Cursor="Hand" Click="OnBackupClick" />
+        <Button x:Name="BtnLock" Padding="12,7" FontWeight="SemiBold" BorderThickness="1"
+                BorderBrush="{StaticResource BorderLightBrush}" Background="{StaticResource SurfaceBrush}"
+                Foreground="{StaticResource TextSecondaryBrush}" Cursor="Hand" Click="OnLockClick" />
+      </StackPanel>
+    </DockPanel>
+
     <!-- Live Summary Strip -->
-    <UniformGrid Grid.Row="0" Columns="4" Margin="0,0,0,16">
+    <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,14">
       <Border Background="{StaticResource SuccessLightBrush}" BorderBrush="{StaticResource SuccessBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,6,0">
         <StackPanel>
-          <TextBlock x:Name="LblSumCash" FontSize="12" Foreground="{StaticResource SuccessDarkBrush}" FontWeight="SemiBold" />
-          <TextBlock x:Name="ValSumCash" FontSize="20" FontWeight="Bold" Foreground="{StaticResource SuccessDarkBrush}" Margin="0,4,0,0" />
+          <TextBlock x:Name="LblSumCash" FontSize="12.5" Foreground="{StaticResource SuccessDarkBrush}" FontWeight="SemiBold" />
+          <TextBlock x:Name="ValSumCash" FontSize="22" FontWeight="Bold" Foreground="{StaticResource SuccessDarkBrush}" Margin="0,4,0,0" />
         </StackPanel>
       </Border>
       <Border Background="{StaticResource BrandPrimaryLightBrush}" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="14" Margin="4,0">
         <StackPanel>
-          <TextBlock x:Name="LblSumSales" FontSize="12" Foreground="{StaticResource BrandPrimaryDarkBrush}" FontWeight="SemiBold" />
-          <TextBlock x:Name="ValSumSales" FontSize="20" FontWeight="Bold" Foreground="{StaticResource BrandPrimaryDarkBrush}" Margin="0,4,0,0" />
+          <TextBlock x:Name="LblSumSales" FontSize="12.5" Foreground="{StaticResource BrandPrimaryDarkBrush}" FontWeight="SemiBold" />
+          <TextBlock x:Name="ValSumSales" FontSize="22" FontWeight="Bold" Foreground="{StaticResource BrandPrimaryDarkBrush}" Margin="0,4,0,0" />
         </StackPanel>
       </Border>
       <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderLightBrush}" BorderThickness="1" CornerRadius="10" Padding="14" Margin="4,0">
         <StackPanel>
-          <TextBlock x:Name="LblSumProfit" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold" />
-          <TextBlock x:Name="ValSumProfit" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,4,0,0" />
+          <TextBlock x:Name="LblSumProfit" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold" />
+          <TextBlock x:Name="ValSumProfit" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,4,0,0" />
         </StackPanel>
       </Border>
       <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="14" Margin="6,0,0,0">
         <StackPanel>
-          <TextBlock x:Name="LblSumCredit" FontSize="12" Foreground="{StaticResource BrandTilakBrush}" FontWeight="SemiBold" />
-          <TextBlock x:Name="ValSumCredit" FontSize="20" FontWeight="Bold" Foreground="{StaticResource BrandTilakBrush}" Margin="0,4,0,0" />
+          <TextBlock x:Name="LblSumCredit" FontSize="12.5" Foreground="{StaticResource BrandTilakBrush}" FontWeight="SemiBold" />
+          <TextBlock x:Name="ValSumCredit" FontSize="22" FontWeight="Bold" Foreground="{StaticResource BrandTilakBrush}" Margin="0,4,0,0" />
         </StackPanel>
       </Border>
     </UniformGrid>
 
-    <!-- Quick Voice/Text Auto-Fill -->
-    <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,0,16">
+    <!-- Offline Voice AI Bar -->
+    <Border Grid.Row="2" Background="{StaticResource BrandPrimarySubtleBrush}" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,0,14">
       <DockPanel LastChildFill="True">
-        <Button x:Name="BtnParse" DockPanel.Dock="Right" Padding="16,8" FontWeight="Bold" BorderThickness="0" Margin="10,0,0,0"
-                Background="{StaticResource BrandPrimaryDarkBrush}" Foreground="{StaticResource SurfaceBrush}" Cursor="Hand" Click="OnParseClick" />
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Bottom">
+          <Button x:Name="BtnSpeak" Padding="14,8" FontWeight="Bold" BorderThickness="1" Margin="8,0,0,0"
+                  BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource SurfaceBrush}"
+                  Foreground="{StaticResource BrandPrimaryDarkBrush}" Cursor="Hand" Click="OnSpeakClick" />
+          <Button x:Name="BtnParse" Padding="16,8" FontWeight="Bold" BorderThickness="0" Margin="8,0,0,0"
+                  Background="{StaticResource BrandPrimaryDarkBrush}" Foreground="{StaticResource SurfaceBrush}"
+                  Cursor="Hand" Click="OnParseClick" />
+        </StackPanel>
         <StackPanel>
-          <TextBlock x:Name="LblQuick" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}" />
-          <TextBox x:Name="TxtQuickInput" Padding="8,6" Margin="0,4,0,0" FontSize="13.5" AutomationProperties.Name="Quick Entry Input" />
+          <TextBlock x:Name="LblQuick" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource BrandPrimaryDarkBrush}" />
+          <TextBox x:Name="TxtQuickInput" Padding="8,7" Margin="0,5,0,0" FontSize="13.5" AutomationProperties.Name="Quick Entry Input" />
         </StackPanel>
       </DockPanel>
     </Border>
 
-    <!-- Entry Form (Left) + Today's Entries & Print (Right) -->
-    <Grid Grid.Row="2">
+    <!-- Entry Form (Left) + Rich Entry Cards with Delete & Print (Right) -->
+    <Grid Grid.Row="3">
       <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="420" />
+        <ColumnDefinition Width="400" />
         <ColumnDefinition Width="*" />
       </Grid.ColumnDefinitions>
 
       <Border Grid.Column="0" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderLightBrush}" BorderThickness="1" CornerRadius="10" Padding="18" Margin="0,0,10,0">
         <StackPanel>
           <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-            <ComboBox x:Name="CmbEntryType" Width="175" Padding="8,6" Margin="0,0,10,0" SelectedIndex="0" />
-            <ComboBox x:Name="CmbPaymentMode" Width="175" Padding="8,6" SelectedIndex="0" />
+            <ComboBox x:Name="CmbEntryType" Width="170" Padding="8,6" Margin="0,0,10,0" SelectedIndex="0" />
+            <ComboBox x:Name="CmbPaymentMode" Width="170" Padding="8,6" SelectedIndex="0" />
           </StackPanel>
           <TextBlock x:Name="LblParty" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
           <TextBox x:Name="TxtParty" Padding="8,7" Margin="0,4,0,10" FontSize="13.5" />
@@ -79,11 +105,34 @@
         </StackPanel>
       </Border>
 
-      <Border Grid.Column="1" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderLightBrush}" BorderThickness="1" CornerRadius="10" Padding="18" Margin="10,0,0,0">
+      <Border Grid.Column="1" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderLightBrush}" BorderThickness="1" CornerRadius="10" Padding="16" Margin="10,0,0,0">
         <DockPanel LastChildFill="True">
-          <Button x:Name="BtnPrintReceipt" DockPanel.Dock="Bottom" Padding="14,10" FontWeight="Bold" BorderThickness="0" Margin="0,12,0,0"
-                  Background="{StaticResource BrandPrimaryDarkBrush}" Foreground="{StaticResource SurfaceBrush}" Cursor="Hand" Click="OnPrintClick" />
-          <ListBox x:Name="LstTodayBills" BorderBrush="{StaticResource BorderLightBrush}" FontSize="13" />
+          <TextBox x:Name="TxtSearchBills" DockPanel.Dock="Top" Padding="8,6" Margin="0,0,0,10" FontSize="13"
+                   TextChanged="OnSearchChanged" AutomationProperties.Name="Search Entries" />
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="LstBillCards">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Background="{StaticResource AppBgBrush}" BorderBrush="{StaticResource BorderLightBrush}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,8">
+                    <DockPanel LastChildFill="True">
+                      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                        <Button Content="{Binding PrintLabel}" Tag="{Binding BillId}" Padding="10,5" Margin="6,0,0,0" FontWeight="SemiBold"
+                                BorderThickness="1" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource BrandPrimaryLightBrush}"
+                                Foreground="{StaticResource BrandPrimaryDarkBrush}" Cursor="Hand" Click="OnCardPrintClick" />
+                        <Button Content="{Binding DeleteLabel}" Tag="{Binding BillId}" Padding="10,5" Margin="6,0,0,0" FontWeight="SemiBold"
+                                BorderThickness="0" Background="{StaticResource DangerLightColor}" Foreground="{StaticResource BrandTilakBrush}"
+                                Cursor="Hand" Click="OnCardDeleteClick" />
+                      </StackPanel>
+                      <StackPanel>
+                        <TextBlock Text="{Binding TitleLine}" FontWeight="Bold" FontSize="13.5" Foreground="{StaticResource TextPrimaryBrush}" />
+                        <TextBlock Text="{Binding SubLine}" FontSize="12" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0" />
+                      </StackPanel>
+                    </DockPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
         </DockPanel>
       </Border>
     </Grid>

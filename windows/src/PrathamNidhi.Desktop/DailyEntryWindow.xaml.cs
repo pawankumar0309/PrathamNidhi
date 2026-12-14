@@ -1,3 +1,4 @@
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using PrathamNidhi.Application.UseCases;
@@ -7,22 +8,29 @@ using PrathamNidhi.Core.Interfaces;
 using PrathamNidhi.Infrastructure.Database;
 using PrathamNidhi.Infrastructure.Printing;
 using PrathamNidhi.Infrastructure.Repositories;
+using PrathamNidhi.Infrastructure.Security;
 using PrathamNidhi.Infrastructure.Speech;
 
 namespace PrathamNidhi.Desktop;
+
+public sealed record BillCardItem(string BillId, string TitleLine, string SubLine, string PrintLabel, string DeleteLabel);
 
 public partial class DailyEntryWindow : Window
 {
     private readonly IAppTextService _text;
     private readonly AppDbContext _db;
     private readonly AppUser _user;
+    private readonly string _dbPath;
+    private readonly string _backupFolder;
     private IReadOnlyList<Bill> _todayBills = [];
 
-    public DailyEntryWindow(IAppTextService text, AppDbContext db, AppUser user)
+    public DailyEntryWindow(IAppTextService text, AppDbContext db, AppUser user, string dbPath = "", string backupFolder = "")
     {
         _text = text;
         _db = db;
         _user = user;
+        _dbPath = dbPath;
+        _backupFolder = backupFolder;
         InitializeComponent();
         ApplyLabels();
         Loaded += async (_, _) => await RefreshDashboardAsync();
@@ -31,17 +39,22 @@ public partial class DailyEntryWindow : Window
     private void ApplyLabels()
     {
         Title = _text.Get("entry.window_title");
-        LblSumCash.Text = _text.Get("summary.cash");
-        LblSumSales.Text = _text.Get("summary.sales");
-        LblSumProfit.Text = _text.Get("summary.profit");
-        LblSumCredit.Text = _text.Get("summary.receivables");
-        LblQuick.Text = _text.Get("entry.quick_label");
-        BtnParse.Content = _text.Get("entry.btn_parse");
+        TxtOwnerBadge.Text = $"{_user.FullName} ({_user.Role})  •  {DateTime.Now:dd MMM yyyy}";
+        BtnReports.Content = _text.Get("entry.btn_reports");
+        BtnBackup.Content = _text.Get("home.btn_backup");
+        BtnLock.Content = _text.Get("entry.btn_lock");
+        LblSumCash.Text = $"💵 {_text.Get("summary.cash")}";
+        LblSumSales.Text = $"📈 {_text.Get("summary.sales")}";
+        LblSumProfit.Text = $"💰 {_text.Get("summary.profit")}";
+        LblSumCredit.Text = $"📋 {_text.Get("summary.receivables")}";
+        LblQuick.Text = _text.Get("entry.voice_hint");
+        BtnSpeak.Content = _text.Get("entry.btn_speak");
+        BtnParse.Content = $"✨ {_text.Get("entry.btn_parse")}";
         LblParty.Text = _text.Get("entry.party_label");
         LblItem.Text = _text.Get("entry.item_label");
         LblAmount.Text = _text.Get("entry.amount_label");
         BtnSaveEntry.Content = _text.Get("entry.btn_save");
-        BtnPrintReceipt.Content = _text.Get("entry.btn_print");
+        TxtSearchBills.ToolTip = _text.Get("entry.search_hint");
         PopulateDropdowns();
     }
 
@@ -55,6 +68,12 @@ public partial class DailyEntryWindow : Window
         CmbPaymentMode.Items.Add(new ComboBoxItem { Content = _text.Get("entry.mode_cash"), Tag = PaymentMode.Cash });
         CmbPaymentMode.Items.Add(new ComboBoxItem { Content = _text.Get("entry.mode_udhaar"), Tag = PaymentMode.Udhaar });
         CmbPaymentMode.SelectedIndex = 0;
+    }
+
+    private void OnSpeakClick(object sender, RoutedEventArgs e)
+    {
+        new WindowsSapiSpeechService().SpeakAsync(_text.Get("entry.voice_hint"));
+        TxtQuickInput.Focus();
     }
 
     private void OnParseClick(object sender, RoutedEventArgs e)
@@ -90,17 +109,59 @@ public partial class DailyEntryWindow : Window
         catch (Exception ex) { TxtEntryStatus.Text = ex.Message; }
     }
 
-    private void OnPrintClick(object sender, RoutedEventArgs e)
+    private void OnCardPrintClick(object sender, RoutedEventArgs e)
     {
-        int idx = LstTodayBills.SelectedIndex >= 0 ? LstTodayBills.SelectedIndex : 0;
-        if (_todayBills.Count == 0 || idx >= _todayBills.Count)
+        if (sender is Button btn && btn.Tag is string billId)
         {
-            TxtEntryStatus.Text = _text.Get("entry.select_to_print");
-            return;
+            Bill? bill = _todayBills.FirstOrDefault(b => b.BillId == billId);
+            if (bill is null) { return; }
+            string receipt = new ReceiptFormatter().FormatThermalReceipt(bill, _text.Get("brand.name"));
+            MessageBox.Show(receipt, _text.Get("entry.btn_print"), MessageBoxButton.OK, MessageBoxImage.Information);
         }
-        string receipt = new ReceiptFormatter().FormatThermalReceipt(_todayBills[idx], _text.Get("brand.name"));
-        MessageBox.Show(receipt, _text.Get("entry.btn_print"), MessageBoxButton.OK, MessageBoxImage.Information);
     }
+
+    private async void OnCardDeleteClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button btn || btn.Tag is not string billId) { return; }
+        DayLockAndAdjustmentUseCase dayLock = new(new SqlCipherDayLockRepository(_db), new SqlCipherBillRepository(_db), new SqlCipherActivityLogRepository(_db));
+        try
+        {
+            await dayLock.SoftDeleteTodayBillAsync(billId, DateTime.Now.ToString("yyyy-MM-dd"), _user.UserId, Environment.MachineName);
+            TxtEntryStatus.Text = _text.Get("entry.deleted_ok");
+            await RefreshDashboardAsync();
+        }
+        catch (InvalidOperationException)
+        {
+            TxtEntryStatus.Text = _text.Get("entry.delete_locked");
+        }
+    }
+
+    private async void OnReportsClick(object sender, RoutedEventArgs e)
+    {
+        string today = DateTime.Now.ToString("yyyy-MM-dd");
+        BusinessSummary summary = await new GetBusinessSummaryUseCase(new SqlCipherSummaryRepository(_db))
+            .ExecuteAsync(today, today, _user.Role);
+        string report = $"{_text.Get("report.title")} ({today})\n" +
+                        $"------------------------------------\n" +
+                        $"{_text.Get("summary.cash")}: ₹ {summary.CashInHand:0.##}\n" +
+                        $"{_text.Get("summary.sales")}: ₹ {summary.TotalSales:0.##}\n" +
+                        $"{_text.Get("summary.profit")}: ₹ {summary.NetProfit:0.##}\n" +
+                        $"{_text.Get("summary.receivables")}: ₹ {summary.TotalReceivables:0.##}\n" +
+                        $"Total Entries Today: {_todayBills.Count}";
+        MessageBox.Show(report, _text.Get("report.title"), MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    private async void OnBackupClick(object sender, RoutedEventArgs e)
+    {
+        if (string.IsNullOrEmpty(_dbPath) || string.IsNullOrEmpty(_backupFolder)) { return; }
+        BackupAndSyncUseCase backup = new(new EncryptedBackupService(), new SqlCipherSyncQueueRepository(_db), new SqlCipherActivityLogRepository(_db));
+        string saved = await backup.ExportBackupAsync(_dbPath, Path.Combine(_backupFolder, "Backups"), _user.UserId, Environment.MachineName);
+        TxtEntryStatus.Text = $"{_text.Get("home.backup_saved")} {saved}";
+    }
+
+    private void OnLockClick(object sender, RoutedEventArgs e) => Close();
+
+    private void OnSearchChanged(object sender, TextChangedEventArgs e) => BindBillCards();
 
     private async Task RefreshDashboardAsync()
     {
@@ -111,8 +172,18 @@ public partial class DailyEntryWindow : Window
         ValSumSales.Text = $"₹ {summary.TotalSales:0.##}";
         ValSumProfit.Text = $"₹ {summary.NetProfit:0.##}";
         ValSumCredit.Text = $"₹ {summary.TotalReceivables:0.##}";
-
         _todayBills = await new SqlCipherBillRepository(_db).GetBillsByDateAsync(today, _user.Role == UserRole.Owner);
-        LstTodayBills.ItemsSource = _todayBills.Select(b => $"{b.BillNumber}  •  {b.BillType} ({b.PaymentMode})  •  ₹{b.TotalAmount:0.##}").ToList();
+        BindBillCards();
+    }
+
+    private void BindBillCards()
+    {
+        string q = TxtSearchBills.Text.Trim();
+        string printLbl = _text.Get("entry.btn_print");
+        string delLbl = _text.Get("entry.btn_delete");
+        LstBillCards.ItemsSource = _todayBills
+            .Where(b => string.IsNullOrEmpty(q) || b.BillNumber.Contains(q, StringComparison.OrdinalIgnoreCase) || b.BillType.ToString().Contains(q, StringComparison.OrdinalIgnoreCase))
+            .Select(b => new BillCardItem(b.BillId, $"{b.BillNumber}  •  ₹ {b.TotalAmount:0.##}", $"{b.BillType} ({b.PaymentMode})  •  {b.BillDateLocal}", printLbl, delLbl))
+            .ToList();
     }
 }
