@@ -43,6 +43,12 @@ class AppDbContext(
     private fun requireDb(): SQLiteDatabase =
         db ?: error("Vault is not initialized. Call initializeVault first.")
 
+    /**
+     * Creates a [Phase7BRepositoryAdapter] backed by this initialized SQLCipher database.
+     */
+    fun createPhase7BAdapter(): Phase7BRepositoryAdapter =
+        Phase7BRepositoryAdapter { requireDb() }
+
     override fun findActiveOwner(): AppUser? {
         val cursor = requireDb().rawQuery(
             "SELECT UserId, FullName, Role, PinHash, FailedPinAttempts, IsLocked, IsActive, CreatedAtUtc " +

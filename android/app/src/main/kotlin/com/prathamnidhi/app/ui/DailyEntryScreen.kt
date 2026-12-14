@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -13,10 +14,12 @@ import com.prathamnidhi.app.theme.ThemeTokens
 import com.prathamnidhi.application.usecases.ParseQuickEntryUseCase
 
 /**
- * 3-in-1 Daily Entry screen (Udhaar / Jama / Kharch + Quick Entry parser).
+ * 3-in-1 Daily Entry screen (Udhaar / Jama / Kharch + Quick Entry parser) with Owner header.
  */
 @Composable
 fun DailyEntryScreen(
+    ownerName: String,
+    onLockVault: () -> Unit,
     onSaveEntry: (customerName: String, amount: Double, entryType: String) -> String
 ) {
     var quickInput by remember { mutableStateOf("") }
@@ -31,7 +34,17 @@ fun DailyEntryScreen(
             .background(ThemeTokens.AppBg)
             .padding(16.dp)
     ) {
-        Text("Daily Entry (3-in-1)", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = ThemeTokens.TextPrimary)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column {
+                Text("Daily Entry (3-in-1)", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = ThemeTokens.TextPrimary)
+                Text("Welcome, $ownerName", fontSize = 13.sp, color = ThemeTokens.TextMuted)
+            }
+            OutlinedButton(onClick = onLockVault) { Text("Lock") }
+        }
         Spacer(modifier = Modifier.height(12.dp))
 
         OutlinedTextField(
@@ -90,7 +103,7 @@ fun DailyEntryScreen(
                 }
                 status?.let {
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(it, color = ThemeTokens.BrandPrimaryDark, fontSize = 13.sp)
+                    Text(it, color = ThemeTokens.SuccessDark, fontSize = 13.sp)
                 }
             }
         }
