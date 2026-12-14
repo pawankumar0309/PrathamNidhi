@@ -32,4 +32,24 @@
 - [ ] **Database Check:** `DB Browser (SQLCipher)` se test `.hdbx` file kholne par bina password ke nahi khulti, aur sahi password se 10 tables dikhte hain.
 
 ---
-*(Next features — **Phase 6B: Master PIN Login, Day-Lock & Adjustment**, **Phase 6C: Voice Entry & Print** — will be added here with screenshots as each phase completes.)*
+
+## Feature 2: Owner Setup, PIN Login & Day-Lock (`Phase 6B`)
+
+### English Steps
+1. Click **Get Started →** on the welcome screen.
+2. **First-Time Setup:** Enter **Owner Name** and a **4–8 digit Master PIN**, then click **Create Account & Save Recovery Key**.
+   * Your 24-word `Recovery_Key.txt` is automatically saved in `Documents\PrathamNidhi\`. Move it to a safe USB pen-drive.
+3. **PIN Login & 5-Try Lock:** On subsequent launches, enter your Master PIN to unlock. Five wrong PIN tries trigger lockout — use your 24-word `Recovery_Key.txt` to unlock.
+4. **Day-Lock Guard:** Click **Run Past-Day Lock Check** (or let midnight `11:59 PM` lock past dates automatically). Past bills cannot be edited or deleted directly.
+
+### Hinglish Steps
+1. Welcome screen par **Get Started →** (ya **शुरू करें →**) par click karein.
+2. **Pehli Baar Setup:** Apna **Owner Name** aur **4–8 ankon ka Master PIN** daal kar **Create Account & Save Recovery Key** dabayein.
+   * Aapki 24-shabdon ki `Recovery_Key.txt` apne aap `Documents\PrathamNidhi\` mein save ho jayegi.
+3. **PIN Login:** Agli baar kholne par PIN se login karein. 5 baar galat PIN par lockout ho jayega — tab `Recovery_Key.txt` se khol sakte hain.
+4. **Day-Lock Guard:** Purani tareekh ke bills lock rehte hain; unmein koi bhi sudhar sirf aaj ki tareekh ki Adjustment entry se hota hai.
+
+### Self-Check Checklist (Phase 6B)
+- [ ] **Setup Check:** Pehli baar `Get Started` click karne par Owner Name + PIN form khulta hai aur `Recovery_Key.txt` save hoti hai.
+- [ ] **Lockout Check:** 5 baar galat PIN daalne par `Recovery Key` box dikhta hai.
+- [ ] **Automated Test Check:** `.\test.ps1` chalane par **15/15 tests PASS** dikhte hain.

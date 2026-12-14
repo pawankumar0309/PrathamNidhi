@@ -56,10 +56,7 @@ public partial class MainWindow : Window
 
     private void OnGetStartedClick(object sender, RoutedEventArgs e)
     {
-        MessageBox.Show(
-            _text.Get("phase6a.ready_body"),
-            _text.Get("phase6a.ready_title"),
-            MessageBoxButton.OK,
-            MessageBoxImage.Information);
+        AuthWorkspaceWindow workspace = new(_text) { Owner = this };
+        workspace.ShowDialog();
     }
 }

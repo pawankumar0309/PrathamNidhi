@@ -67,7 +67,9 @@ dotnet list D:\ParthamNidhi\windows\PrathamNidhi.slnx package --vulnerable
 | **Infrastructure** | `Repositories/SqlCipherBillRepository.cs` | `Bill` save/read karna aur Staff role ke liye Purchase rate hide karna. |
 | **Infrastructure** | `Security/RecoveryKeyService.cs` | 24-word offline recovery key generate karke `Recovery_Key.txt` save karna. |
 | **Desktop (WPF)** | `Theme/ThemeTokens.xaml` | `PrathamDocs` Saffron palette (`#FF6B00`, `#E65100`, `#FFF3E0`, `#2E7D32`) ek jagah define karna. |
-| **Desktop (WPF)** | `MainWindow.xaml` & `.cs` | Pratham Logo, Zero-Tracking Trust Bar, 4 Feature Cards, aur `Get Started` action button. |
+| **Desktop (WPF)** | `MainWindow.xaml` & `.cs` | Pratham Logo, Zero-Tracking Trust Bar, 4 Feature Cards, live EN/HI switcher, aur `Get Started` button. |
+| **Desktop (WPF)** | `AuthWorkspaceWindow.xaml` & `.cs` | Phase 6B Owner Setup, 5-try PIN Login + Recovery Key unlock, aur Day-Lock Workspace. |
+| **Application** | `OwnerLoginUseCase` / `ClockTamperingGuard` / `DayLockAndAdjustmentUseCase` | 4–8 digit PIN lockout, system clock rollback check, midnight `IsLocked`, aur `Adjustment`. |
 | **Tests** | `SqlCipherDbTests.cs` / `SmokeTests.cs` / `InputValidationTests.cs` / `EnvironmentPathsTests.cs` | Encryption check, 10-table smoke test, galat input rejection, aur 4-environment isolation tests. |
 | **Database** | `database/` (`Tables/`, `Indexes/`, `Queries/`) | Visual SQL documentation taaki har developer ko tables aur queries saaf dikhen. |
 

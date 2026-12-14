@@ -24,5 +24,22 @@
   "phase6a.ready_body": "Everything is set up and ready on your device.\n\nYour business data stays safe and offline with you. Owner PIN setup and daily billing will open here next.",
   "error.no_connectivity": "Offline — entry saved safely and queued for sync.",
   "error.pin_failed": "Incorrect PIN. Please try again.",
-  "error.clock_tampering": "Device date rollback detected. Entry blocked."
+  "error.pin_locked": "Too many wrong PIN attempts. Unlock with your 24-word Recovery Key.",
+  "error.clock_tampering": "Device date rollback detected. Entry blocked.",
+  "setup.title": "Set Up Your Business",
+  "setup.subtitle": "Create your Master PIN. Everything stays offline on this device.",
+  "setup.owner_label": "Owner Name",
+  "setup.pin_label": "Master PIN (4-8 digits)",
+  "setup.btn_create": "Create Account & Save Recovery Key",
+  "setup.invalid_pin": "Please enter a valid 4 to 8 digit numeric PIN.",
+  "setup.invalid_name": "Please enter the Owner name.",
+  "setup.success": "Account created! Your 24-word Recovery_Key.txt has been saved to:",
+  "login.title": "Owner Login",
+  "login.subtitle": "Enter your Master PIN to open your accounts.",
+  "login.btn_unlock": "Unlock",
+  "login.recovery_label": "24-Word Recovery Key",
+  "login.btn_recovery": "Unlock with Recovery Key",
+  "home.welcome": "Welcome",
+  "home.daylock_ok": "Day-Lock Guard: Active (11:59 PM Auto-Lock)",
+  "home.btn_lock_past": "Run Past-Day Lock Check"
 }
