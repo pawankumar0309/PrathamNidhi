@@ -58,6 +58,9 @@
 - **Zero-Port Local IPC:** `NamedPipeIpcServer.cs` (`PrathamNidhi_IPC` Windows Named Pipe, zero open localhost HTTP ports).
 - **Offline Voice & Backup UI:** `WindowsSapiSpeechService.cs` (zero-dependency SAPI5 TTS) + `Export Encrypted Backup` button in `AuthWorkspaceWindow`.
 
-## 7. Next Pending / Future Phases
-- **Android App (Kotlin + Jetpack Compose):** Clean Architecture (`core-domain` → `core-application` → `core-infrastructure` → `app`), SQLCipher `.hdbx`, `DeviceAdminReceiver` kiosk lock, TalkBack, 24 languages, and Bluetooth/Wi-Fi Direct / E2EE P2P sync.
-- **Phase 7 (SuperAdmin Anonymous Count & Notice/Ad Strip — `BR-35`):** Background anonymous install/online heartbeat (`0 KB` shop data, skips offline) + non-intrusive notice/ad toggle managed from SuperAdmin dashboard.
+## 7. Android Phase 7A–7D Implemented (Pending GitHub Actions CI Build)
+- **Clean Architecture (`android/`):** `core-domain` → `core-application` → `core-infrastructure` → `app` with exact Windows entity naming (`AppUser`, `Customer`, `Bill`, `BillItem`, `ActivityLog`, `CatalogItem`, `BusinessSummary`, `ParsedEntryPreview`, `AccessibilitySettings`, `LocaleOption`, `SyncQueueItem`).
+- **Phase 7A (Foundation & Auth):** `InitDatabaseUseCase`, `OwnerLoginUseCase` (5-try lockout), `SaveBillUseCase`, `PinHashHelper`, SQLCipher `.hdbx` 10-table `SchemaSql` + `AppDbContext`, Windows Saffron `ThemeTokens`, `pratham_logo.png`, `AuthScreen`, and `.github/workflows/android-ci.yml`.
+- **Phase 7B (Day-Lock, 3-in-1 & Print):** `ClockTamperingGuard`, `DayLockAndAdjustmentUseCase`, `RecordEntryUseCase`, `GetBusinessSummaryUseCase`, `ParseQuickEntryUseCase`, `ReceiptFormatter` (Thermal + A4 HTML), and `DailyEntryScreen`.
+- **Phase 7C (24 Languages, Accessibility, Backup & Sync):** `SupportedLocales` (24 languages + RTL), `SyncCryptoHelper` (AES-256-GCM), `EncryptedBackupService` (`.hdbx.bak`).
+- **Phase 7D (Hardware, TTS, IPC & BR-35):** `AndroidSpeechService` (offline TTS), `LocalSocketIpcServer` (zero-port IPC), `PrathamDeviceAdminReceiver` (Kiosk), `AnonymousHeartbeatService` (`BR-35`).
