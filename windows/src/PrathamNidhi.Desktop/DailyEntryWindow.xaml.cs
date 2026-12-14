@@ -56,13 +56,13 @@ public partial class DailyEntryWindow : Window
         BtnReports.Content = _text.Get("entry.btn_reports");
         BtnBackup.Content = _text.Get("home.btn_backup");
         BtnLock.Content = _text.Get("entry.btn_lock");
-        LblSumCash.Text = $"💵 {_text.Get("summary.cash")}";
-        LblSumSales.Text = $"📈 {_text.Get("summary.sales")}";
-        LblSumProfit.Text = $"💰 {_text.Get("summary.profit")}";
-        LblSumCredit.Text = $"📋 {_text.Get("summary.receivables")}";
+        LblSumCash.Text = _text.Get("summary.cash");
+        LblSumSales.Text = _text.Get("summary.sales");
+        LblSumProfit.Text = _text.Get("summary.profit");
+        LblSumCredit.Text = _text.Get("summary.receivables");
         LblQuick.Text = _text.Get("entry.voice_hint");
-        BtnSpeak.Content = _text.Get("entry.btn_speak");
-        BtnParse.Content = $"✨ {_text.Get("entry.btn_parse")}";
+        TxtBtnSpeak.Text = _text.Get("entry.btn_speak");
+        TxtBtnParse.Text = _text.Get("entry.btn_parse");
         LblParty.Text = _text.Get("entry.party_label");
         LblItem.Text = _text.Get("entry.item_label");
         LblAmount.Text = _text.Get("entry.amount_label");
@@ -72,10 +72,10 @@ public partial class DailyEntryWindow : Window
         BtnFilterUpi.Content = _text.Get("entry.mode_upi");
         BtnFilterUdhaar.Content = _text.Get("entry.mode_udhaar");
         BtnFilterExpense.Content = _text.Get("entry.type_expense");
-        ChipCash.Content = $"💰 {_text.Get("entry.mode_cash")}";
-        ChipUpi.Content = $"📱 {_text.Get("entry.mode_upi")}";
-        ChipUdhaar.Content = $"📒 {_text.Get("entry.mode_udhaar")}";
-        ChipExpense.Content = $"💸 {_text.Get("entry.type_expense")}";
+        ChipCash.Content = _text.Get("entry.mode_cash");
+        ChipUpi.Content = _text.Get("entry.mode_upi");
+        ChipUdhaar.Content = _text.Get("entry.mode_udhaar");
+        ChipExpense.Content = _text.Get("entry.type_expense");
         TxtSearchBills.ToolTip = _text.Get("entry.search_hint");
         PopulateDropdowns();
     }
@@ -193,7 +193,7 @@ public partial class DailyEntryWindow : Window
     private async void OnSpeakClick(object sender, RoutedEventArgs e)
     {
         BtnSpeak.IsEnabled = false;
-        BtnSpeak.Content = "🔴 Listening...";
+        TxtBtnSpeak.Text = "Listening...";
         try
         {
             string? spoken = await new WindowsSapiSpeechService().ListenOnceAsync();
@@ -207,7 +207,7 @@ public partial class DailyEntryWindow : Window
         }
         finally
         {
-            BtnSpeak.Content = _text.Get("entry.btn_speak");
+            TxtBtnSpeak.Text = _text.Get("entry.btn_speak");
             BtnSpeak.IsEnabled = true;
         }
     }

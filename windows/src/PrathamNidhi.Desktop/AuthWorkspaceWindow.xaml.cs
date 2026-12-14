@@ -171,8 +171,10 @@ public partial class AuthWorkspaceWindow : Window
         try
         {
             Hide();
-            DailyEntryWindow dashboard = new(_text, db, user, _dbPath, _recoveryFolder) { Owner = Owner };
+            Owner?.Hide();
+            DailyEntryWindow dashboard = new(_text, db, user, _dbPath, _recoveryFolder);
             dashboard.ShowDialog();
+            Owner?.Show();
             Close();
         }
         catch (Exception ex)

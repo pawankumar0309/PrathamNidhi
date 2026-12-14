@@ -70,7 +70,7 @@
   "a11y.font_inc": "A+",
   "a11y.font_dec": "A−",
   "a11y.voice_guide": "वॉइस गाइड",
-  "home.btn_backup": "सुरक्षित बैकअप एक्सपोर्ट करें",
+  "home.btn_backup": "बैकअप",
   "home.backup_saved": "सुरक्षित बैकअप यहाँ सेव हुआ:",
   "error.backup_pending": "बैकअप बाकी: पिछले सुरक्षित USB बैकअप को 7 दिन से ज़्यादा हो गए हैं।",
   "setup.confirm_pin_label": "पिन दोबारा डालें (Confirm PIN)",

@@ -3,8 +3,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="PrathamNidhi"
         Icon="pack://application:,,,/PrathamNidhi.Desktop;component/Assets/prathamnidhi.ico"
-        Height="780" Width="1140" MinHeight="660" MinWidth="960"
-        WindowStartupLocation="CenterOwner"
+        WindowState="Maximized"
+        Height="760" Width="1180" MinHeight="620" MinWidth="820"
+        WindowStartupLocation="CenterScreen"
         Background="{StaticResource AppBgBrush}"
         PreviewKeyDown="OnWindowKeyDown"
         AutomationProperties.Name="Daily Entries and Cashflow">
@@ -28,33 +29,33 @@
       <RowDefinition Height="*" />
     </Grid.RowDefinitions>
 
-    <!-- Top Header Bar -->
-    <DockPanel Grid.Row="0" Margin="0,0,0,12" LastChildFill="False">
-      <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+    <!-- Responsive Top Header Bar (WrapPanel prevents any clipping on smaller windows) -->
+    <DockPanel Grid.Row="0" Margin="0,0,0,12" LastChildFill="True">
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,12,4">
         <Image Source="pack://application:,,,/PrathamNidhi.Desktop;component/Assets/pratham-logo.png" Width="32" Height="32" Margin="0,0,10,0" />
         <TextBlock x:Name="TxtOwnerBadge" FontSize="14.5" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" />
       </StackPanel>
-      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
-        <ComboBox x:Name="CmbLanguage" Width="135" Margin="0,0,8,0" Padding="8,5" FontWeight="SemiBold"
+      <WrapPanel HorizontalAlignment="Right" VerticalAlignment="Center">
+        <ComboBox x:Name="CmbLanguage" Width="140" Margin="0,0,6,4" Padding="8,5" FontWeight="SemiBold"
                   SelectionChanged="OnLanguageChanged" AutomationProperties.Name="Language Selector" />
-        <Button x:Name="BtnKhata" Padding="11,7" Margin="0,0,6,0" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
+        <Button x:Name="BtnKhata" Padding="11,7" Margin="0,0,6,4" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
                 BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource SurfaceBrush}"
                 Foreground="{StaticResource BrandPrimaryDarkBrush}" Click="OnKhataClick" />
-        <Button x:Name="BtnShop" Padding="11,7" Margin="0,0,6,0" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
+        <Button x:Name="BtnShop" Padding="11,7" Margin="0,0,6,4" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
                 BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource SurfaceBrush}"
                 Foreground="{StaticResource BrandPrimaryDarkBrush}" Click="OnShopClick" />
-        <Button x:Name="BtnStaff" Padding="11,7" Margin="0,0,6,0" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
+        <Button x:Name="BtnStaff" Padding="11,7" Margin="0,0,6,4" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
                 BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource SurfaceBrush}"
                 Foreground="{StaticResource BrandPrimaryDarkBrush}" Click="OnStaffClick" />
-        <Button x:Name="BtnReports" Padding="11,7" Margin="0,0,6,0" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
+        <Button x:Name="BtnReports" Padding="11,7" Margin="0,0,6,4" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
                 BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource BrandPrimaryLightBrush}"
                 Foreground="{StaticResource BrandPrimaryDarkBrush}" Click="OnReportsClick" />
-        <Button x:Name="BtnBackup" Padding="11,7" Margin="0,0,6,0" FontWeight="SemiBold" BorderThickness="0" Style="{StaticResource HoverBtnStyle}"
+        <Button x:Name="BtnBackup" Padding="11,7" Margin="0,0,6,4" FontWeight="SemiBold" BorderThickness="0" Style="{StaticResource HoverBtnStyle}"
                 Background="{StaticResource SuccessDarkBrush}" Foreground="{StaticResource SurfaceBrush}" Click="OnBackupClick" />
-        <Button x:Name="BtnLock" Padding="11,7" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
+        <Button x:Name="BtnLock" Padding="11,7" Margin="0,0,0,4" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
                 BorderBrush="{StaticResource BorderLightBrush}" Background="{StaticResource SurfaceBrush}"
                 Foreground="{StaticResource TextSecondaryBrush}" Click="OnLockClick" />
-      </StackPanel>
+      </WrapPanel>
     </DockPanel>
 
     <!-- Live Summary Strip -->
@@ -93,15 +94,27 @@
       </DockPanel>
     </Border>
 
-    <!-- Offline Voice AI Bar -->
+    <!-- Offline Voice AI Bar with Google-style Vector Mic & AI Sparkles -->
     <Border Grid.Row="3" Background="{StaticResource BrandPrimarySubtleBrush}" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,12">
       <DockPanel LastChildFill="True">
         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Bottom">
           <Button x:Name="BtnSpeak" Padding="14,8" FontWeight="Bold" BorderThickness="1" Margin="8,0,0,0" Style="{StaticResource HoverBtnStyle}"
                   BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource SurfaceBrush}"
-                  Foreground="{StaticResource BrandPrimaryDarkBrush}" Click="OnSpeakClick" />
+                  Foreground="{StaticResource BrandPrimaryDarkBrush}" Click="OnSpeakClick">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="M12,14C13.66,14 15,12.66 15,11V5C15,3.34 13.66,2 12,2C10.34,2 9,3.34 9,5V11C9,12.66 10.34,14 12,14M17.3,11C17.3,14 14.76,16.1 12,16.1C9.24,16.1 6.7,14 6.7,11H5C5,14.41 7.72,17.23 11,17.72V21H13V17.72C16.28,17.23 19,14.41 19,11H17.3Z"
+                    Fill="#EA4335" Width="15" Height="15" Stretch="Uniform" Margin="0,0,6,0" />
+              <TextBlock x:Name="TxtBtnSpeak" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
           <Button x:Name="BtnParse" Padding="16,8" FontWeight="Bold" BorderThickness="0" Margin="8,0,0,0" Style="{StaticResource HoverBtnStyle}"
-                  Background="{StaticResource BrandPrimaryDarkBrush}" Foreground="{StaticResource SurfaceBrush}" Click="OnParseClick" />
+                  Background="{StaticResource BrandPrimaryDarkBrush}" Foreground="{StaticResource SurfaceBrush}" Click="OnParseClick">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="M19,9L20.25,6.25L23,5L20.25,3.75L19,1L17.75,3.75L15,5L17.75,6.25L19,9M11.5,9.5L9,4L6.5,9.5L1,12L6.5,14.5L9,20L11.5,14.5L17,12L11.5,9.5M19,15L17.75,17.75L15,19L17.75,20.25L19,23L20.25,20.25L23,19L20.25,17.75L19,15Z"
+                    Fill="White" Width="15" Height="15" Stretch="Uniform" Margin="0,0,6,0" />
+              <TextBlock x:Name="TxtBtnParse" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
         </StackPanel>
         <StackPanel>
           <TextBlock x:Name="LblQuick" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource BrandPrimaryDarkBrush}" />
@@ -110,63 +123,66 @@
       </DockPanel>
     </Border>
 
-    <!-- Entry Form (Left) + Filter Pills & Color-Coded Cards (Right) -->
+    <!-- Responsive Entry Form (Left) + Filter Pills & Color-Coded Cards (Right) -->
     <Grid Grid.Row="4">
       <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="420" />
-        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="1*" MinWidth="360" />
+        <ColumnDefinition Width="1.35*" MinWidth="380" />
       </Grid.ColumnDefinitions>
 
       <Border Grid.Column="0" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderLightBrush}" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,10,0">
-        <StackPanel>
-          <UniformGrid Columns="4" Margin="0,0,0,10">
-            <Button x:Name="ChipCash" Content="💰 Cash" Tag="CASH" Padding="6,7" Margin="0,0,4,0" FontSize="12" FontWeight="Bold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
-                    BorderBrush="{StaticResource SuccessBorderBrush}" Background="{StaticResource SuccessLightBrush}" Foreground="{StaticResource SuccessDarkBrush}" Click="OnQuickChipClick" />
-            <Button x:Name="ChipUpi" Content="📱 UPI" Tag="UPI" Padding="6,7" Margin="2,0" FontSize="12" FontWeight="Bold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
-                    BorderBrush="{StaticResource SuccessBorderBrush}" Background="{StaticResource SurfaceBrush}" Foreground="{StaticResource SuccessDarkBrush}" Click="OnQuickChipClick" />
-            <Button x:Name="ChipUdhaar" Content="📒 Udhaar" Tag="UDHAAR" Padding="6,7" Margin="2,0" FontSize="12" FontWeight="Bold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
-                    BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource BrandPrimaryLightBrush}" Foreground="{StaticResource BrandPrimaryDarkBrush}" Click="OnQuickChipClick" />
-            <Button x:Name="ChipExpense" Content="💸 Expense" Tag="EXPENSE" Padding="6,7" Margin="4,0,0,0" FontSize="12" FontWeight="Bold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
-                    BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource DangerLightBrush}" Foreground="{StaticResource BrandTilakBrush}" Click="OnQuickChipClick" />
-          </UniformGrid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel>
+            <WrapPanel Margin="0,0,0,10">
+              <Button x:Name="ChipCash" Tag="CASH" Padding="12,7" Margin="0,0,6,6" FontSize="12.5" FontWeight="Bold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
+                      BorderBrush="{StaticResource SuccessBorderBrush}" Background="{StaticResource SuccessLightBrush}" Foreground="{StaticResource SuccessDarkBrush}" Click="OnQuickChipClick" />
+              <Button x:Name="ChipUpi" Tag="UPI" Padding="12,7" Margin="0,0,6,6" FontSize="12.5" FontWeight="Bold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
+                      BorderBrush="{StaticResource SuccessBorderBrush}" Background="{StaticResource SurfaceBrush}" Foreground="{StaticResource SuccessDarkBrush}" Click="OnQuickChipClick" />
+              <Button x:Name="ChipUdhaar" Tag="UDHAAR" Padding="12,7" Margin="0,0,6,6" FontSize="12.5" FontWeight="Bold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
+                      BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource BrandPrimaryLightBrush}" Foreground="{StaticResource BrandPrimaryDarkBrush}" Click="OnQuickChipClick" />
+              <Button x:Name="ChipExpense" Tag="EXPENSE" Padding="12,7" Margin="0,0,0,6" FontSize="12.5" FontWeight="Bold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
+                      BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource DangerLightBrush}" Foreground="{StaticResource BrandTilakBrush}" Click="OnQuickChipClick" />
+            </WrapPanel>
 
-          <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-            <ComboBox x:Name="CmbEntryType" Width="185" Padding="8,6" Margin="0,0,10,0" SelectedIndex="0" />
-            <ComboBox x:Name="CmbPaymentMode" Width="185" Padding="8,6" SelectedIndex="0" />
+            <UniformGrid Columns="2" Margin="0,0,0,10">
+              <ComboBox x:Name="CmbEntryType" Margin="0,0,6,0" Padding="8,6" SelectedIndex="0" />
+              <ComboBox x:Name="CmbPaymentMode" Margin="6,0,0,0" Padding="8,6" SelectedIndex="0" />
+            </UniformGrid>
+
+            <TextBlock x:Name="LblParty" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+            <TextBox x:Name="TxtParty" Padding="8,7" Margin="0,4,0,2" FontSize="13.5" TextChanged="OnPartyTextChanged" />
+            <ListBox x:Name="LstPartySuggest" Visibility="Collapsed" MaxHeight="90" Margin="0,0,0,6" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" SelectionChanged="OnPartySuggestPicked" />
+
+            <TextBlock x:Name="LblItem" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+            <TextBox x:Name="TxtItem" Padding="8,7" Margin="0,4,0,2" FontSize="13.5" TextChanged="OnItemTextChanged" LostFocus="OnItemLostFocus" />
+            <ListBox x:Name="LstItemSuggest" Visibility="Collapsed" MaxHeight="90" Margin="0,0,0,6" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" SelectionChanged="OnItemSuggestPicked" />
+
+            <TextBlock x:Name="LblAmount" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+            <TextBox x:Name="TxtAmount" Padding="8,7" Margin="0,4,0,12" FontSize="14" FontWeight="Bold" />
+            <Button x:Name="BtnSaveEntry" Padding="16,11" FontWeight="Bold" FontSize="14" BorderThickness="0" Style="{StaticResource HoverBtnStyle}"
+                    Background="{StaticResource BrandPrimaryBrush}" Foreground="{StaticResource SurfaceBrush}" Click="OnSaveClick" />
+            <TextBlock Text="Shortcuts: F1 Cash • F2 UPI • F3 Udhaar • Ctrl+S Save • Ctrl+M Mic • Ctrl+P Print"
+                       FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,8,0,0" TextWrapping="Wrap" />
+            <TextBlock x:Name="TxtEntryStatus" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource SuccessDarkBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
           </StackPanel>
-          <TextBlock x:Name="LblParty" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
-          <TextBox x:Name="TxtParty" Padding="8,7" Margin="0,4,0,2" FontSize="13.5" TextChanged="OnPartyTextChanged" />
-          <ListBox x:Name="LstPartySuggest" Visibility="Collapsed" MaxHeight="90" Margin="0,0,0,6" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" SelectionChanged="OnPartySuggestPicked" />
-
-          <TextBlock x:Name="LblItem" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
-          <TextBox x:Name="TxtItem" Padding="8,7" Margin="0,4,0,2" FontSize="13.5" TextChanged="OnItemTextChanged" LostFocus="OnItemLostFocus" />
-          <ListBox x:Name="LstItemSuggest" Visibility="Collapsed" MaxHeight="90" Margin="0,0,0,6" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" SelectionChanged="OnItemSuggestPicked" />
-
-          <TextBlock x:Name="LblAmount" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
-          <TextBox x:Name="TxtAmount" Padding="8,7" Margin="0,4,0,12" FontSize="14" FontWeight="Bold" />
-          <Button x:Name="BtnSaveEntry" Padding="16,11" FontWeight="Bold" FontSize="14" BorderThickness="0" Style="{StaticResource HoverBtnStyle}"
-                  Background="{StaticResource BrandPrimaryBrush}" Foreground="{StaticResource SurfaceBrush}" Click="OnSaveClick" />
-          <TextBlock Text="Shortcuts: F1 Cash • F2 UPI • F3 Udhaar • Ctrl+S Save • Ctrl+M Mic • Ctrl+P Print"
-                     FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,8,0,0" TextWrapping="Wrap" />
-          <TextBlock x:Name="TxtEntryStatus" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource SuccessDarkBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
-        </StackPanel>
+        </ScrollViewer>
       </Border>
 
       <Border Grid.Column="1" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderLightBrush}" BorderThickness="1" CornerRadius="10" Padding="16" Margin="10,0,0,0">
         <DockPanel LastChildFill="True">
           <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10">
-            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-              <Button x:Name="BtnFilterAll" Tag="ALL" Padding="10,5" Margin="0,0,6,0" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
+            <WrapPanel Margin="0,0,0,8">
+              <Button x:Name="BtnFilterAll" Tag="ALL" Padding="10,5" Margin="0,0,6,4" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
                       BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource BrandPrimaryLightBrush}" Click="OnFilterClick" />
-              <Button x:Name="BtnFilterCash" Tag="CASH" Padding="10,5" Margin="0,0,6,0" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
+              <Button x:Name="BtnFilterCash" Tag="CASH" Padding="10,5" Margin="0,0,6,4" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
                       BorderBrush="{StaticResource BorderLightBrush}" Background="{StaticResource SurfaceBrush}" Click="OnFilterClick" />
-              <Button x:Name="BtnFilterUpi" Tag="UPI" Padding="10,5" Margin="0,0,6,0" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
+              <Button x:Name="BtnFilterUpi" Tag="UPI" Padding="10,5" Margin="0,0,6,4" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
                       BorderBrush="{StaticResource BorderLightBrush}" Background="{StaticResource SurfaceBrush}" Click="OnFilterClick" />
-              <Button x:Name="BtnFilterUdhaar" Tag="UDHAAR" Padding="10,5" Margin="0,0,6,0" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
+              <Button x:Name="BtnFilterUdhaar" Tag="UDHAAR" Padding="10,5" Margin="0,0,6,4" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
                       BorderBrush="{StaticResource BorderLightBrush}" Background="{StaticResource SurfaceBrush}" Click="OnFilterClick" />
-              <Button x:Name="BtnFilterExpense" Tag="EXPENSE" Padding="10,5" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
+              <Button x:Name="BtnFilterExpense" Tag="EXPENSE" Padding="10,5" Margin="0,0,0,4" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
                       BorderBrush="{StaticResource BorderLightBrush}" Background="{StaticResource SurfaceBrush}" Click="OnFilterClick" />
-            </StackPanel>
+            </WrapPanel>
             <TextBox x:Name="TxtSearchBills" Padding="8,6" FontSize="13" TextChanged="OnSearchChanged" AutomationProperties.Name="Search Entries" />
           </StackPanel>
 

@@ -70,7 +70,7 @@
   "a11y.font_inc": "A+",
   "a11y.font_dec": "A−",
   "a11y.voice_guide": "Voice Guide",
-  "home.btn_backup": "Export Encrypted Backup",
+  "home.btn_backup": "Backup",
   "home.backup_saved": "Encrypted backup saved to:",
   "error.backup_pending": "Backup pending: 7+ days since your last encrypted USB backup.",
   "setup.confirm_pin_label": "Confirm Master PIN",
