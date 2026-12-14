@@ -20,4 +20,16 @@ public sealed class AppTextServiceTests
         text.SetLocale("unknown");
         Assert.Contains("Everything is set up and ready", text.Get("phase6a.ready_body"));
     }
+
+    [Fact]
+    public void All24SupportedLocales_LoadEmbeddedJsonResources()
+    {
+        Assert.Equal(24, SupportedLocales.All.Count);
+        JsonAppTextService text = new("en");
+        foreach (var locale in SupportedLocales.All)
+        {
+            text.SetLocale(locale.Code);
+            Assert.False(string.IsNullOrWhiteSpace(text.Get("brand.name")));
+        }
+    }
 }
