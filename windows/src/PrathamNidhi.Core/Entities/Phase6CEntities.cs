@@ -36,7 +36,9 @@ public enum AiIntentKind
 {
     CreateEntry,
     CustomerHisab,
-    RecordJama
+    RecordJama,
+    OpenReports,
+    OpenKhata
 }
 
 /// <summary>Structured command returned by Smart AI parser.</summary>

@@ -13,6 +13,9 @@ public static partial class ParseQuickEntryUseCase
         if (string.IsNullOrWhiteSpace(input)) { return new SmartAiCommand(AiIntentKind.CreateEntry, entry); }
 
         string lower = input.Trim().ToLowerInvariant();
+        if (lower.Contains("report")) { return new SmartAiCommand(AiIntentKind.OpenReports, entry); }
+        if (lower.Contains("khata") && entry.TotalAmount <= 0) { return new SmartAiCommand(AiIntentKind.OpenKhata, entry); }
+
         bool isHisabQuery = lower.Contains("hisab") || lower.Contains("history") || lower.Contains("kitna");
         if (isHisabQuery && entry.TotalAmount <= 0)
         {

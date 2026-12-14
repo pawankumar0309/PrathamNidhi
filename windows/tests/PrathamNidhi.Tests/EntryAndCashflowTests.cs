@@ -111,6 +111,9 @@ public sealed class EntryAndCashflowTests : IDisposable
         SmartAiCommand paidDefault = ParseQuickEntryUseCase.ParseSmartCommand("Rahul 300 chai");
         Assert.Equal(AiIntentKind.CreateEntry, paidDefault.Intent);
         Assert.Equal(PaymentMode.Cash, paidDefault.Entry.PaymentMode);
+
+        Assert.Equal(AiIntentKind.OpenReports, ParseQuickEntryUseCase.ParseSmartCommand("Report do").Intent);
+        Assert.Equal(AiIntentKind.OpenKhata, ParseQuickEntryUseCase.ParseSmartCommand("Khata dikhao").Intent);
     }
 
     public void Dispose()

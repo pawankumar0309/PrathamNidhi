@@ -104,15 +104,44 @@ public partial class DailyEntryWindow : Window
         if (lastRate is > 0) { TxtAmount.Text = lastRate.Value.ToString("0.##"); }
     }
 
-    private void OnSpeakClick(object sender, RoutedEventArgs e)
+    private async void OnSpeakClick(object sender, RoutedEventArgs e)
     {
-        new WindowsSapiSpeechService().SpeakAsync(_text.Get("entry.voice_hint"));
-        TxtQuickInput.Focus();
+        BtnSpeak.IsEnabled = false;
+        BtnSpeak.Content = "🔴 Listening...";
+        try
+        {
+            string? spoken = await new WindowsSapiSpeechService().ListenOnceAsync();
+            if (string.IsNullOrWhiteSpace(spoken))
+            {
+                TxtEntryStatus.Text = "Mic/Speech not detected. Please type or check Windows Mic settings.";
+                return;
+            }
+            TxtQuickInput.Text = spoken;
+            await ProcessSmartAiCommandAsync();
+        }
+        finally
+        {
+            BtnSpeak.Content = _text.Get("entry.btn_speak");
+            BtnSpeak.IsEnabled = true;
+        }
     }
 
-    private async void OnParseClick(object sender, RoutedEventArgs e)
+    private async void OnParseClick(object sender, RoutedEventArgs e) => await ProcessSmartAiCommandAsync();
+
+    private async Task ProcessSmartAiCommandAsync()
     {
         SmartAiCommand cmd = ParseQuickEntryUseCase.ParseSmartCommand(TxtQuickInput.Text);
+        if (cmd.Intent == AiIntentKind.OpenReports)
+        {
+            new ReportsWindow(_text, _db, _user, _backupFolder) { Owner = this }.ShowDialog();
+            return;
+        }
+        if (cmd.Intent == AiIntentKind.OpenKhata)
+        {
+            new CustomerKhataWindow(_text, _db, _user) { Owner = this }.ShowDialog();
+            await RefreshDashboardAsync();
+            return;
+        }
         if (cmd.Intent == AiIntentKind.CustomerHisab && !string.IsNullOrWhiteSpace(cmd.Entry.PartyName))
         {
             new CustomerHistoryWindow(_db, _user, cmd.Entry.PartyName) { Owner = this }.ShowDialog();
