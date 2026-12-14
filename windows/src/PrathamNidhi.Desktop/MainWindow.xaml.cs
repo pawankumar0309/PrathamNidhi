@@ -1,22 +1,34 @@
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using PrathamNidhi.Core.Entities;
 using PrathamNidhi.Core.Interfaces;
+using PrathamNidhi.Infrastructure.Config;
 using PrathamNidhi.Infrastructure.Localization;
 
 namespace PrathamNidhi.Desktop;
 
 public partial class MainWindow : Window
 {
+    private readonly string _prefsFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "PrathamNidhi");
     private readonly IAppTextService _text = new JsonAppTextService("en");
     private readonly AccessibilitySettings _a11y = new();
 
     public MainWindow()
     {
         InitializeComponent();
+        SessionPreferences prefs = SessionPreferenceService.Load(_prefsFolder);
+        _text.SetLocale(prefs.PreferredLocale);
         PopulateAll24Languages();
         ApplyLocalizedText();
+        Loaded += (_, _) =>
+        {
+            if (SessionPreferenceService.IsUnlockedToday(_prefsFolder, DateTime.Now.ToString("yyyy-MM-dd")))
+            {
+                new AuthWorkspaceWindow(_text) { Owner = this }.ShowDialog();
+            }
+        };
     }
 
     private void PopulateAll24Languages()
@@ -25,7 +37,7 @@ public partial class MainWindow : Window
         {
             CmbLanguage.Items.Add(new ComboBoxItem { Content = locale.DisplayName, Tag = locale.Code });
         }
-        CmbLanguage.SelectedIndex = 0;
+        CmbLanguage.SelectedIndex = Math.Max(0, SupportedLocales.All.ToList().FindIndex(l => l.Code == _text.CurrentLocale));
     }
 
     private void OnLanguageChanged(object sender, SelectionChangedEventArgs e)

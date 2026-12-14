@@ -86,6 +86,8 @@ public partial class DailyEntryWindow : Window
         if (sender is Button btn && btn.Tag is string locale)
         {
             _text.SetLocale(locale);
+            SessionPreferences prev = SessionPreferenceService.Load(_backupFolder);
+            SessionPreferenceService.Save(_backupFolder, prev with { PreferredLocale = locale });
             ApplyLabels();
             BindBillCards();
         }
@@ -256,7 +258,11 @@ public partial class DailyEntryWindow : Window
         TxtEntryStatus.Text = $"{_text.Get("home.backup_saved")} {saved}";
     }
 
-    private void OnLockClick(object sender, RoutedEventArgs e) => Close();
+    private void OnLockClick(object sender, RoutedEventArgs e)
+    {
+        SessionPreferenceService.ClearUnlock(_backupFolder);
+        Close();
+    }
 
     private void OnSearchChanged(object sender, TextChangedEventArgs e) => BindBillCards();
 

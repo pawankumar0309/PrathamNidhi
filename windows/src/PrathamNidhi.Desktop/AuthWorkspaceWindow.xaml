@@ -49,7 +49,7 @@
         <!-- Login Panel -->
         <StackPanel x:Name="PanelLogin" Visibility="Collapsed">
           <TextBlock x:Name="LblLoginPin" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
-          <DockPanel Margin="0,5,0,14">
+          <DockPanel Margin="0,5,0,10">
             <Button x:Name="BtnToggleLoginPin" DockPanel.Dock="Right" Padding="10,6" Margin="8,0,0,0"
                     Background="{StaticResource BrandPrimaryLightBrush}" Foreground="{StaticResource BrandPrimaryDarkBrush}"
                     BorderThickness="0" FontWeight="SemiBold" Cursor="Hand" Click="OnToggleLoginPinClick" />
@@ -58,6 +58,7 @@
               <TextBox x:Name="TxtLoginPinVisible" Padding="10,8" FontSize="14" MaxLength="8" Visibility="Collapsed" />
             </Grid>
           </DockPanel>
+          <CheckBox x:Name="ChkKeepUnlocked" Content="Keep me unlocked today (no repeated PIN)" IsChecked="True" Margin="0,0,0,14" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" />
           <Button x:Name="BtnUnlock" Padding="18,11" FontWeight="Bold" FontSize="14" BorderThickness="0"
                   Background="{StaticResource BrandPrimaryBrush}" Foreground="{StaticResource SurfaceBrush}"
                   Cursor="Hand" Click="OnUnlockClick" />

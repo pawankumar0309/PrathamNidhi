@@ -5,6 +5,7 @@ using PrathamNidhi.Application.UseCases;
 using PrathamNidhi.Core.Entities;
 using PrathamNidhi.Core.Enums;
 using PrathamNidhi.Core.Interfaces;
+using PrathamNidhi.Infrastructure.Config;
 using PrathamNidhi.Infrastructure.Database;
 using PrathamNidhi.Infrastructure.Repositories;
 using PrathamNidhi.Infrastructure.Security;
@@ -34,6 +35,16 @@ public partial class AuthWorkspaceWindow : Window
         InitializeComponent();
         ApplyLabels();
         SwitchInitialPanel();
+        Loaded += async (_, _) => await TryAutoResumeAsync();
+    }
+
+    private async Task TryAutoResumeAsync()
+    {
+        string today = DateTime.Now.ToString("yyyy-MM-dd");
+        if (!File.Exists(_dbPath) || !SessionPreferenceService.IsUnlockedToday(_recoveryFolder, today)) { return; }
+        SessionPreferences prefs = SessionPreferenceService.Load(_recoveryFolder);
+        AppUser? user = await new SqlCipherUserRepository(new AppDbContext(_dbPath, _dbKey)).GetByIdAsync(prefs.LastUserId);
+        if (user is not null && user.IsActive) { await OpenDashboardDirectAsync(user); }
     }
 
     private void ApplyLabels()
@@ -145,6 +156,16 @@ public partial class AuthWorkspaceWindow : Window
         }
         DayLockAndAdjustmentUseCase dayLock = new(new SqlCipherDayLockRepository(db), new SqlCipherBillRepository(db), new SqlCipherActivityLogRepository(db));
         await dayLock.LockPastDaysAsync(DateTime.Now.ToString("yyyy-MM-dd"), user.UserId, Environment.MachineName);
+
+        bool keep = ChkKeepUnlocked.IsChecked == true;
+        SessionPreferences prev = SessionPreferenceService.Load(_recoveryFolder);
+        SessionPreferenceService.Save(_recoveryFolder, prev with
+        {
+            PreferredLocale = _text.CurrentLocale,
+            KeepUnlockedToday = keep,
+            UnlockedDateLocal = keep ? DateTime.Now.ToString("yyyy-MM-dd") : string.Empty,
+            LastUserId = user.UserId
+        });
 
         Hide();
         DailyEntryWindow dashboard = new(_text, db, user, _dbPath, _recoveryFolder) { Owner = Owner };
