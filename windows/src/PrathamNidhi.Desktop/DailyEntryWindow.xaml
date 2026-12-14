@@ -22,6 +22,9 @@
         <TextBlock x:Name="TxtOwnerBadge" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" />
       </StackPanel>
       <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+        <Button x:Name="BtnShop" Padding="12,7" Margin="0,0,8,0" FontWeight="SemiBold" BorderThickness="1"
+                BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource SurfaceBrush}"
+                Foreground="{StaticResource BrandPrimaryDarkBrush}" Cursor="Hand" Click="OnShopClick" />
         <Button x:Name="BtnStaff" Padding="12,7" Margin="0,0,8,0" FontWeight="SemiBold" BorderThickness="1"
                 BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource SurfaceBrush}"
                 Foreground="{StaticResource BrandPrimaryDarkBrush}" Cursor="Hand" Click="OnStaffClick" />

@@ -96,5 +96,12 @@
   "report.fy": "Financial Year (Apr–Mar)",
   "report.apply": "View Report",
   "report.export_excel": "📊 Export Excel (CSV)",
-  "report.export_pdf": "🖨️ Export PDF (Print)"
+  "report.export_pdf": "🖨️ Export PDF (Print)",
+  "shop.btn": "🏪 Shop",
+  "shop.title": "Shop Profile (Bill & PDF Header)",
+  "shop.name_label": "Shop / Business Name",
+  "shop.phone_label": "Phone Number (Optional)",
+  "shop.address_label": "Shop Address (Optional)",
+  "shop.btn_save": "Save Shop Details",
+  "shop.saved_ok": "Shop details saved for bills and reports."
 }

@@ -5,6 +5,7 @@ using System.Windows;
 using PrathamNidhi.Application.UseCases;
 using PrathamNidhi.Core.Entities;
 using PrathamNidhi.Core.Interfaces;
+using PrathamNidhi.Infrastructure.Config;
 using PrathamNidhi.Infrastructure.Database;
 using PrathamNidhi.Infrastructure.Repositories;
 
@@ -15,13 +16,15 @@ public partial class ReportsWindow : Window
     private readonly IAppTextService _text;
     private readonly AppDbContext _db;
     private readonly AppUser _user;
+    private readonly string _shopFolder;
     private BusinessSummary? _currentSummary;
 
-    public ReportsWindow(IAppTextService text, AppDbContext db, AppUser user)
+    public ReportsWindow(IAppTextService text, AppDbContext db, AppUser user, string shopFolder = "")
     {
         _text = text;
         _db = db;
         _user = user;
+        _shopFolder = shopFolder;
         InitializeComponent();
         ApplyLabels();
         SetRange(DateTime.Now.ToString("yyyy-MM-dd"), DateTime.Now.ToString("yyyy-MM-dd"));
@@ -83,8 +86,9 @@ public partial class ReportsWindow : Window
     private void OnExportExcelClick(object sender, RoutedEventArgs e)
     {
         if (_currentSummary is null) { return; }
+        ShopProfile shop = ShopProfileService.Load(_shopFolder);
         StringBuilder csv = new();
-        csv.AppendLine("PrathamNidhi Business Report");
+        csv.AppendLine($"{shop.ShopName} — {_text.Get("report.title")}");
         csv.AppendLine($"Period,{TxtFromDate.Text},{TxtToDate.Text}");
         csv.AppendLine("Metric,Amount (INR)");
         csv.AppendLine($"{_text.Get("summary.cash")},{_currentSummary.CashInHand:0.##}");
@@ -101,10 +105,13 @@ public partial class ReportsWindow : Window
     private void OnExportPdfClick(object sender, RoutedEventArgs e)
     {
         if (_currentSummary is null) { return; }
+        ShopProfile shop = ShopProfileService.Load(_shopFolder);
+        string sub = string.Join(" • ", new[] { shop.Phone, shop.Address }.Where(s => !string.IsNullOrWhiteSpace(s)));
         string html = $"""
             <html><body style="font-family:Segoe UI,Arial;padding:32px;" onload="window.print()">
-            <h2 style="color:#E65100;">{_text.Get("brand.name")} — {_text.Get("report.title")}</h2>
-            <p>Period: <b>{TxtFromDate.Text}</b> to <b>{TxtToDate.Text}</b></p>
+            <h2 style="color:#E65100;margin-bottom:4px;">{shop.ShopName}</h2>
+            {(string.IsNullOrEmpty(sub) ? "" : $"<p style='margin-top:0;color:#475569;'>{sub}</p>")}
+            <p><b>{_text.Get("report.title")}</b> | Period: <b>{TxtFromDate.Text}</b> to <b>{TxtToDate.Text}</b></p>
             <table border="1" cellspacing="0" cellpadding="10" style="border-collapse:collapse;width:100%;">
             <tr><th>Metric</th><th>Amount (₹)</th></tr>
             <tr><td>{_text.Get("summary.cash")}</td><td>₹ {_currentSummary.CashInHand:0.##}</td></tr>

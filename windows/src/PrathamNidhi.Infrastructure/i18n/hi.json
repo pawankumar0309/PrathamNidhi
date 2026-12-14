@@ -96,5 +96,12 @@
   "report.fy": "वित्तीय वर्ष (अप्रैल–मार्च)",
   "report.apply": "रिपोर्ट देखें",
   "report.export_excel": "📊 Excel (CSV) निकालें",
-  "report.export_pdf": "🖨️ PDF / प्रिंट निकालें"
+  "report.export_pdf": "🖨️ PDF / प्रिंट निकालें",
+  "shop.btn": "🏪 दुकान",
+  "shop.title": "दुकान प्रोफाइल (बिल और PDF नाम)",
+  "shop.name_label": "दुकान / व्यापार का नाम",
+  "shop.phone_label": "फ़ोन नंबर (वैकल्पिक)",
+  "shop.address_label": "दुकान का पता (वैकल्पिक)",
+  "shop.btn_save": "दुकान की जानकारी सेव करें",
+  "shop.saved_ok": "दुकान की जानकारी बिल और रिपोर्ट के लिए सेव हो गई।"
 }

@@ -5,6 +5,7 @@ using PrathamNidhi.Application.UseCases;
 using PrathamNidhi.Core.Entities;
 using PrathamNidhi.Core.Enums;
 using PrathamNidhi.Core.Interfaces;
+using PrathamNidhi.Infrastructure.Config;
 using PrathamNidhi.Infrastructure.Database;
 using PrathamNidhi.Infrastructure.Printing;
 using PrathamNidhi.Infrastructure.Repositories;
@@ -41,6 +42,8 @@ public partial class DailyEntryWindow : Window
         Title = _text.Get("entry.window_title");
         TxtOwnerBadge.Text = $"{_user.FullName} ({_user.Role})  •  {DateTime.Now:dd MMM yyyy}";
         bool isOwner = _user.Role == UserRole.Owner;
+        BtnShop.Content = _text.Get("shop.btn");
+        BtnShop.Visibility = isOwner ? Visibility.Visible : Visibility.Collapsed;
         BtnStaff.Content = _text.Get("staff.btn");
         BtnStaff.Visibility = isOwner ? Visibility.Visible : Visibility.Collapsed;
         CardProfit.Visibility = isOwner ? Visibility.Visible : Visibility.Collapsed;
@@ -119,7 +122,9 @@ public partial class DailyEntryWindow : Window
         {
             Bill? bill = _todayBills.FirstOrDefault(b => b.BillId == billId);
             if (bill is null) { return; }
-            string receipt = new ReceiptFormatter().FormatThermalReceipt(bill, _text.Get("brand.name"));
+            ShopProfile shop = ShopProfileService.Load(_backupFolder);
+            string header = string.IsNullOrWhiteSpace(shop.Phone) ? shop.ShopName : $"{shop.ShopName} ({shop.Phone})";
+            string receipt = new ReceiptFormatter().FormatThermalReceipt(bill, header);
             MessageBox.Show(receipt, _text.Get("entry.btn_print"), MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
@@ -140,11 +145,14 @@ public partial class DailyEntryWindow : Window
         }
     }
 
+    private void OnShopClick(object sender, RoutedEventArgs e) =>
+        new ShopProfileWindow(_text, _backupFolder) { Owner = this }.ShowDialog();
+
     private void OnStaffClick(object sender, RoutedEventArgs e) =>
         new StaffManagementWindow(_text, _db) { Owner = this }.ShowDialog();
 
     private void OnReportsClick(object sender, RoutedEventArgs e) =>
-        new ReportsWindow(_text, _db, _user) { Owner = this }.ShowDialog();
+        new ReportsWindow(_text, _db, _user, _backupFolder) { Owner = this }.ShowDialog();
 
     private async void OnBackupClick(object sender, RoutedEventArgs e)
     {

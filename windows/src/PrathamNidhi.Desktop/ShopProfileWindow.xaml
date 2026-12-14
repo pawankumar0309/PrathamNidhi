@@ -1,0 +1,27 @@
+<Window x:Class="PrathamNidhi.Desktop.ShopProfileWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Shop Profile"
+        Icon="/Assets/prathamnidhi.ico"
+        Height="420" Width="480" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource AppBgBrush}">
+  <Grid Margin="20">
+    <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderLightBrush}" BorderThickness="1" CornerRadius="12" Padding="20">
+      <StackPanel>
+        <TextBlock x:Name="TxtTitle" FontSize="18" FontWeight="Bold" Foreground="{StaticResource BrandPrimaryDarkBrush}" Margin="0,0,0,14" />
+        <TextBlock x:Name="LblShopName" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+        <TextBox x:Name="TxtShopName" Padding="8,7" Margin="0,4,0,10" FontSize="13.5" />
+        <TextBlock x:Name="LblPhone" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+        <TextBox x:Name="TxtPhone" Padding="8,7" Margin="0,4,0,10" FontSize="13.5" />
+        <TextBlock x:Name="LblAddress" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+        <TextBox x:Name="TxtAddress" Padding="8,7" Margin="0,4,0,14" FontSize="13.5" />
+        <Button x:Name="BtnSave" Padding="14,10" FontWeight="Bold" BorderThickness="0"
+                Background="{StaticResource BrandPrimaryBrush}" Foreground="{StaticResource SurfaceBrush}"
+                Cursor="Hand" Click="OnSaveClick" />
+        <TextBlock x:Name="TxtStatus" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource SuccessDarkBrush}" Margin="0,10,0,0" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>
+
