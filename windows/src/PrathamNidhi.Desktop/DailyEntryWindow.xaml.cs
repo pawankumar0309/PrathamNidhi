@@ -294,7 +294,7 @@ public partial class DailyEntryWindow : Window
         Bill jamaBill = new()
         {
             BillNumber = $"JAM-{DateTime.Now:HHmmss}",
-            BillType = BillType.Sale,
+            BillType = BillType.GallaIn,
             PaymentMode = paidMode,
             PartyId = cust.CustomerId,
             TotalAmount = amount,
@@ -498,8 +498,9 @@ public partial class DailyEntryWindow : Window
                 string modeLbl = isJama ? "Udhaar Recovery" : (b.PaymentMode switch { PaymentMode.Udhaar => _text.Get("entry.mode_udhaar"), PaymentMode.Upi => _text.Get("entry.mode_upi"), _ => _text.Get("entry.mode_cash") });
                 string party = string.IsNullOrWhiteSpace(b.PartyName) ? string.Empty : $"  •  {IndicTransliterator.Transliterate(b.PartyName, _text.CurrentLocale)}";
                 string item = !isJama && b.Items.Count > 0 ? $" ({b.Items[0].ItemNameSpoken})" : string.Empty;
+                string istTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(b.CreatedAtUtc, DateTimeKind.Utc), TimeZoneInfo.FindSystemTimeZoneById("India Standard Time")).ToString("hh:mm tt");
                 Visibility modVis = b.RefBillId == "MODIFIED" ? Visibility.Visible : Visibility.Collapsed;
-                return new BillCardItem(b.BillId, $"{b.BillNumber}  •  ₹ {b.TotalAmount:0.##}{party}", $"{typeLbl} ({modeLbl}){item}  •  {b.BillDateLocal}", printLbl, delLbl, accent, modVis);
+                return new BillCardItem(b.BillId, $"{b.BillNumber}  •  ₹ {b.TotalAmount:0.##}{party}", $"{typeLbl} ({modeLbl}){item}  •  {b.BillDateLocal} {istTime}", printLbl, delLbl, accent, modVis);
             })
             .ToList();
     }

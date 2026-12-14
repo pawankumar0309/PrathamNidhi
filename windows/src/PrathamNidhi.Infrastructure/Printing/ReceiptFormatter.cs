@@ -12,7 +12,8 @@ public sealed class ReceiptFormatter : IReceiptFormatter
         StringBuilder sb = new();
         sb.AppendLine($"        {businessName}");
         sb.AppendLine("--------------------------------");
-        sb.AppendLine($"Bill: {bill.BillNumber}   Date: {bill.BillDateLocal}");
+        string istTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(bill.CreatedAtUtc, DateTimeKind.Utc), TimeZoneInfo.FindSystemTimeZoneById("India Standard Time")).ToString("hh:mm tt");
+        sb.AppendLine($"Bill: {bill.BillNumber}   {bill.BillDateLocal} {istTime}");
         sb.AppendLine($"Type: {bill.BillType}   Mode: {bill.PaymentMode}");
         if (!string.IsNullOrWhiteSpace(bill.PartyName)) { sb.AppendLine($"Party: {bill.PartyName}"); }
         sb.AppendLine("--------------------------------");

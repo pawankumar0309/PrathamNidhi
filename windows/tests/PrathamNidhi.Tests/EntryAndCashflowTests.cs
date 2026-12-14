@@ -127,6 +127,34 @@ public sealed class EntryAndCashflowTests : IDisposable
         Assert.Equal(PaymentMode.Udhaar, gujaratiUdhaar.Entry.PaymentMode);
     }
 
+    [Fact]
+    public async Task MorningUdhaar_EveningJama_DoesNotDoubleCountSalesOrProfit()
+    {
+        const string key = "Test-PrathamNidhi-Key-2026!";
+        AppDbContext db = new(_dbPath, key);
+        InitDatabaseUseCase init = new(new SqlCipherDbInitializer(), new SqlCipherUserRepository(db), new RecoveryKeyService());
+        InitDatabaseResult setup = await init.ExecuteAsync(_dbPath, key, "Pawan", PinHashHelper.HashPin("1234"), _tempDir, "en");
+
+        RecordEntryUseCase record = new(new SaveBillUseCase(new SqlCipherBillRepository(db)),
+            new SqlCipherCustomerRepository(db), new SqlCipherItemRepository(db), new SqlCipherActivityLogRepository(db));
+        await record.ExecuteAsync(new RecordEntryRequest(BillType.Sale, PaymentMode.Udhaar, "Rahul", "Chai", 1, "pcs", 100, "2026-12-14", setup.OwnerUserId, "WIN-01"));
+
+        Customer cust = await new SqlCipherCustomerRepository(db).GetOrCreateByNameAsync("Rahul");
+        await new SqlCipherCustomerRepository(db).AddCreditAsync(cust.CustomerId, -100);
+        await new SaveBillUseCase(new SqlCipherBillRepository(db)).ExecuteAsync(new Bill
+        {
+            BillNumber = "JAM-190000", BillType = BillType.GallaIn, PaymentMode = PaymentMode.Cash,
+            PartyId = cust.CustomerId, TotalAmount = 100, CashAmount = 100, UdhaarAmount = 0,
+            BillDateLocal = "2026-12-14", CreatedByUserId = setup.OwnerUserId, OriginDeviceId = "WIN-01"
+        });
+
+        BusinessSummary sum = await new GetBusinessSummaryUseCase(new SqlCipherSummaryRepository(db)).ExecuteAsync("2026-12-14", "2026-12-14", UserRole.Owner);
+        Assert.Equal(100, sum.CashInHand);
+        Assert.Equal(100, sum.TotalSales);
+        Assert.Equal(100, sum.NetProfit);
+        Assert.Equal(0, sum.TotalReceivables);
+    }
+
     public void Dispose()
     {
         SqliteConnection.ClearAllPools();

@@ -31,5 +31,11 @@ public sealed class AppTextServiceTests
             text.SetLocale(locale.Code);
             Assert.False(string.IsNullOrWhiteSpace(text.Get("brand.name")));
         }
+
+        // Smart auto-fallback: key missing in gu.json auto-transliterates from hi.json
+        text.SetLocale("gu");
+        string guConfirm = text.Get("setup.confirm_pin_label");
+        Assert.False(string.IsNullOrWhiteSpace(guConfirm));
+        Assert.NotEqual("setup.confirm_pin_label", guConfirm);
     }
 }

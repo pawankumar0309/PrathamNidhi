@@ -30,7 +30,7 @@ public partial class CustomerHistoryWindow : Window
         IReadOnlyList<Bill> bills = await new SqlCipherBillRepository(_db)
             .GetBillsByPartyIdAsync(customer.CustomerId, _user.Role == UserRole.Owner);
 
-        double totalSupply = bills.Where(b => !b.BillNumber.StartsWith("JAM-", StringComparison.Ordinal)).Sum(b => b.TotalAmount);
+        double totalSupply = bills.Where(b => b.BillType == BillType.Sale).Sum(b => b.TotalAmount);
         double totalPaid = bills.Sum(b => b.CashAmount);
 
         TxtCustomerTitle.Text = $"{customer.Name} — Complete Hisab";
@@ -38,10 +38,13 @@ public partial class CustomerHistoryWindow : Window
         ValPaid.Text = $"₹ {totalPaid:0.##}";
         ValBalance.Text = $"₹ {customer.UdhaarBalance:0.##}";
 
+        TimeZoneInfo ist = TimeZoneInfo.FindSystemTimeZoneById("India Standard Time");
         LstHistory.ItemsSource = bills.Select(b =>
         {
-            string label = b.BillNumber.StartsWith("JAM-", StringComparison.Ordinal) ? "Payment Received (Jama)" : $"{b.BillType} ({b.PaymentMode})";
-            return new HistoryRowItem($"{b.BillNumber}  •  {label}", b.BillDateLocal, $"₹ {b.TotalAmount:0.##}");
+            string label = b.BillType == BillType.GallaIn || b.BillNumber.StartsWith("JAM-", StringComparison.Ordinal)
+                ? "Payment Received (Jama)" : $"{b.BillType} ({b.PaymentMode})";
+            string time = TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(b.CreatedAtUtc, DateTimeKind.Utc), ist).ToString("hh:mm tt");
+            return new HistoryRowItem($"{b.BillNumber}  •  {label}", $"{b.BillDateLocal} • {time}", $"₹ {b.TotalAmount:0.##}");
         }).ToList();
 
         new WindowsSapiSpeechService().SpeakAsync($"{customer.Name} ka kul baaki udhaar {customer.UdhaarBalance:0} rupaye hai.");
