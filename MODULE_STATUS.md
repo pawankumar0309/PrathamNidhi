@@ -58,6 +58,11 @@
 - **Zero-Port Local IPC:** `NamedPipeIpcServer.cs` (`PrathamNidhi_IPC` Windows Named Pipe, zero open localhost HTTP ports).
 - **Offline Voice & Backup UI:** `WindowsSapiSpeechService.cs` (zero-dependency SAPI5 TTS) + `Export Encrypted Backup` button in `AuthWorkspaceWindow`.
 
+## 7. Windows Phase 6F Completed (Pending User Review & `main` Merge)
+- **Fast Auth & Session:** View/Hide + Confirm PIN in `AuthWorkspaceWindow`, `SessionPreferenceService` (`Keep me unlocked today` + saved locale), direct launch to `DailyEntryWindow`.
+- **Shop, Staff, Khata & Reports:** `ShopProfileWindow` (custom Shop Name on Thermal/PDF), `StaffManagementWindow` (Staff PIN + 24-language preference + profit isolation), `CustomerKhataWindow` (1-tap Jama), `CustomerHistoryWindow`, `ReportsWindow` (Today/Month/FY/Custom + Excel CSV & PDF).
+- **Offline Voice AI, Shortcuts & 24 Languages:** `WindowsSapiSpeechService.ListenOnceAsync`, `ParseQuickEntryUseCase` (`OpenReports`, `OpenKhata`, `CustomerHisab`, `RecordJama`, `PaymentMode.Upi`), `F1/F2/F3/Ctrl+S/M/P` shortcuts, live Customer/Item suggestions, `IndicTransliterator`, all 24 `i18n/*.json` + `scripts/sync-i18n.ps1` (**26/26 tests PASS**).
+
 ## 7. Next Pending / Future Phases
 - **Android App (Kotlin + Jetpack Compose):** Clean Architecture (`core-domain` → `core-application` → `core-infrastructure` → `app`), SQLCipher `.hdbx`, `DeviceAdminReceiver` kiosk lock, TalkBack, 24 languages, and Bluetooth/Wi-Fi Direct / E2EE P2P sync.
 - **Phase 7 (SuperAdmin Anonymous Count & Notice/Ad Strip — `BR-35`):** Background anonymous install/online heartbeat (`0 KB` shop data, skips offline) + non-intrusive notice/ad toggle managed from SuperAdmin dashboard.

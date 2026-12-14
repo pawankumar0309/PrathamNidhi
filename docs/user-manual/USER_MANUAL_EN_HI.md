@@ -105,3 +105,19 @@
 1. PIN login ke baad **सुरक्षित बैकअप एक्सपोर्ट करें** dabakar encrypted backup copy save karein.
 2. Daily entry save karne par **Offline Voice Confirmation** bolkar confirmation sunayega.
 3. Automated tests (`.\test.ps1`) se **23/23 tests PASS** verify karein.
+
+---
+
+## Feature 6: Smart Shopkeeper UX, Offline Voice AI, Khata, Staff, Reports & 24 Languages (`Phase 6F`)
+
+### English & Hinglish Steps
+1. **PIN & Stay Unlocked (`AuthWorkspaceWindow`):** Setup with **View/Hide** & **Confirm PIN**; check **Keep me unlocked today** to skip repeated PIN entry until you click **Lock**.
+2. **Shop Profile (`🏪 Shop`) & Staff (`👥 Staff`):** Set your **Shop Name, Phone, Address** for Thermal/PDF headers; create **Staff PINs** with their own **24-Language** preference (Staff cannot see Net Profit).
+3. **Offline Voice AI (`🎤 Speak` / `Ctrl+M`):** Speak or type commands like `"Rahul 500 chai udhaar"`, `"Rahul 500 UPI"`, `"Rahul ne 500 de diya"`, `"Rahul ka hisab"`, `"Report do"`, or `"Khata dikhao"`.
+4. **1-Tap Chips, Auto-Complete & Shortcuts:** Use `F1` (Cash), `F2` (UPI), `F3` (Udhaar), `Ctrl+S` (Save), `Ctrl+P` (Print), and live Customer/Item suggestions.
+5. **Khata (`📒 Khata`) & Reports (`📊 Reports`):** View pending Udhaar with 1-tap **Mark Jama (Paid)**, and export **Today / Month / Financial Year / Custom** reports to **Excel (CSV)** or **PDF**.
+6. **24 Languages & Auto-Sync:** Switch all 24 Indian languages from the top dropdown (`IndicTransliterator` converts customer names across scripts offline); run `.\scripts\sync-i18n.ps1` after adding new keys to `en.json`.
+
+### Self-Check Checklist (Phase 6F)
+- [ ] **Automated Test Check:** `.\test.ps1` runs **26/26 tests PASS** (0 warnings, 0 errors).
+- [ ] **UI Smoke Check:** `.\run.ps1` launches the Desktop UI cleanly and all buttons have clear icon + text labels.
