@@ -51,6 +51,8 @@
   "entry.type_expense": "Expense",
   "entry.mode_cash": "Cash",
   "entry.mode_udhaar": "Credit (Udhaar)",
+  "entry.mode_upi": "UPI / Online",
+  "filter.all": "All",
   "entry.party_label": "Customer / Supplier Name (Optional)",
   "entry.item_label": "Item / Description",
   "entry.amount_label": "Total Amount (Rs.)",

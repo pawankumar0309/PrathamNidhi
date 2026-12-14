@@ -1,6 +1,7 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using PrathamNidhi.Application.UseCases;
 using PrathamNidhi.Core.Entities;
 using PrathamNidhi.Core.Enums;
@@ -14,7 +15,7 @@ using PrathamNidhi.Infrastructure.Speech;
 
 namespace PrathamNidhi.Desktop;
 
-public sealed record BillCardItem(string BillId, string TitleLine, string SubLine, string PrintLabel, string DeleteLabel);
+public sealed record BillCardItem(string BillId, string TitleLine, string SubLine, string PrintLabel, string DeleteLabel, Brush AccentBrush);
 
 public partial class DailyEntryWindow : Window
 {
@@ -24,6 +25,7 @@ public partial class DailyEntryWindow : Window
     private readonly string _dbPath;
     private readonly string _backupFolder;
     private IReadOnlyList<Bill> _todayBills = [];
+    private string _activeFilter = "ALL";
 
     public DailyEntryWindow(IAppTextService text, AppDbContext db, AppUser user, string dbPath = "", string backupFolder = "")
     {
@@ -62,6 +64,11 @@ public partial class DailyEntryWindow : Window
         LblItem.Text = _text.Get("entry.item_label");
         LblAmount.Text = _text.Get("entry.amount_label");
         BtnSaveEntry.Content = _text.Get("entry.btn_save");
+        BtnFilterAll.Content = _text.Get("filter.all");
+        ChipCash.Content = $"💰 {_text.Get("entry.mode_cash")}";
+        ChipUpi.Content = $"📱 {_text.Get("entry.mode_upi")}";
+        ChipUdhaar.Content = $"📒 {_text.Get("entry.mode_udhaar")}";
+        ChipExpense.Content = $"💸 {_text.Get("entry.type_expense")}";
         TxtSearchBills.ToolTip = _text.Get("entry.search_hint");
         PopulateDropdowns();
     }
@@ -264,6 +271,23 @@ public partial class DailyEntryWindow : Window
         Close();
     }
 
+    private void OnQuickChipClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button btn || btn.Tag is not string tag) { return; }
+        CmbEntryType.SelectedIndex = tag == "EXPENSE" ? 2 : 0;
+        CmbPaymentMode.SelectedIndex = tag switch { "UDHAAR" => 1, "UPI" => 2, _ => 0 };
+        TxtAmount.Focus();
+    }
+
+    private void OnFilterClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button btn && btn.Tag is string filter)
+        {
+            _activeFilter = filter;
+            BindBillCards();
+        }
+    }
+
     private void OnSearchChanged(object sender, TextChangedEventArgs e) => BindBillCards();
 
     private async Task RefreshDashboardAsync()
@@ -275,6 +299,12 @@ public partial class DailyEntryWindow : Window
         ValSumSales.Text = $"₹ {summary.TotalSales:0.##}";
         ValSumProfit.Text = $"₹ {summary.NetProfit:0.##}";
         ValSumCredit.Text = $"₹ {summary.TotalReceivables:0.##}";
+
+        double totalFlow = summary.TotalSales;
+        double paidRatio = totalFlow > 0 ? Math.Clamp(((totalFlow - summary.TotalReceivables) / totalFlow) * 100.0, 0, 100) : 100;
+        PrgCashflow.Value = paidRatio;
+        TxtCashflowRatio.Text = $"Paid: {paidRatio:0}%  •  Udhaar: {100 - paidRatio:0}%";
+
         _todayBills = await new SqlCipherBillRepository(_db).GetBillsByDateAsync(today, _user.Role == UserRole.Owner);
         BindBillCards();
     }
@@ -284,9 +314,22 @@ public partial class DailyEntryWindow : Window
         string q = TxtSearchBills.Text.Trim();
         string printLbl = _text.Get("entry.btn_print");
         string delLbl = _text.Get("entry.btn_delete");
+        Brush green = (Brush)FindResource("SuccessDarkBrush");
+        Brush saffron = (Brush)FindResource("BrandPrimaryBrush");
+        Brush red = (Brush)FindResource("BrandTilakBrush");
+
         LstBillCards.ItemsSource = _todayBills
+            .Where(b => _activeFilter == "ALL"
+                || (_activeFilter == "EXPENSE" && b.BillType == BillType.Expense)
+                || (_activeFilter == "CASH" && b.PaymentMode == PaymentMode.Cash && b.BillType != BillType.Expense)
+                || (_activeFilter == "UPI" && b.PaymentMode == PaymentMode.Upi)
+                || (_activeFilter == "UDHAAR" && b.PaymentMode == PaymentMode.Udhaar))
             .Where(b => string.IsNullOrEmpty(q) || b.BillNumber.Contains(q, StringComparison.OrdinalIgnoreCase) || b.BillType.ToString().Contains(q, StringComparison.OrdinalIgnoreCase))
-            .Select(b => new BillCardItem(b.BillId, $"{b.BillNumber}  •  ₹ {b.TotalAmount:0.##}", $"{b.BillType} ({b.PaymentMode})  •  {b.BillDateLocal}", printLbl, delLbl))
+            .Select(b =>
+            {
+                Brush accent = b.BillType == BillType.Expense ? red : (b.PaymentMode == PaymentMode.Udhaar ? saffron : green);
+                return new BillCardItem(b.BillId, $"{b.BillNumber}  •  ₹ {b.TotalAmount:0.##}", $"{b.BillType} ({b.PaymentMode})  •  {b.BillDateLocal}", printLbl, delLbl, accent);
+            })
             .ToList();
     }
 }

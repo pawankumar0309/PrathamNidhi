@@ -51,6 +51,8 @@
   "entry.type_expense": "खर्चा (Expense)",
   "entry.mode_cash": "नकद (Cash)",
   "entry.mode_udhaar": "उधार (Credit)",
+  "entry.mode_upi": "UPI / ऑनलाइन",
+  "filter.all": "सभी (All)",
   "entry.party_label": "ग्राहक / सप्लायर का नाम (वैकल्पिक)",
   "entry.item_label": "सामान / विवरण",
   "entry.amount_label": "कुल राशि (₹)",
