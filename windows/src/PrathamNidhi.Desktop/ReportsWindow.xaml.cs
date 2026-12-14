@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.IO;
+using System.Text;
 using System.Windows;
 using PrathamNidhi.Application.UseCases;
 using PrathamNidhi.Core.Entities;
@@ -39,14 +40,11 @@ public partial class ReportsWindow : Window
         LblSales.Text = _text.Get("summary.sales");
         LblProfit.Text = _text.Get("summary.profit");
         LblCredit.Text = _text.Get("summary.receivables");
-        BtnExportA4.Content = _text.Get("report.export_a4");
+        BtnExportExcel.Content = _text.Get("report.export_excel");
+        BtnExportPdf.Content = _text.Get("report.export_pdf");
     }
 
-    private void SetRange(string from, string to)
-    {
-        TxtFromDate.Text = from;
-        TxtToDate.Text = to;
-    }
+    private void SetRange(string from, string to) { TxtFromDate.Text = from; TxtToDate.Text = to; }
 
     private async void OnTodayClick(object sender, RoutedEventArgs e)
     {
@@ -82,11 +80,29 @@ public partial class ReportsWindow : Window
         ValCredit.Text = $"₹ {_currentSummary.TotalReceivables:0.##}";
     }
 
-    private void OnExportA4Click(object sender, RoutedEventArgs e)
+    private void OnExportExcelClick(object sender, RoutedEventArgs e)
+    {
+        if (_currentSummary is null) { return; }
+        StringBuilder csv = new();
+        csv.AppendLine("PrathamNidhi Business Report");
+        csv.AppendLine($"Period,{TxtFromDate.Text},{TxtToDate.Text}");
+        csv.AppendLine("Metric,Amount (INR)");
+        csv.AppendLine($"{_text.Get("summary.cash")},{_currentSummary.CashInHand:0.##}");
+        csv.AppendLine($"{_text.Get("summary.sales")},{_currentSummary.TotalSales:0.##}");
+        csv.AppendLine($"{_text.Get("summary.profit")},{_currentSummary.NetProfit:0.##}");
+        csv.AppendLine($"{_text.Get("summary.receivables")},{_currentSummary.TotalReceivables:0.##}");
+
+        string path = Path.Combine(Path.GetTempPath(), $"PrathamNidhi_Report_{DateTime.Now:yyyyMMdd_HHmmss}.csv");
+        File.WriteAllText(path, csv.ToString(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
+        Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
+        TxtReportStatus.Text = path;
+    }
+
+    private void OnExportPdfClick(object sender, RoutedEventArgs e)
     {
         if (_currentSummary is null) { return; }
         string html = $"""
-            <html><body style="font-family:Segoe UI,Arial;padding:32px;">
+            <html><body style="font-family:Segoe UI,Arial;padding:32px;" onload="window.print()">
             <h2 style="color:#E65100;">{_text.Get("brand.name")} — {_text.Get("report.title")}</h2>
             <p>Period: <b>{TxtFromDate.Text}</b> to <b>{TxtToDate.Text}</b></p>
             <table border="1" cellspacing="0" cellpadding="10" style="border-collapse:collapse;width:100%;">
@@ -98,7 +114,7 @@ public partial class ReportsWindow : Window
             </table></body></html>
             """;
         string path = Path.Combine(Path.GetTempPath(), $"PrathamNidhi_Report_{DateTime.Now:yyyyMMdd_HHmmss}.html");
-        File.WriteAllText(path, html);
+        File.WriteAllText(path, html, Encoding.UTF8);
         Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
         TxtReportStatus.Text = path;
     }

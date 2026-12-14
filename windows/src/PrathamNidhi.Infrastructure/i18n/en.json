@@ -95,5 +95,6 @@
   "report.month": "This Month (Calendar)",
   "report.fy": "Financial Year (Apr–Mar)",
   "report.apply": "View Report",
-  "report.export_a4": "🖨️ Export A4 Report"
+  "report.export_excel": "📊 Export Excel (CSV)",
+  "report.export_pdf": "🖨️ Export PDF (Print)"
 }

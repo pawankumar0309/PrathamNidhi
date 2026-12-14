@@ -54,8 +54,12 @@
           </Border>
         </UniformGrid>
 
-        <Button x:Name="BtnExportA4" Padding="14,10" FontWeight="Bold" BorderThickness="0"
-                Background="{StaticResource BrandPrimaryDarkBrush}" Foreground="{StaticResource SurfaceBrush}" Cursor="Hand" Click="OnExportA4Click" />
+        <UniformGrid Columns="2">
+          <Button x:Name="BtnExportExcel" Padding="14,10" Margin="0,0,6,0" FontWeight="Bold" BorderThickness="0"
+                  Background="{StaticResource SuccessDarkBrush}" Foreground="{StaticResource SurfaceBrush}" Cursor="Hand" Click="OnExportExcelClick" />
+          <Button x:Name="BtnExportPdf" Padding="14,10" Margin="6,0,0,0" FontWeight="Bold" BorderThickness="0"
+                  Background="{StaticResource BrandPrimaryDarkBrush}" Foreground="{StaticResource SurfaceBrush}" Cursor="Hand" Click="OnExportPdfClick" />
+        </UniformGrid>
         <TextBlock x:Name="TxtReportStatus" FontSize="12" Foreground="{StaticResource SuccessDarkBrush}" Margin="0,8,0,0" TextWrapping="Wrap" />
       </StackPanel>
     </Border>

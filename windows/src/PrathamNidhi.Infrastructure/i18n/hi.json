@@ -95,5 +95,6 @@
   "report.month": "इस महीने (कैलेंडर)",
   "report.fy": "वित्तीय वर्ष (अप्रैल–मार्च)",
   "report.apply": "रिपोर्ट देखें",
-  "report.export_a4": "🖨️ A4 रिपोर्ट निकालें"
+  "report.export_excel": "📊 Excel (CSV) निकालें",
+  "report.export_pdf": "🖨️ PDF / प्रिंट निकालें"
 }
