@@ -5,6 +5,7 @@ using PrathamNidhi.Core.Entities;
 using PrathamNidhi.Core.Enums;
 using PrathamNidhi.Core.Interfaces;
 using PrathamNidhi.Infrastructure.Database;
+using PrathamNidhi.Infrastructure.Localization;
 using PrathamNidhi.Infrastructure.Repositories;
 using PrathamNidhi.Utils.Security;
 
@@ -23,6 +24,8 @@ public partial class StaffManagementWindow : Window
         _text = text;
         _db = db;
         InitializeComponent();
+        foreach (LocaleOption l in SupportedLocales.All) { CmbStaffLocale.Items.Add(new ComboBoxItem { Content = l.DisplayName, Tag = l.Code }); }
+        CmbStaffLocale.SelectedIndex = 0;
         ApplyLabels();
         Loaded += async (_, _) => await RefreshStaffAsync();
     }
@@ -62,7 +65,8 @@ public partial class StaffManagementWindow : Window
         if (!OwnerLoginUseCase.IsValidPinFormat(pin)) { TxtStatus.Text = _text.Get("setup.invalid_pin"); return; }
         if (pin != confirm) { TxtStatus.Text = _text.Get("setup.pin_mismatch"); return; }
 
-        AppUser staff = new() { FullName = name, Role = UserRole.Staff, PinHash = PinHashHelper.HashPin(pin), PreferredLocale = _text.CurrentLocale };
+        string locale = (CmbStaffLocale.SelectedItem as ComboBoxItem)?.Tag as string ?? _text.CurrentLocale;
+        AppUser staff = new() { FullName = name, Role = UserRole.Staff, PinHash = PinHashHelper.HashPin(pin), PreferredLocale = locale };
         await new SqlCipherUserRepository(_db).CreateUserAsync(staff);
         TxtStaffName.Clear();
         PwdStaffPin.Clear();

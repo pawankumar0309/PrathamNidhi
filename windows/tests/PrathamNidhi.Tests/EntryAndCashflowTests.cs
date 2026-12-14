@@ -7,6 +7,7 @@ using PrathamNidhi.Infrastructure.Printing;
 using PrathamNidhi.Infrastructure.Repositories;
 using PrathamNidhi.Infrastructure.Security;
 using PrathamNidhi.Utils.Security;
+using PrathamNidhi.Utils.Text;
 using Xunit;
 
 namespace PrathamNidhi.Tests;
@@ -114,6 +115,16 @@ public sealed class EntryAndCashflowTests : IDisposable
 
         Assert.Equal(AiIntentKind.OpenReports, ParseQuickEntryUseCase.ParseSmartCommand("Report do").Intent);
         Assert.Equal(AiIntentKind.OpenKhata, ParseQuickEntryUseCase.ParseSmartCommand("Khata dikhao").Intent);
+    }
+
+    [Fact]
+    public void IndicTransliterator_ConvertsGujaratiToHindiAndEnglish()
+    {
+        Assert.Equal("मेहुल", IndicTransliterator.Transliterate("મેહુલ", "hi"));
+        Assert.Equal("Mehul", IndicTransliterator.Transliterate("મેહુલ", "en"));
+
+        SmartAiCommand gujaratiUdhaar = ParseQuickEntryUseCase.ParseSmartCommand("મેહુલ 500 બાકી");
+        Assert.Equal(PaymentMode.Udhaar, gujaratiUdhaar.Entry.PaymentMode);
     }
 
     public void Dispose()

@@ -158,6 +158,7 @@ public partial class AuthWorkspaceWindow : Window
         await dayLock.LockPastDaysAsync(DateTime.Now.ToString("yyyy-MM-dd"), user.UserId, Environment.MachineName);
 
         bool keep = ChkKeepUnlocked.IsChecked == true;
+        if (!string.IsNullOrWhiteSpace(user.PreferredLocale)) { _text.SetLocale(user.PreferredLocale); }
         SessionPreferences prev = SessionPreferenceService.Load(_recoveryFolder);
         SessionPreferenceService.Save(_recoveryFolder, prev with
         {

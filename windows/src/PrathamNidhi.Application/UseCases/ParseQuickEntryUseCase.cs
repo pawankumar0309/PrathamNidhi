@@ -22,7 +22,8 @@ public static partial class ParseQuickEntryUseCase
             return new SmartAiCommand(AiIntentKind.CustomerHisab, entry);
         }
 
-        bool isJama = lower.Contains("jama") || lower.Contains("de diya") || lower.Contains("diya") || lower.Contains("vasooli");
+        bool isJama = lower.Contains("jama") || lower.Contains("de diya") || lower.Contains("diya") || lower.Contains("vasooli")
+            || lower.Contains("જમા") || lower.Contains("આપ્યા") || lower.Contains("জমা") || lower.Contains("जमा");
         if (isJama && entry.TotalAmount > 0 && !string.IsNullOrWhiteSpace(entry.PartyName))
         {
             return new SmartAiCommand(AiIntentKind.RecordJama, entry);
@@ -49,14 +50,15 @@ public static partial class ParseQuickEntryUseCase
 
     private static BillType DetectEntryType(string lower)
     {
-        if (lower.Contains("kharid") || lower.Contains("purchase")) { return BillType.Purchase; }
-        if (lower.Contains("kharcha") || lower.Contains("expense") || lower.Contains("tea")) { return BillType.Expense; }
+        if (lower.Contains("kharid") || lower.Contains("purchase") || lower.Contains("ખરીદ") || lower.Contains("কেনা")) { return BillType.Purchase; }
+        if (lower.Contains("kharcha") || lower.Contains("expense") || lower.Contains("tea") || lower.Contains("ખર્ચ") || lower.Contains("খরচ") || lower.Contains("खर्च")) { return BillType.Expense; }
         return BillType.Sale;
     }
 
     private static PaymentMode DetectPaymentMode(string lower)
     {
-        if (lower.Contains("udhaar") || lower.Contains("udhar") || lower.Contains("credit")) { return PaymentMode.Udhaar; }
+        if (lower.Contains("udhaar") || lower.Contains("udhar") || lower.Contains("credit")
+            || lower.Contains("બાકી") || lower.Contains("ઉધાર") || lower.Contains("বাকি") || lower.Contains("उधार")) { return PaymentMode.Udhaar; }
         if (lower.Contains("upi") || lower.Contains("online") || lower.Contains("gpay") || lower.Contains("phonepe") || lower.Contains("paytm")) { return PaymentMode.Upi; }
         return PaymentMode.Cash;
     }

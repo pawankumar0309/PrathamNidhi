@@ -345,7 +345,9 @@ public partial class DailyEntryWindow : Window
             .Select(b =>
             {
                 Brush accent = b.BillType == BillType.Expense ? red : (b.PaymentMode == PaymentMode.Udhaar ? saffron : green);
-                return new BillCardItem(b.BillId, $"{b.BillNumber}  •  ₹ {b.TotalAmount:0.##}", $"{b.BillType} ({b.PaymentMode})  •  {b.BillDateLocal}", printLbl, delLbl, accent);
+                string typeLbl = b.BillType switch { BillType.Purchase => _text.Get("entry.type_purchase"), BillType.Expense => _text.Get("entry.type_expense"), _ => _text.Get("entry.type_sale") };
+                string modeLbl = b.PaymentMode switch { PaymentMode.Udhaar => _text.Get("entry.mode_udhaar"), PaymentMode.Upi => _text.Get("entry.mode_upi"), _ => _text.Get("entry.mode_cash") };
+                return new BillCardItem(b.BillId, $"{b.BillNumber}  •  ₹ {b.TotalAmount:0.##}", $"{typeLbl} ({modeLbl})  •  {b.BillDateLocal}", printLbl, delLbl, accent);
             })
             .ToList();
     }

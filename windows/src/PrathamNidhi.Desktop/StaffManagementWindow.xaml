@@ -14,6 +14,9 @@
           <TextBlock x:Name="LblStaffName" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
           <TextBox x:Name="TxtStaffName" Padding="8,7" Margin="0,4,0,10" FontSize="13.5" />
 
+          <TextBlock Text="Staff Language (24 Languages)" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+          <ComboBox x:Name="CmbStaffLocale" Padding="8,6" Margin="0,4,0,10" FontSize="13" />
+
           <TextBlock x:Name="LblStaffPin" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
           <DockPanel Margin="0,4,0,10">
             <Button x:Name="BtnTogglePin" DockPanel.Dock="Right" Padding="10,6" Margin="8,0,0,0"

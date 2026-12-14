@@ -6,6 +6,7 @@ using PrathamNidhi.Core.Enums;
 using PrathamNidhi.Core.Interfaces;
 using PrathamNidhi.Infrastructure.Database;
 using PrathamNidhi.Infrastructure.Repositories;
+using PrathamNidhi.Utils.Text;
 
 namespace PrathamNidhi.Desktop;
 
@@ -35,7 +36,7 @@ public partial class CustomerKhataWindow : Window
         string jamaLbl = _text.Get("khata.btn_jama");
         LstCustomers.ItemsSource = _customers
             .Where(c => c.UdhaarBalance > 0)
-            .Select(c => new KhataRowItem(c.CustomerId, c.Name, $"₹ {c.UdhaarBalance:0.##}", jamaLbl))
+            .Select(c => new KhataRowItem(c.CustomerId, IndicTransliterator.Transliterate(c.Name, _text.CurrentLocale), $"₹ {c.UdhaarBalance:0.##}", jamaLbl))
             .ToList();
         if (_customers.All(c => c.UdhaarBalance <= 0)) { TxtStatus.Text = _text.Get("khata.empty"); }
     }
