@@ -50,7 +50,7 @@ fun AuthScreen(
         )
         Spacer(modifier = Modifier.height(12.dp))
         Text("PrathamNidhi • प्रथम निधि", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = ThemeTokens.TextPrimary)
-        Text("100% Offline • Secure Local Ledger", fontSize = 13.sp, color = ThemeTokens.TextMuted)
+        Text("100% Offline • Safe & Simple Khata", fontSize = 13.sp, color = ThemeTokens.TextMuted)
         Spacer(modifier = Modifier.height(24.dp))
 
         Card(
