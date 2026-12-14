@@ -91,3 +91,17 @@
 ### Self-Check Checklist (Phase 6D)
 - [ ] **24-Language & RTL Check:** Dropdown mein 24 languages dikhti hain aur `Urdu` chunne par layout Right-to-Left ghoom jata hai.
 - [ ] **Automated Test Check:** `.\test.ps1` chalane par **20/20 tests PASS** dikhte hain.
+
+---
+
+## Feature 5: Encrypted Backup, Shadow Recovery & Voice Confirmation (`Phase 6E`)
+
+### English Steps
+1. After PIN login, click **Export Encrypted Backup** to save a timestamped encrypted copy inside `Documents\PrathamNidhi\Backups\`.
+2. When saving a daily entry, **Voice Confirmation** reads out the confirmation offline using Windows TTS.
+3. Behind the scenes, `ShadowSnapshotService` keeps read-only snapshots and `NamedPipeIpcServer` handles local IPC with zero open HTTP ports.
+
+### Hinglish Steps
+1. PIN login ke baad **सुरक्षित बैकअप एक्सपोर्ट करें** dabakar encrypted backup copy save karein.
+2. Daily entry save karne par **Offline Voice Confirmation** bolkar confirmation sunayega.
+3. Automated tests (`.\test.ps1`) se **23/23 tests PASS** verify karein.

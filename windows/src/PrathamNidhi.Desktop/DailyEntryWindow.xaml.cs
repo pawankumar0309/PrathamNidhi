@@ -7,6 +7,7 @@ using PrathamNidhi.Core.Interfaces;
 using PrathamNidhi.Infrastructure.Database;
 using PrathamNidhi.Infrastructure.Printing;
 using PrathamNidhi.Infrastructure.Repositories;
+using PrathamNidhi.Infrastructure.Speech;
 
 namespace PrathamNidhi.Desktop;
 
@@ -82,6 +83,7 @@ public partial class DailyEntryWindow : Window
             await useCase.ExecuteAsync(new RecordEntryRequest(type, mode, TxtParty.Text, TxtItem.Text, 1, "pcs", amount,
                 DateTime.Now.ToString("yyyy-MM-dd"), _user.UserId, Environment.MachineName));
             TxtEntryStatus.Text = _text.Get("entry.saved_ok");
+            new WindowsSapiSpeechService().SpeakAsync(TxtEntryStatus.Text);
             TxtAmount.Clear();
             await RefreshDashboardAsync();
         }
