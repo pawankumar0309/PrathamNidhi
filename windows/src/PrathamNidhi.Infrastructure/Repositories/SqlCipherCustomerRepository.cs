@@ -50,6 +50,19 @@ public sealed class SqlCipherCustomerRepository(AppDbContext dbContext) : ICusto
         return list;
     }
 
+    public async Task<IReadOnlyList<string>> SearchNamesAsync(string prefix, CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(prefix)) { return []; }
+        await using SqliteConnection conn = await dbContext.OpenConnectionAsync(cancellationToken);
+        await using SqliteCommand cmd = conn.CreateCommand();
+        cmd.CommandText = "SELECT Name FROM Customer WHERE LOWER(Name) LIKE LOWER($q) AND IsActive = 1 ORDER BY Name LIMIT 5;";
+        cmd.Parameters.AddWithValue("$q", $"{prefix.Trim()}%");
+        List<string> names = [];
+        await using SqliteDataReader r = await cmd.ExecuteReaderAsync(cancellationToken);
+        while (await r.ReadAsync(cancellationToken)) { names.Add(r.GetString(0)); }
+        return names;
+    }
+
     private static async Task InsertCustomerAsync(SqliteConnection conn, Customer c, CancellationToken ct)
     {
         await using SqliteCommand cmd = conn.CreateCommand();

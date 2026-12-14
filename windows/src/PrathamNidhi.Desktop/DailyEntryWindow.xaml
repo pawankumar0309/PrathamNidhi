@@ -6,6 +6,7 @@
         Height="780" Width="1140" MinHeight="660" MinWidth="960"
         WindowStartupLocation="CenterOwner"
         Background="{StaticResource AppBgBrush}"
+        PreviewKeyDown="OnWindowKeyDown"
         AutomationProperties.Name="Daily Entries and Cashflow">
   <Window.Resources>
     <Style x:Key="HoverBtnStyle" TargetType="Button">
@@ -134,14 +135,20 @@
             <ComboBox x:Name="CmbPaymentMode" Width="185" Padding="8,6" SelectedIndex="0" />
           </StackPanel>
           <TextBlock x:Name="LblParty" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
-          <TextBox x:Name="TxtParty" Padding="8,7" Margin="0,4,0,8" FontSize="13.5" />
+          <TextBox x:Name="TxtParty" Padding="8,7" Margin="0,4,0,2" FontSize="13.5" TextChanged="OnPartyTextChanged" />
+          <ListBox x:Name="LstPartySuggest" Visibility="Collapsed" MaxHeight="90" Margin="0,0,0,6" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" SelectionChanged="OnPartySuggestPicked" />
+
           <TextBlock x:Name="LblItem" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
-          <TextBox x:Name="TxtItem" Padding="8,7" Margin="0,4,0,8" FontSize="13.5" LostFocus="OnItemLostFocus" />
+          <TextBox x:Name="TxtItem" Padding="8,7" Margin="0,4,0,2" FontSize="13.5" TextChanged="OnItemTextChanged" LostFocus="OnItemLostFocus" />
+          <ListBox x:Name="LstItemSuggest" Visibility="Collapsed" MaxHeight="90" Margin="0,0,0,6" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" SelectionChanged="OnItemSuggestPicked" />
+
           <TextBlock x:Name="LblAmount" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
           <TextBox x:Name="TxtAmount" Padding="8,7" Margin="0,4,0,12" FontSize="14" FontWeight="Bold" />
           <Button x:Name="BtnSaveEntry" Padding="16,11" FontWeight="Bold" FontSize="14" BorderThickness="0" Style="{StaticResource HoverBtnStyle}"
                   Background="{StaticResource BrandPrimaryBrush}" Foreground="{StaticResource SurfaceBrush}" Click="OnSaveClick" />
-          <TextBlock x:Name="TxtEntryStatus" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource SuccessDarkBrush}" Margin="0,10,0,0" TextWrapping="Wrap" />
+          <TextBlock Text="Shortcuts: F1 Cash • F2 UPI • F3 Udhaar • Ctrl+S Save • Ctrl+M Mic • Ctrl+P Print"
+                     FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,8,0,0" TextWrapping="Wrap" />
+          <TextBlock x:Name="TxtEntryStatus" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource SuccessDarkBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
         </StackPanel>
       </Border>
 

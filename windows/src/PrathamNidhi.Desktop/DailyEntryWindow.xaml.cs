@@ -1,6 +1,7 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using PrathamNidhi.Application.UseCases;
 using PrathamNidhi.Core.Entities;
@@ -128,6 +129,65 @@ public partial class DailyEntryWindow : Window
         if (!string.IsNullOrWhiteSpace(TxtAmount.Text)) { return; }
         double? lastRate = await new SqlCipherItemRepository(_db).GetLastRateByNameAsync(TxtItem.Text);
         if (lastRate is > 0) { TxtAmount.Text = lastRate.Value.ToString("0.##"); }
+    }
+
+    private void OnWindowKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.F1) { SelectMode(0, 0); e.Handled = true; }
+        else if (e.Key == Key.F2) { SelectMode(0, 2); e.Handled = true; }
+        else if (e.Key == Key.F3) { SelectMode(0, 1); e.Handled = true; }
+        else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.S) { OnSaveClick(sender, e); e.Handled = true; }
+        else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.M) { OnSpeakClick(sender, e); e.Handled = true; }
+        else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.P && _todayBills.Count > 0)
+        {
+            ShopProfile shop = ShopProfileService.Load(_backupFolder);
+            string header = string.IsNullOrWhiteSpace(shop.Phone) ? shop.ShopName : $"{shop.ShopName} ({shop.Phone})";
+            MessageBox.Show(new ReceiptFormatter().FormatThermalReceipt(_todayBills[0], header), _text.Get("entry.btn_print"), MessageBoxButton.OK, MessageBoxImage.Information);
+            e.Handled = true;
+        }
+    }
+
+    private void SelectMode(int entryIdx, int modeIdx)
+    {
+        CmbEntryType.SelectedIndex = entryIdx;
+        CmbPaymentMode.SelectedIndex = modeIdx;
+        TxtAmount.Focus();
+    }
+
+    private async void OnPartyTextChanged(object sender, TextChangedEventArgs e)
+    {
+        IReadOnlyList<string> matches = await new SqlCipherCustomerRepository(_db).SearchNamesAsync(TxtParty.Text);
+        LstPartySuggest.ItemsSource = matches;
+        LstPartySuggest.Visibility = matches.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void OnPartySuggestPicked(object sender, SelectionChangedEventArgs e)
+    {
+        if (LstPartySuggest.SelectedItem is string name)
+        {
+            TxtParty.Text = name;
+            LstPartySuggest.Visibility = Visibility.Collapsed;
+            TxtItem.Focus();
+        }
+    }
+
+    private async void OnItemTextChanged(object sender, TextChangedEventArgs e)
+    {
+        IReadOnlyList<string> matches = await new SqlCipherItemRepository(_db).SearchItemNamesAsync(TxtItem.Text);
+        LstItemSuggest.ItemsSource = matches;
+        LstItemSuggest.Visibility = matches.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private async void OnItemSuggestPicked(object sender, SelectionChangedEventArgs e)
+    {
+        if (LstItemSuggest.SelectedItem is string item)
+        {
+            TxtItem.Text = item;
+            LstItemSuggest.Visibility = Visibility.Collapsed;
+            double? lastRate = await new SqlCipherItemRepository(_db).GetLastRateByNameAsync(item);
+            if (lastRate is > 0 && string.IsNullOrWhiteSpace(TxtAmount.Text)) { TxtAmount.Text = lastRate.Value.ToString("0.##"); }
+            TxtAmount.Focus();
+        }
     }
 
     private async void OnSpeakClick(object sender, RoutedEventArgs e)
