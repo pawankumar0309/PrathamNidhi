@@ -29,7 +29,7 @@ Detailed standards live in [`code-guidelines-main/`](./code-guidelines-main/READ
 ## 4. Plan-First, Verification, UI Smoke & `main` Push Gate
 - **Plan First & Confirm:** Read `GUIDELINES.md`, `MODULE_STATUS.md`, and `.agent/rules/prathamnidhi-rules.md` before starting any task, inspect relevant `Document/` specs, propose a concise plan, and wait for user confirmation before editing code.
 - **Input Validation & Negative Tests:** Validate all user/voice/API inputs (non-empty strings, valid `yyyy-MM-dd` dates, non-negative amounts, positive quantities) and include negative unit tests.
-- **Verify Before Done + UI Screenshot Smoke:** Run `dotnet build --configuration Release` (0 warnings), `dotnet test --configuration Release` (100% unit + smoke pass), `dotnet list package --vulnerable` (0 vulnerabilities), and launch the Desktop UI to capture & verify a live screenshot (cleaning up temp files afterwards).
+- **Verify Before Done + All-Screen UI Smoke:** Run `dotnet build --configuration Release` (0 warnings), `dotnet test --configuration Release` (100% unit + **all-screen XAML STA smoke** pass — every WPF Window must instantiate without `XamlParseException` or missing `ThemeTokens` brushes), `dotnet list package --vulnerable` (0 vulnerabilities), and launch the Desktop UI to capture & verify a live screenshot (cleaning up temp files afterwards).
 - **Tracker, User Manual (with Screenshots), DB Project & `main` Push Gate:**
   - Update `database/` whenever tables or queries change (`README.md`, `Tables/*.sql`, `Queries/*.sql`).
   - Update `docs/DEVELOPER_GUIDE_EN_HI.md` (English + Hinglish) when dev setup or architecture changes.

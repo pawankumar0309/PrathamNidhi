@@ -2,7 +2,9 @@ using Microsoft.Data.Sqlite;
 using PrathamNidhi.Application.UseCases;
 using PrathamNidhi.Core.Entities;
 using PrathamNidhi.Core.Enums;
+using PrathamNidhi.Desktop;
 using PrathamNidhi.Infrastructure.Database;
+using PrathamNidhi.Infrastructure.Localization;
 using PrathamNidhi.Infrastructure.Repositories;
 using PrathamNidhi.Infrastructure.Security;
 using PrathamNidhi.Utils.Security;
@@ -46,6 +48,44 @@ public sealed class SmokeTests : IDisposable
         Assert.Equal(2, ownerBills.Count);
         Assert.Contains(ownerBills, b => b.BillType == BillType.Purchase && b.TotalAmount == 350);
         Assert.Contains(staffBills, b => b.BillType == BillType.Purchase && b.TotalAmount == 0);
+    }
+
+    [Fact]
+    public void AllDesktopWindows_InstantiateWithoutXamlErrors()
+    {
+        Exception? uiError = null;
+        Thread sta = new(() =>
+        {
+            try
+            {
+                if (System.Windows.Application.Current is null)
+                {
+                    App app = new();
+                    app.Resources.MergedDictionaries.Add(new System.Windows.ResourceDictionary
+                    {
+                        Source = new Uri("pack://application:,,,/PrathamNidhi.Desktop;component/Theme/ThemeTokens.xaml", UriKind.Absolute)
+                    });
+                }
+
+                JsonAppTextService text = new("en");
+                AppDbContext db = new(_dbPath, SmokeKey);
+                AppUser owner = new() { FullName = "Smoke Owner", Role = UserRole.Owner, PinHash = "x" };
+
+                _ = new MainWindow();
+                _ = new AuthWorkspaceWindow(text);
+                _ = new DailyEntryWindow(text, db, owner, _dbPath, _tempDir);
+                _ = new ReportsWindow(text, db, owner, _tempDir);
+                _ = new StaffManagementWindow(text, db);
+                _ = new CustomerKhataWindow(text, db, owner);
+                _ = new CustomerHistoryWindow(db, owner, "Rahul");
+                _ = new ShopProfileWindow(text, _tempDir);
+            }
+            catch (Exception ex) { uiError = ex; }
+        });
+        sta.SetApartmentState(ApartmentState.STA);
+        sta.Start();
+        sta.Join();
+        Assert.Null(uiError);
     }
 
     private static async Task AssertAllTenTablesExistAsync(AppDbContext db)
