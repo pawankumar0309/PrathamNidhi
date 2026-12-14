@@ -22,6 +22,15 @@
         <TextBlock x:Name="TxtOwnerBadge" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" />
       </StackPanel>
       <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+        <Button Content="EN" Tag="en" Padding="8,5" Margin="0,0,4,0" FontWeight="Bold" BorderThickness="1"
+                BorderBrush="{StaticResource BorderLightBrush}" Background="{StaticResource SurfaceBrush}" Cursor="Hand" Click="OnLangTapClick" />
+        <Button Content="हिं" Tag="hi" Padding="8,5" Margin="0,0,4,0" FontWeight="Bold" BorderThickness="1"
+                BorderBrush="{StaticResource BorderLightBrush}" Background="{StaticResource SurfaceBrush}" Cursor="Hand" Click="OnLangTapClick" />
+        <Button Content="मा" Tag="mwr" Padding="8,5" Margin="0,0,10,0" FontWeight="Bold" BorderThickness="1"
+                BorderBrush="{StaticResource BorderLightBrush}" Background="{StaticResource SurfaceBrush}" Cursor="Hand" Click="OnLangTapClick" />
+        <Button x:Name="BtnKhata" Padding="12,7" Margin="0,0,8,0" FontWeight="SemiBold" BorderThickness="1"
+                BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource SurfaceBrush}"
+                Foreground="{StaticResource BrandPrimaryDarkBrush}" Cursor="Hand" Click="OnKhataClick" />
         <Button x:Name="BtnShop" Padding="12,7" Margin="0,0,8,0" FontWeight="SemiBold" BorderThickness="1"
                 BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource SurfaceBrush}"
                 Foreground="{StaticResource BrandPrimaryDarkBrush}" Cursor="Hand" Click="OnShopClick" />
@@ -102,7 +111,7 @@
           <TextBlock x:Name="LblParty" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
           <TextBox x:Name="TxtParty" Padding="8,7" Margin="0,4,0,10" FontSize="13.5" />
           <TextBlock x:Name="LblItem" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
-          <TextBox x:Name="TxtItem" Padding="8,7" Margin="0,4,0,10" FontSize="13.5" />
+          <TextBox x:Name="TxtItem" Padding="8,7" Margin="0,4,0,10" FontSize="13.5" LostFocus="OnItemLostFocus" />
           <TextBlock x:Name="LblAmount" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
           <TextBox x:Name="TxtAmount" Padding="8,7" Margin="0,4,0,14" FontSize="14" FontWeight="Bold" />
           <Button x:Name="BtnSaveEntry" Padding="16,11" FontWeight="Bold" FontSize="14" BorderThickness="0"

@@ -57,6 +57,17 @@ public sealed class SqlCipherItemRepository(AppDbContext dbContext) : IItemRepos
         await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
 
+    public async Task<double?> GetLastRateByNameAsync(string itemName, CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(itemName)) { return null; }
+        await using SqliteConnection conn = await dbContext.OpenConnectionAsync(cancellationToken);
+        await using SqliteCommand cmd = conn.CreateCommand();
+        cmd.CommandText = "SELECT LastSaleRate FROM Item WHERE LOWER(CanonicalName) = LOWER($name) AND IsActive = 1 LIMIT 1;";
+        cmd.Parameters.AddWithValue("$name", itemName.Trim());
+        object? val = await cmd.ExecuteScalarAsync(cancellationToken);
+        return val is null || val is DBNull ? null : Convert.ToDouble(val);
+    }
+
     private static async Task InsertItemAsync(SqliteConnection conn, CatalogItem item, CancellationToken ct)
     {
         await using SqliteCommand cmd = conn.CreateCommand();

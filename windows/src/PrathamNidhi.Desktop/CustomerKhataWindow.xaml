@@ -1,0 +1,38 @@
+<Window x:Class="PrathamNidhi.Desktop.CustomerKhataWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Customer Khata"
+        Icon="/Assets/prathamnidhi.ico"
+        Height="520" Width="620" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource AppBgBrush}">
+  <Grid Margin="20">
+    <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderLightBrush}" BorderThickness="1" CornerRadius="12" Padding="20">
+      <DockPanel LastChildFill="True">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+          <TextBlock x:Name="TxtTitle" FontSize="18" FontWeight="Bold" Foreground="{StaticResource BrandPrimaryDarkBrush}" />
+          <TextBlock x:Name="TxtStatus" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource SuccessDarkBrush}" Margin="0,6,0,0" />
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <ItemsControl x:Name="LstCustomers">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Background="{StaticResource AppBgBrush}" BorderBrush="{StaticResource BorderLightBrush}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,8">
+                  <DockPanel>
+                    <Button Content="{Binding JamaLabel}" Tag="{Binding CustomerId}" DockPanel.Dock="Right" Padding="12,6" BorderThickness="0"
+                            Background="{StaticResource SuccessDarkBrush}" Foreground="{StaticResource SurfaceBrush}" FontWeight="Bold"
+                            Cursor="Hand" Click="OnJamaClick" />
+                    <StackPanel>
+                      <TextBlock Text="{Binding NameText}" FontWeight="Bold" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{Binding BalanceText}" FontWeight="SemiBold" FontSize="12.5" Foreground="{StaticResource BrandTilakBrush}" Margin="0,2,0,0" />
+                    </StackPanel>
+                  </DockPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>

@@ -18,6 +18,7 @@ public partial class ReportsWindow : Window
     private readonly AppUser _user;
     private readonly string _shopFolder;
     private BusinessSummary? _currentSummary;
+    private IReadOnlyList<Bill> _rangeBills = [];
 
     public ReportsWindow(IAppTextService text, AppDbContext db, AppUser user, string shopFolder = "")
     {
@@ -75,8 +76,12 @@ public partial class ReportsWindow : Window
 
     private async Task LoadSummaryAsync()
     {
+        string from = TxtFromDate.Text.Trim();
+        string to = TxtToDate.Text.Trim();
         _currentSummary = await new GetBusinessSummaryUseCase(new SqlCipherSummaryRepository(_db))
-            .ExecuteAsync(TxtFromDate.Text.Trim(), TxtToDate.Text.Trim(), _user.Role);
+            .ExecuteAsync(from, to, _user.Role);
+        _rangeBills = await new SqlCipherBillRepository(_db)
+            .GetBillsByRangeAsync(from, to, _user.Role == PrathamNidhi.Core.Enums.UserRole.Owner);
         ValCash.Text = $"₹ {_currentSummary.CashInHand:0.##}";
         ValSales.Text = $"₹ {_currentSummary.TotalSales:0.##}";
         ValProfit.Text = $"₹ {_currentSummary.NetProfit:0.##}";
@@ -95,6 +100,12 @@ public partial class ReportsWindow : Window
         csv.AppendLine($"{_text.Get("summary.sales")},{_currentSummary.TotalSales:0.##}");
         csv.AppendLine($"{_text.Get("summary.profit")},{_currentSummary.NetProfit:0.##}");
         csv.AppendLine($"{_text.Get("summary.receivables")},{_currentSummary.TotalReceivables:0.##}");
+        csv.AppendLine();
+        csv.AppendLine("BillNumber,Date,Type,PaymentMode,Amount");
+        foreach (Bill b in _rangeBills)
+        {
+            csv.AppendLine($"{b.BillNumber},{b.BillDateLocal},{b.BillType},{b.PaymentMode},{b.TotalAmount:0.##}");
+        }
 
         string path = Path.Combine(Path.GetTempPath(), $"PrathamNidhi_Report_{DateTime.Now:yyyyMMdd_HHmmss}.csv");
         File.WriteAllText(path, csv.ToString(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
@@ -118,6 +129,11 @@ public partial class ReportsWindow : Window
             <tr><td>{_text.Get("summary.sales")}</td><td>₹ {_currentSummary.TotalSales:0.##}</td></tr>
             <tr><td>{_text.Get("summary.profit")}</td><td>₹ {_currentSummary.NetProfit:0.##}</td></tr>
             <tr><td>{_text.Get("summary.receivables")}</td><td>₹ {_currentSummary.TotalReceivables:0.##}</td></tr>
+            </table>
+            <h3 style="margin-top:24px;">{_text.Get("report.bills_heading")} ({_rangeBills.Count})</h3>
+            <table border="1" cellspacing="0" cellpadding="8" style="border-collapse:collapse;width:100%;">
+            <tr><th>Bill #</th><th>Date</th><th>Type</th><th>Mode</th><th>Amount (₹)</th></tr>
+            {string.Join("", _rangeBills.Select(b => $"<tr><td>{b.BillNumber}</td><td>{b.BillDateLocal}</td><td>{b.BillType}</td><td>{b.PaymentMode}</td><td>₹ {b.TotalAmount:0.##}</td></tr>"))}
             </table></body></html>
             """;
         string path = Path.Combine(Path.GetTempPath(), $"PrathamNidhi_Report_{DateTime.Now:yyyyMMdd_HHmmss}.html");

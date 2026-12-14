@@ -103,5 +103,11 @@
   "shop.phone_label": "Phone Number (Optional)",
   "shop.address_label": "Shop Address (Optional)",
   "shop.btn_save": "Save Shop Details",
-  "shop.saved_ok": "Shop details saved for bills and reports."
+  "shop.saved_ok": "Shop details saved for bills and reports.",
+  "khata.btn": "📒 Khata",
+  "khata.title": "Customer Udhaar Khata",
+  "khata.empty": "No pending Udhaar balances.",
+  "khata.btn_jama": "Mark Jama (Paid)",
+  "khata.jama_ok": "Payment (Jama) recorded and balance updated.",
+  "report.bills_heading": "Itemized Entries"
 }

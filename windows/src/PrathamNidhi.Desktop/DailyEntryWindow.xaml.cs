@@ -42,6 +42,7 @@ public partial class DailyEntryWindow : Window
         Title = _text.Get("entry.window_title");
         TxtOwnerBadge.Text = $"{_user.FullName} ({_user.Role})  •  {DateTime.Now:dd MMM yyyy}";
         bool isOwner = _user.Role == UserRole.Owner;
+        BtnKhata.Content = _text.Get("khata.btn");
         BtnShop.Content = _text.Get("shop.btn");
         BtnShop.Visibility = isOwner ? Visibility.Visible : Visibility.Collapsed;
         BtnStaff.Content = _text.Get("staff.btn");
@@ -67,14 +68,39 @@ public partial class DailyEntryWindow : Window
 
     private void PopulateDropdowns()
     {
+        CmbEntryType.Items.Clear();
         CmbEntryType.Items.Add(new ComboBoxItem { Content = _text.Get("entry.type_sale"), Tag = BillType.Sale });
         CmbEntryType.Items.Add(new ComboBoxItem { Content = _text.Get("entry.type_purchase"), Tag = BillType.Purchase });
         CmbEntryType.Items.Add(new ComboBoxItem { Content = _text.Get("entry.type_expense"), Tag = BillType.Expense });
         CmbEntryType.SelectedIndex = 0;
 
+        CmbPaymentMode.Items.Clear();
         CmbPaymentMode.Items.Add(new ComboBoxItem { Content = _text.Get("entry.mode_cash"), Tag = PaymentMode.Cash });
         CmbPaymentMode.Items.Add(new ComboBoxItem { Content = _text.Get("entry.mode_udhaar"), Tag = PaymentMode.Udhaar });
         CmbPaymentMode.SelectedIndex = 0;
+    }
+
+    private void OnLangTapClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button btn && btn.Tag is string locale)
+        {
+            _text.SetLocale(locale);
+            ApplyLabels();
+            BindBillCards();
+        }
+    }
+
+    private async void OnKhataClick(object sender, RoutedEventArgs e)
+    {
+        new CustomerKhataWindow(_text, _db, _user) { Owner = this }.ShowDialog();
+        await RefreshDashboardAsync();
+    }
+
+    private async void OnItemLostFocus(object sender, RoutedEventArgs e)
+    {
+        if (!string.IsNullOrWhiteSpace(TxtAmount.Text)) { return; }
+        double? lastRate = await new SqlCipherItemRepository(_db).GetLastRateByNameAsync(TxtItem.Text);
+        if (lastRate is > 0) { TxtAmount.Text = lastRate.Value.ToString("0.##"); }
     }
 
     private void OnSpeakClick(object sender, RoutedEventArgs e)
