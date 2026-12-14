@@ -14,6 +14,7 @@ public sealed class ReceiptFormatter : IReceiptFormatter
         sb.AppendLine("--------------------------------");
         sb.AppendLine($"Bill: {bill.BillNumber}   Date: {bill.BillDateLocal}");
         sb.AppendLine($"Type: {bill.BillType}   Mode: {bill.PaymentMode}");
+        if (!string.IsNullOrWhiteSpace(bill.PartyName)) { sb.AppendLine($"Party: {bill.PartyName}"); }
         sb.AppendLine("--------------------------------");
         foreach (BillItem item in bill.Items)
         {
@@ -21,7 +22,7 @@ public sealed class ReceiptFormatter : IReceiptFormatter
         }
         sb.AppendLine("--------------------------------");
         sb.AppendLine($"TOTAL: Rs.{bill.TotalAmount:0.##}");
-        sb.AppendLine("   Thank you! Powered by PrathamNidhi");
+        sb.AppendLine("   Thank you!");
         return sb.ToString();
     }
 

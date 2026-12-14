@@ -34,11 +34,62 @@ public sealed class SqlCipherBillRepository(AppDbContext dbContext) : IBillRepos
 
         List<Bill> bills = [];
         await using SqliteDataReader r = await cmd.ExecuteReaderAsync(cancellationToken);
-        while (await r.ReadAsync(cancellationToken))
+        while (await r.ReadAsync(cancellationToken)) { bills.Add(MapBill(r, includePurchaseRates)); }
+        foreach (Bill bill in bills)
         {
-            bills.Add(MapBill(r, includePurchaseRates));
+            await PopulatePartyAndItemsAsync(conn, bill, cancellationToken);
         }
         return bills;
+    }
+
+    public async Task UpdateTodayBillAmountAsync(string billId, double newAmount, CancellationToken cancellationToken = default)
+    {
+        await using SqliteConnection conn = await dbContext.OpenConnectionAsync(cancellationToken);
+        await using SqliteCommand cmd = conn.CreateCommand();
+        cmd.CommandText = """
+            UPDATE Bill
+            SET TotalAmount = $amt,
+                CashAmount = CASE WHEN PaymentMode IN ('CASH','UPI') THEN $amt ELSE 0 END,
+                UdhaarAmount = CASE WHEN PaymentMode = 'UDHAAR' THEN $amt ELSE 0 END,
+                RefBillId = 'MODIFIED',
+                CreatedAtUtc = $utc
+            WHERE BillId = $id AND IsLocked = 0 AND IsActive = 1;
+            UPDATE BillItem SET LineTotal = $amt, UnitRate = $amt WHERE BillId = $id;
+            """;
+        cmd.Parameters.AddWithValue("$amt", newAmount);
+        cmd.Parameters.AddWithValue("$utc", DateTime.UtcNow.ToString("O"));
+        cmd.Parameters.AddWithValue("$id", billId);
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    private static async Task PopulatePartyAndItemsAsync(SqliteConnection conn, Bill bill, CancellationToken ct)
+    {
+        if (!string.IsNullOrWhiteSpace(bill.PartyId))
+        {
+            await using SqliteCommand pCmd = conn.CreateCommand();
+            pCmd.CommandText = "SELECT Name FROM Customer WHERE CustomerId = $pid LIMIT 1;";
+            pCmd.Parameters.AddWithValue("$pid", bill.PartyId);
+            object? name = await pCmd.ExecuteScalarAsync(ct);
+            if (name is string s) { bill.PartyName = s; }
+        }
+        await using SqliteCommand iCmd = conn.CreateCommand();
+        iCmd.CommandText = "SELECT LineId, ItemId, ItemNameSpoken, Quantity, Unit, UnitRate, LineTotal FROM BillItem WHERE BillId = $bid;";
+        iCmd.Parameters.AddWithValue("$bid", bill.BillId);
+        await using SqliteDataReader ir = await iCmd.ExecuteReaderAsync(ct);
+        while (await ir.ReadAsync(ct))
+        {
+            bill.Items.Add(new BillItem
+            {
+                LineId = ir.GetString(0),
+                BillId = bill.BillId,
+                ItemId = ir.IsDBNull(1) ? null : ir.GetString(1),
+                ItemNameSpoken = ir.GetString(2),
+                Quantity = ir.GetDouble(3),
+                Unit = ir.GetString(4),
+                UnitRate = ir.IsDBNull(5) ? null : ir.GetDouble(5),
+                LineTotal = ir.GetDouble(6)
+            });
+        }
     }
 
     public async Task<IReadOnlyList<Bill>> GetBillsByRangeAsync(

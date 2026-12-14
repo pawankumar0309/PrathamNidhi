@@ -98,6 +98,8 @@
     <Border Grid.Row="3" Background="{StaticResource BrandPrimarySubtleBrush}" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,12">
       <DockPanel LastChildFill="True">
         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Bottom">
+          <CheckBox x:Name="ChkHandsFree" Content="Hands-Free AI" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12" FontWeight="SemiBold"
+                    Foreground="{StaticResource BrandPrimaryDarkBrush}" Checked="OnHandsFreeToggled" />
           <Button x:Name="BtnSpeak" Padding="14,8" FontWeight="Bold" BorderThickness="1" Margin="8,0,0,0" Style="{StaticResource HoverBtnStyle}"
                   BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource SurfaceBrush}"
                   Foreground="{StaticResource BrandPrimaryDarkBrush}" Click="OnSpeakClick">
@@ -186,6 +188,14 @@
             <TextBox x:Name="TxtSearchBills" Padding="8,6" FontSize="13" TextChanged="OnSearchChanged" AutomationProperties.Name="Search Entries" />
           </StackPanel>
 
+          <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0" LastChildFill="False">
+            <Button x:Name="BtnPrevPage" Content="◀ Prev" DockPanel.Dock="Left" Padding="12,5" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
+                    BorderBrush="{StaticResource BorderLightBrush}" Background="{StaticResource SurfaceBrush}" Click="OnPrevPageClick" />
+            <TextBlock x:Name="TxtPageInfo" DockPanel.Dock="Left" VerticalAlignment="Center" Margin="12,0" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}" />
+            <Button x:Name="BtnNextPage" Content="Next ▶" DockPanel.Dock="Left" Padding="12,5" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
+                    BorderBrush="{StaticResource BorderLightBrush}" Background="{StaticResource SurfaceBrush}" Click="OnNextPageClick" />
+          </DockPanel>
+
           <ScrollViewer VerticalScrollBarVisibility="Auto">
             <ItemsControl x:Name="LstBillCards">
               <ItemsControl.ItemTemplate>
@@ -195,14 +205,22 @@
                       <Border Width="6" Background="{Binding AccentBrush}" CornerRadius="8,0,0,8" DockPanel.Dock="Left" />
                       <DockPanel Margin="12,10" LastChildFill="True">
                         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
-                          <Button Content="{Binding PrintLabel}" Tag="{Binding BillId}" Padding="10,5" Margin="6,0,0,0" FontWeight="SemiBold" Style="{StaticResource HoverBtnStyle}"
+                          <Button Content="Edit" Tag="{Binding BillId}" Padding="9,5" Margin="4,0,0,0" FontWeight="SemiBold" Style="{StaticResource HoverBtnStyle}"
+                                  BorderThickness="1" BorderBrush="{StaticResource BorderLightBrush}" Background="{StaticResource SurfaceBrush}"
+                                  Foreground="{StaticResource TextPrimaryBrush}" Click="OnCardEditClick" />
+                          <Button Content="{Binding PrintLabel}" Tag="{Binding BillId}" Padding="9,5" Margin="4,0,0,0" FontWeight="SemiBold" Style="{StaticResource HoverBtnStyle}"
                                   BorderThickness="1" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource BrandPrimaryLightBrush}"
                                   Foreground="{StaticResource BrandPrimaryDarkBrush}" Click="OnCardPrintClick" />
-                          <Button Content="{Binding DeleteLabel}" Tag="{Binding BillId}" Padding="10,5" Margin="6,0,0,0" FontWeight="SemiBold" Style="{StaticResource HoverBtnStyle}"
+                          <Button Content="{Binding DeleteLabel}" Tag="{Binding BillId}" Padding="9,5" Margin="4,0,0,0" FontWeight="SemiBold" Style="{StaticResource HoverBtnStyle}"
                                   BorderThickness="0" Background="{StaticResource DangerLightBrush}" Foreground="{StaticResource BrandTilakBrush}" Click="OnCardDeleteClick" />
                         </StackPanel>
                         <StackPanel>
-                          <TextBlock Text="{Binding TitleLine}" FontWeight="Bold" FontSize="13.5" Foreground="{StaticResource TextPrimaryBrush}" />
+                          <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding TitleLine}" FontWeight="Bold" FontSize="13.5" Foreground="{StaticResource TextPrimaryBrush}" />
+                            <Border Visibility="{Binding ModifiedVisibility}" Background="{StaticResource BrandPrimaryLightBrush}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0">
+                              <TextBlock Text="Modified" FontSize="10.5" FontWeight="Bold" Foreground="{StaticResource BrandPrimaryDarkBrush}" />
+                            </Border>
+                          </StackPanel>
                           <TextBlock Text="{Binding SubLine}" FontSize="12" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0" />
                         </StackPanel>
                       </DockPanel>

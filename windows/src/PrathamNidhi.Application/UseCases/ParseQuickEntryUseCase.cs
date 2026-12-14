@@ -13,6 +13,8 @@ public static partial class ParseQuickEntryUseCase
         if (string.IsNullOrWhiteSpace(input)) { return new SmartAiCommand(AiIntentKind.CreateEntry, entry); }
 
         string lower = input.Trim().ToLowerInvariant();
+        if (lower.Contains("print") || lower.Contains("rasid") || lower.Contains("रसीद")) { return new SmartAiCommand(AiIntentKind.PrintLastBill, entry); }
+        if (lower.Contains("delete") || lower.Contains("hatao") || lower.Contains("हटा")) { return new SmartAiCommand(AiIntentKind.DeleteLastBill, entry); }
         if (lower.Contains("report")) { return new SmartAiCommand(AiIntentKind.OpenReports, entry); }
         if (lower.Contains("khata") && entry.TotalAmount <= 0) { return new SmartAiCommand(AiIntentKind.OpenKhata, entry); }
 

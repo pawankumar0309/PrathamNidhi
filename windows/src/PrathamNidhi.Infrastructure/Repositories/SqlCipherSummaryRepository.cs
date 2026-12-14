@@ -50,7 +50,7 @@ public sealed class SqlCipherSummaryRepository(AppDbContext dbContext) : ISummar
     private static async Task<double> ReadReceivablesAsync(SqliteConnection conn, CancellationToken ct)
     {
         await using SqliteCommand cmd = conn.CreateCommand();
-        cmd.CommandText = "SELECT COALESCE(SUM(UdhaarBalance), 0) FROM Customer WHERE IsActive = 1;";
+        cmd.CommandText = "SELECT COALESCE(SUM(CASE WHEN UdhaarBalance > 0 THEN UdhaarBalance ELSE 0 END), 0) FROM Customer WHERE IsActive = 1;";
         object? result = await cmd.ExecuteScalarAsync(ct);
         return result is null or DBNull ? 0 : Convert.ToDouble(result);
     }

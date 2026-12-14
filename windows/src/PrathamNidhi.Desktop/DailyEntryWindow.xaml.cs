@@ -15,12 +15,15 @@ using PrathamNidhi.Infrastructure.Repositories;
 using PrathamNidhi.Infrastructure.Security;
 using PrathamNidhi.Infrastructure.Speech;
 
+using PrathamNidhi.Utils.Text;
+
 namespace PrathamNidhi.Desktop;
 
-public sealed record BillCardItem(string BillId, string TitleLine, string SubLine, string PrintLabel, string DeleteLabel, Brush AccentBrush);
+public sealed record BillCardItem(string BillId, string TitleLine, string SubLine, string PrintLabel, string DeleteLabel, Brush AccentBrush, Visibility ModifiedVisibility);
 
 public partial class DailyEntryWindow : Window
 {
+    private const int PageSize = 10;
     private readonly IAppTextService _text;
     private readonly AppDbContext _db;
     private readonly AppUser _user;
@@ -28,6 +31,8 @@ public partial class DailyEntryWindow : Window
     private readonly string _backupFolder;
     private IReadOnlyList<Bill> _todayBills = [];
     private string _activeFilter = "ALL";
+    private int _currentPage = 1;
+    private string? _editingBillId;
 
     public DailyEntryWindow(IAppTextService text, AppDbContext db, AppUser user, string dbPath = "", string backupFolder = "")
     {
@@ -190,6 +195,28 @@ public partial class DailyEntryWindow : Window
         }
     }
 
+    private async void OnHandsFreeToggled(object sender, RoutedEventArgs e)
+    {
+        if (ChkHandsFree.IsChecked == true) { await RunHandsFreeLoopAsync(); }
+    }
+
+    private async Task RunHandsFreeLoopAsync()
+    {
+        WindowsSapiSpeechService speech = new();
+        while (ChkHandsFree.IsChecked == true && IsVisible)
+        {
+            TxtBtnSpeak.Text = "Listening...";
+            string? spoken = await speech.ListenOnceAsync();
+            if (!string.IsNullOrWhiteSpace(spoken))
+            {
+                TxtQuickInput.Text = spoken;
+                await ProcessSmartAiCommandAsync(autoSave: true);
+            }
+            await Task.Delay(300);
+        }
+        TxtBtnSpeak.Text = _text.Get("entry.btn_speak");
+    }
+
     private async void OnSpeakClick(object sender, RoutedEventArgs e)
     {
         BtnSpeak.IsEnabled = false;
@@ -203,7 +230,7 @@ public partial class DailyEntryWindow : Window
                 return;
             }
             TxtQuickInput.Text = spoken;
-            await ProcessSmartAiCommandAsync();
+            await ProcessSmartAiCommandAsync(autoSave: ChkHandsFree.IsChecked == true);
         }
         finally
         {
@@ -212,11 +239,21 @@ public partial class DailyEntryWindow : Window
         }
     }
 
-    private async void OnParseClick(object sender, RoutedEventArgs e) => await ProcessSmartAiCommandAsync();
+    private async void OnParseClick(object sender, RoutedEventArgs e) => await ProcessSmartAiCommandAsync(autoSave: false);
 
-    private async Task ProcessSmartAiCommandAsync()
+    private async Task ProcessSmartAiCommandAsync(bool autoSave = false)
     {
         SmartAiCommand cmd = ParseQuickEntryUseCase.ParseSmartCommand(TxtQuickInput.Text);
+        if (cmd.Intent == AiIntentKind.PrintLastBill && _todayBills.Count > 0)
+        {
+            ShowBillReceipt(_todayBills[0]);
+            return;
+        }
+        if (cmd.Intent == AiIntentKind.DeleteLastBill && _todayBills.Count > 0)
+        {
+            await DeleteBillByIdAsync(_todayBills[0].BillId);
+            return;
+        }
         if (cmd.Intent == AiIntentKind.OpenReports)
         {
             new ReportsWindow(_text, _db, _user, _backupFolder) { Owner = this }.ShowDialog();
@@ -245,6 +282,7 @@ public partial class DailyEntryWindow : Window
         TxtAmount.Text = cmd.Entry.TotalAmount > 0 ? cmd.Entry.TotalAmount.ToString("0.##") : string.Empty;
         CmbEntryType.SelectedIndex = cmd.Entry.EntryType switch { BillType.Purchase => 1, BillType.Expense => 2, _ => 0 };
         CmbPaymentMode.SelectedIndex = cmd.Entry.PaymentMode switch { PaymentMode.Udhaar => 1, PaymentMode.Upi => 2, _ => 0 };
+        if (autoSave && cmd.Entry.TotalAmount > 0) { OnSaveClick(this, new RoutedEventArgs()); }
     }
 
     private async Task RecordJamaPaymentAsync(string partyName, double amount, PaymentMode mode)
@@ -282,18 +320,41 @@ public partial class DailyEntryWindow : Window
         }
         try
         {
-            BillType type = (BillType)((ComboBoxItem)CmbEntryType.SelectedItem).Tag;
-            PaymentMode mode = (PaymentMode)((ComboBoxItem)CmbPaymentMode.SelectedItem).Tag;
-            RecordEntryUseCase useCase = new(new SaveBillUseCase(new SqlCipherBillRepository(_db)),
-                new SqlCipherCustomerRepository(_db), new SqlCipherItemRepository(_db), new SqlCipherActivityLogRepository(_db));
-            await useCase.ExecuteAsync(new RecordEntryRequest(type, mode, TxtParty.Text, TxtItem.Text, 1, "pcs", amount,
-                DateTime.Now.ToString("yyyy-MM-dd"), _user.UserId, Environment.MachineName));
-            TxtEntryStatus.Text = _text.Get("entry.saved_ok");
+            if (!string.IsNullOrEmpty(_editingBillId))
+            {
+                await new SqlCipherBillRepository(_db).UpdateTodayBillAmountAsync(_editingBillId, amount);
+                _editingBillId = null;
+                TxtEntryStatus.Text = "Entry modified & moved to top!";
+            }
+            else
+            {
+                BillType type = (BillType)((ComboBoxItem)CmbEntryType.SelectedItem).Tag;
+                PaymentMode mode = (PaymentMode)((ComboBoxItem)CmbPaymentMode.SelectedItem).Tag;
+                RecordEntryUseCase useCase = new(new SaveBillUseCase(new SqlCipherBillRepository(_db)),
+                    new SqlCipherCustomerRepository(_db), new SqlCipherItemRepository(_db), new SqlCipherActivityLogRepository(_db));
+                await useCase.ExecuteAsync(new RecordEntryRequest(type, mode, TxtParty.Text, TxtItem.Text, 1, "pcs", amount,
+                    DateTime.Now.ToString("yyyy-MM-dd"), _user.UserId, Environment.MachineName));
+                TxtEntryStatus.Text = _text.Get("entry.saved_ok");
+            }
             new WindowsSapiSpeechService().SpeakAsync(TxtEntryStatus.Text);
             TxtAmount.Clear();
+            _currentPage = 1;
             await RefreshDashboardAsync();
         }
         catch (Exception ex) { TxtEntryStatus.Text = ex.Message; }
+    }
+
+    private void OnCardEditClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button btn || btn.Tag is not string billId) { return; }
+        Bill? bill = _todayBills.FirstOrDefault(b => b.BillId == billId);
+        if (bill is null) { return; }
+        _editingBillId = bill.BillId;
+        TxtParty.Text = bill.PartyName ?? string.Empty;
+        TxtItem.Text = bill.Items.FirstOrDefault()?.ItemNameSpoken ?? string.Empty;
+        TxtAmount.Text = bill.TotalAmount.ToString("0.##");
+        TxtEntryStatus.Text = $"Editing {bill.BillNumber} — update amount & click Save.";
+        TxtAmount.Focus();
     }
 
     private void OnCardPrintClick(object sender, RoutedEventArgs e)
@@ -301,17 +362,25 @@ public partial class DailyEntryWindow : Window
         if (sender is Button btn && btn.Tag is string billId)
         {
             Bill? bill = _todayBills.FirstOrDefault(b => b.BillId == billId);
-            if (bill is null) { return; }
-            ShopProfile shop = ShopProfileService.Load(_backupFolder);
-            string header = string.IsNullOrWhiteSpace(shop.Phone) ? shop.ShopName : $"{shop.ShopName} ({shop.Phone})";
-            string receipt = new ReceiptFormatter().FormatThermalReceipt(bill, header);
-            MessageBox.Show(receipt, _text.Get("entry.btn_print"), MessageBoxButton.OK, MessageBoxImage.Information);
+            if (bill is not null) { ShowBillReceipt(bill); }
         }
+    }
+
+    private void ShowBillReceipt(Bill bill)
+    {
+        ShopProfile shop = ShopProfileService.Load(_backupFolder);
+        string header = string.IsNullOrWhiteSpace(shop.Phone) ? shop.ShopName : $"{shop.ShopName} ({shop.Phone})";
+        string receipt = new ReceiptFormatter().FormatThermalReceipt(bill, header);
+        MessageBox.Show(receipt, _text.Get("entry.btn_print"), MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private async void OnCardDeleteClick(object sender, RoutedEventArgs e)
     {
-        if (sender is not Button btn || btn.Tag is not string billId) { return; }
+        if (sender is Button btn && btn.Tag is string billId) { await DeleteBillByIdAsync(billId); }
+    }
+
+    private async Task DeleteBillByIdAsync(string billId)
+    {
         DayLockAndAdjustmentUseCase dayLock = new(new SqlCipherDayLockRepository(_db), new SqlCipherBillRepository(_db), new SqlCipherActivityLogRepository(_db));
         try
         {
@@ -361,11 +430,16 @@ public partial class DailyEntryWindow : Window
         if (sender is Button btn && btn.Tag is string filter)
         {
             _activeFilter = filter;
+            _currentPage = 1;
             BindBillCards();
         }
     }
 
-    private void OnSearchChanged(object sender, TextChangedEventArgs e) => BindBillCards();
+    private void OnSearchChanged(object sender, TextChangedEventArgs e) { _currentPage = 1; BindBillCards(); }
+
+    private void OnPrevPageClick(object sender, RoutedEventArgs e) { if (_currentPage > 1) { _currentPage--; BindBillCards(); } }
+
+    private void OnNextPageClick(object sender, RoutedEventArgs e) { _currentPage++; BindBillCards(); }
 
     private async Task RefreshDashboardAsync()
     {
@@ -395,19 +469,35 @@ public partial class DailyEntryWindow : Window
         Brush saffron = (Brush)FindResource("BrandPrimaryBrush");
         Brush red = (Brush)FindResource("BrandTilakBrush");
 
-        LstBillCards.ItemsSource = _todayBills
+        List<Bill> filtered = _todayBills
             .Where(b => _activeFilter == "ALL"
                 || (_activeFilter == "EXPENSE" && b.BillType == BillType.Expense)
                 || (_activeFilter == "CASH" && b.PaymentMode == PaymentMode.Cash && b.BillType != BillType.Expense)
                 || (_activeFilter == "UPI" && b.PaymentMode == PaymentMode.Upi)
                 || (_activeFilter == "UDHAAR" && b.PaymentMode == PaymentMode.Udhaar))
-            .Where(b => string.IsNullOrEmpty(q) || b.BillNumber.Contains(q, StringComparison.OrdinalIgnoreCase) || b.BillType.ToString().Contains(q, StringComparison.OrdinalIgnoreCase))
+            .Where(b => string.IsNullOrEmpty(q) || b.BillNumber.Contains(q, StringComparison.OrdinalIgnoreCase)
+                || (b.PartyName?.Contains(q, StringComparison.OrdinalIgnoreCase) == true)
+                || b.BillType.ToString().Contains(q, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        int totalPages = Math.Max(1, (int)Math.Ceiling(filtered.Count / (double)PageSize));
+        _currentPage = Math.Clamp(_currentPage, 1, totalPages);
+        TxtPageInfo.Text = $"Page {_currentPage} / {totalPages}  ({filtered.Count})";
+        BtnPrevPage.IsEnabled = _currentPage > 1;
+        BtnNextPage.IsEnabled = _currentPage < totalPages;
+
+        LstBillCards.ItemsSource = filtered
+            .Skip((_currentPage - 1) * PageSize)
+            .Take(PageSize)
             .Select(b =>
             {
                 Brush accent = b.BillType == BillType.Expense ? red : (b.PaymentMode == PaymentMode.Udhaar ? saffron : green);
                 string typeLbl = b.BillType switch { BillType.Purchase => _text.Get("entry.type_purchase"), BillType.Expense => _text.Get("entry.type_expense"), _ => _text.Get("entry.type_sale") };
                 string modeLbl = b.PaymentMode switch { PaymentMode.Udhaar => _text.Get("entry.mode_udhaar"), PaymentMode.Upi => _text.Get("entry.mode_upi"), _ => _text.Get("entry.mode_cash") };
-                return new BillCardItem(b.BillId, $"{b.BillNumber}  •  ₹ {b.TotalAmount:0.##}", $"{typeLbl} ({modeLbl})  •  {b.BillDateLocal}", printLbl, delLbl, accent);
+                string party = string.IsNullOrWhiteSpace(b.PartyName) ? string.Empty : $"  •  {IndicTransliterator.Transliterate(b.PartyName, _text.CurrentLocale)}";
+                string item = b.Items.Count > 0 ? $" ({b.Items[0].ItemNameSpoken})" : string.Empty;
+                Visibility modVis = b.RefBillId == "MODIFIED" ? Visibility.Visible : Visibility.Collapsed;
+                return new BillCardItem(b.BillId, $"{b.BillNumber}  •  ₹ {b.TotalAmount:0.##}{party}", $"{typeLbl} ({modeLbl}){item}  •  {b.BillDateLocal}", printLbl, delLbl, accent, modVis);
             })
             .ToList();
     }

@@ -38,7 +38,9 @@ public enum AiIntentKind
     CustomerHisab,
     RecordJama,
     OpenReports,
-    OpenKhata
+    OpenKhata,
+    PrintLastBill,
+    DeleteLastBill
 }
 
 /// <summary>Structured command returned by Smart AI parser.</summary>
