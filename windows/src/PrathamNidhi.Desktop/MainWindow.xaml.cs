@@ -1,5 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
+using PrathamNidhi.Core.Entities;
 using PrathamNidhi.Core.Interfaces;
 using PrathamNidhi.Infrastructure.Localization;
 
@@ -8,11 +10,22 @@ namespace PrathamNidhi.Desktop;
 public partial class MainWindow : Window
 {
     private readonly IAppTextService _text = new JsonAppTextService("en");
+    private readonly AccessibilitySettings _a11y = new();
 
     public MainWindow()
     {
         InitializeComponent();
+        PopulateAll24Languages();
         ApplyLocalizedText();
+    }
+
+    private void PopulateAll24Languages()
+    {
+        foreach (LocaleOption locale in SupportedLocales.All)
+        {
+            CmbLanguage.Items.Add(new ComboBoxItem { Content = locale.DisplayName, Tag = locale.Code });
+        }
+        CmbLanguage.SelectedIndex = 0;
     }
 
     private void OnLanguageChanged(object sender, SelectionChangedEventArgs e)
@@ -20,8 +33,27 @@ public partial class MainWindow : Window
         if (CmbLanguage?.SelectedItem is ComboBoxItem item && item.Tag is string locale)
         {
             _text.SetLocale(locale);
+            FlowDirection = SupportedLocales.IsRightToLeft(locale) ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             ApplyLocalizedText();
         }
+    }
+
+    private void OnToggleA11yBar(object sender, RoutedEventArgs e) =>
+        A11yBar.Visibility = A11yBar.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+
+    private void OnFontIncClick(object sender, RoutedEventArgs e) => ScaleFonts(0.1);
+    private void OnFontDecClick(object sender, RoutedEventArgs e) => ScaleFonts(-0.1);
+
+    private void ScaleFonts(double delta)
+    {
+        _a11y.FontScale = Math.Clamp(_a11y.FontScale + delta, 0.85, 1.35);
+        MainContentStack.LayoutTransform = new ScaleTransform(_a11y.FontScale, _a11y.FontScale);
+    }
+
+    private void OnHighContrastChanged(object sender, RoutedEventArgs e)
+    {
+        _a11y.HighContrast = ChkHighContrast.IsChecked == true;
+        Background = (Brush)FindResource(_a11y.HighContrast ? "TextPrimaryBrush" : "AppBgBrush");
     }
 
     private void ApplyLocalizedText()
@@ -30,6 +62,10 @@ public partial class MainWindow : Window
         TxtBrandName.Text = _text.Get("brand.name");
         TxtTagline.Text = _text.Get("brand.tagline");
         TxtOfflineBadge.Text = $"● {_text.Get("badge.offline_ready")}";
+        BtnA11yToggle.Content = _text.Get("a11y.toggle");
+        BtnFontDec.Content = _text.Get("a11y.font_dec");
+        BtnFontInc.Content = _text.Get("a11y.font_inc");
+        ChkHighContrast.Content = _text.Get("a11y.contrast");
         TxtTrust1.Text = $"✓ {_text.Get("trust.zero_tracking")}";
         TxtTrust2.Text = $"✓ {_text.Get("trust.offline")}";
         TxtTrust3.Text = $"✓ {_text.Get("trust.safe_storage")}";

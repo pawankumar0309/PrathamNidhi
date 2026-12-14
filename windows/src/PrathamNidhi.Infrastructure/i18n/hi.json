@@ -62,5 +62,11 @@
   "summary.cash": "गल्ला नकद",
   "summary.sales": "आज की बिक्री",
   "summary.profit": "असली मुनाफा",
-  "summary.receivables": "बाकी उधार"
+  "summary.receivables": "बाकी उधार",
+  "a11y.toggle": "एक्सेसिबिलिटी",
+  "a11y.contrast": "हाई कॉन्ट्रास्ट",
+  "a11y.font_inc": "A+",
+  "a11y.font_dec": "A−",
+  "a11y.voice_guide": "वॉइस गाइड",
+  "error.backup_pending": "बैकअप बाकी: पिछले सुरक्षित USB बैकअप को 7 दिन से ज़्यादा हो गए हैं।"
 }

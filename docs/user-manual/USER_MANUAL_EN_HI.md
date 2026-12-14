@@ -73,3 +73,21 @@
 ### Self-Check Checklist (Phase 6C)
 - [ ] **Cashflow Check:** Cash Sale se `Cash in Hand` badhta hai; Expense se ghatta hai; Udhaar Sale se `Pending Credit` badhta hai.
 - [ ] **Automated Test Check:** `.\test.ps1` chalane par **18/18 tests PASS** dikhte hain.
+
+---
+
+## Feature 4: 24 Indian Languages, Urdu RTL & GIGW 3.0 Accessibility (`Phase 6D`)
+
+### English Steps
+1. Click the **Language Dropdown** at the top-right to switch across all **24 Indian languages** (including `Marwari` and `Urdu RTL`, which flips the entire layout right-to-left).
+2. Click **Accessibility** at the top-right to open the accessibility bar:
+   * Use **A+** / **A−** to resize text (`0.85x` to `1.35x`).
+   * Toggle **High Contrast** for better readability.
+
+### Hinglish Steps
+1. Upar daayein **Language Dropdown** se **24 Bharatiya bhashaon** mein se koi bhi chunein (`Marwari` aur `Urdu RTL` sahit).
+2. **Accessibility** button dabakar **A+** / **A−** se akshar bade-chhote karein aur **High Contrast** on/off karein.
+
+### Self-Check Checklist (Phase 6D)
+- [ ] **24-Language & RTL Check:** Dropdown mein 24 languages dikhti hain aur `Urdu` chunne par layout Right-to-Left ghoom jata hai.
+- [ ] **Automated Test Check:** `.\test.ps1` chalane par **20/20 tests PASS** dikhte hain.

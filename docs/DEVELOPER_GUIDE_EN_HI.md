@@ -72,6 +72,7 @@ dotnet list D:\ParthamNidhi\windows\PrathamNidhi.slnx package --vulnerable
 | **Desktop (WPF)** | `DailyEntryWindow.xaml` & `.cs` | Phase 6C 3-in-1 Entry form, Quick Auto-Fill, Live Cashflow cards, aur On-Demand Print. |
 | **Application** | `RecordEntryUseCase` / `GetBusinessSummaryUseCase` / `ParseQuickEntryUseCase` | 3-in-1 Entry save, Customer credit update, Item auto-learn, aur Role-isolated Summary. |
 | **Infrastructure** | `ReceiptFormatter.cs` / `SqlCipherCustomerRepository` / `SqlCipherItemRepository` | 58mm/80mm Thermal + A4 HTML receipt, Customer Udhaar, aur ItemRateHistory (last 10). |
+| **Infrastructure** | `SupportedLocales.cs` / `EncryptedBackupService.cs` / `SqlCipherSyncQueueRepository` | 24 Indian languages (+ RTL), 7-day `BACKUP_PENDING` + USB export, aur AES-256-GCM `SyncQueue`. |
 | **Application** | `OwnerLoginUseCase` / `ClockTamperingGuard` / `DayLockAndAdjustmentUseCase` | 4–8 digit PIN lockout, system clock rollback check, midnight `IsLocked`, aur `Adjustment`. |
 | **Tests** | `SqlCipherDbTests.cs` / `SmokeTests.cs` / `InputValidationTests.cs` / `EnvironmentPathsTests.cs` | Encryption check, 10-table smoke test, galat input rejection, aur 4-environment isolation tests. |
 | **Database** | `database/` (`Tables/`, `Indexes/`, `Queries/`) | Visual SQL documentation taaki har developer ko tables aur queries saaf dikhen. |

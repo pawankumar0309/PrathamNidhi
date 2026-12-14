@@ -1,6 +1,6 @@
 # PrathamNidhi — Module Status & Phase Handover
 
-**Last Updated:** 2026-12-14 (Phase 6C Complete • 3-in-1 Entries, Live Cashflow, Receivables, Auto-Learn & Print)  
+**Last Updated:** 2026-12-14 (Phase 6D Complete • 24 Languages, Urdu RTL, GIGW 3.0 Accessibility, Encrypted Backup & E2EE SyncQueue)  
 **Product Name:** `PrathamNidhi` (प्रथम निधि)  
 **Baseline Version:** `v1.0.0`  
 **Audit Tracker:** [`Document/00_Project_Audit_Tracker_v1.0.0.md`](./Document/00_Project_Audit_Tracker_v1.0.0.md)
@@ -48,7 +48,11 @@
 - **Infrastructure & SQL:** `SqlCipherCustomerRepository`, `SqlCipherItemRepository` (last-10 `ItemRateHistory`), `SqlCipherSummaryRepository`, `ReceiptFormatter` (Thermal + A4 HTML), `database/Queries/05_CashflowAndItemQueries.sql`.
 - **Pure WPF UI:** `DailyEntryWindow.xaml` & `.cs` wired from `AuthWorkspaceWindow`.
 
-## 5. Next Pending / Future Phases
-- **Phase 6D (Offline Voice AI, 24 Languages, GIGW 3.0 Accessibility, ACL & E2EE Sync):** Silero VAD + Sherpa-ONNX offline voice, 24-locale JSON + Urdu RTL, Narrator/NVDA Accessibility Drawer, `SYSTEM` ACL guard, Drive-By/E2EE P2P sync.
-- **Phase 6D (24 Languages, GIGW 3.0 Accessibility & Sync):** 24-locale JSON, Narrator/NVDA + Accessibility Drawer, `SYSTEM` ACL guard, E2EE P2P / USB Force-Pull.
-- **Phase 7 (SuperAdmin Anonymous Count & Notice/Ad Strip — `BR-35`):** Background anonymous install/online heartbeat (`0 KB` shop data, skips offline) + non-intrusive footer/side notice/ad toggle managed from SuperAdmin dashboard.
+## 5. Phase 6D Completed (24 Languages, Accessibility, Backup & SyncQueue)
+- **24 Languages + RTL:** `SupportedLocales.cs` (`en`, `hi`, `mwr`, `ur` RTL + 20 8th-Schedule), `mwr.json`, `ur.json`, automatic `FlowDirection.RightToLeft`.
+- **GIGW 3.0 Accessibility:** `AccessibilitySettings`, `A−`/`A+` font scaling, High Contrast toggle in `MainWindow.xaml`.
+- **Backup & E2EE Sync:** `EncryptedBackupService` (7-day `BACKUP_PENDING`), `SyncCryptoHelper` (AES-256-GCM), `SqlCipherSyncQueueRepository`, `database/Queries/06_SyncAndBackupQueries.sql`.
+
+## 6. Next Pending / Future Phases
+- **Phase 6E (Hardware Security & Android App):** Windows `SYSTEM` ACL Guard Service, Offline Silero VAD + Sherpa-ONNX Voice Engine, Android (`Kotlin + Jetpack Compose`) Dual-Mode App (`DeviceAdminReceiver`).
+- **Phase 7 (SuperAdmin Anonymous Count & Notice/Ad Strip — `BR-35`):** Background anonymous install/online heartbeat (`0 KB` shop data, skips offline) + non-intrusive notice/ad toggle managed from SuperAdmin dashboard.

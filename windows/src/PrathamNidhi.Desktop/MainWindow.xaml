@@ -55,14 +55,15 @@
     <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderLightBrush}" BorderThickness="0,0,0,1" Padding="28,16">
       <DockPanel MaxWidth="1020" LastChildFill="True">
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-          <Border Background="{StaticResource SuccessLightBrush}" BorderBrush="{StaticResource SuccessBorderBrush}" BorderThickness="1" CornerRadius="14" Padding="12,5" Margin="0,0,12,0">
+          <Button x:Name="BtnA11yToggle" Padding="10,5" Margin="0,0,10,0" FontSize="12" FontWeight="SemiBold"
+                  Background="{StaticResource BrandPrimaryLightBrush}" Foreground="{StaticResource BrandPrimaryDarkBrush}"
+                  BorderBrush="{StaticResource BrandPrimaryBorderBrush}" BorderThickness="1" Cursor="Hand"
+                  Click="OnToggleA11yBar" AutomationProperties.Name="Accessibility Options" />
+          <Border Background="{StaticResource SuccessLightBrush}" BorderBrush="{StaticResource SuccessBorderBrush}" BorderThickness="1" CornerRadius="14" Padding="12,5" Margin="0,0,10,0">
             <TextBlock x:Name="TxtOfflineBadge" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource SuccessDarkBrush}" />
           </Border>
-          <ComboBox x:Name="CmbLanguage" Width="116" Padding="8,5" FontSize="12.5" FontWeight="SemiBold"
-                    SelectedIndex="0" SelectionChanged="OnLanguageChanged" AutomationProperties.Name="Select Language">
-            <ComboBoxItem Content="English" Tag="en" />
-            <ComboBoxItem Content="हिंदी" Tag="hi" />
-          </ComboBox>
+          <ComboBox x:Name="CmbLanguage" Width="156" Padding="8,5" FontSize="12.5" FontWeight="SemiBold"
+                    SelectionChanged="OnLanguageChanged" AutomationProperties.Name="Select Language" />
         </StackPanel>
 
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -77,7 +78,17 @@
 
     <!-- Centered, Proportional Body (Zero Stretched Empty Boxes) -->
     <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
-      <StackPanel MaxWidth="1000" Margin="28,24" VerticalAlignment="Center">
+      <StackPanel x:Name="MainContentStack" MaxWidth="1000" Margin="28,24" VerticalAlignment="Center">
+        <!-- GIGW 3.0 Accessibility Bar (Collapsible) -->
+        <Border x:Name="A11yBar" Visibility="Collapsed" Background="{StaticResource BrandPrimarySubtleBrush}"
+                BorderBrush="{StaticResource BrandPrimaryBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="10" Margin="0,0,0,16">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button x:Name="BtnFontDec" Padding="12,5" Margin="4,0" FontWeight="Bold" Click="OnFontDecClick" AutomationProperties.Name="Decrease Font Size" />
+            <Button x:Name="BtnFontInc" Padding="12,5" Margin="4,0" FontWeight="Bold" Click="OnFontIncClick" AutomationProperties.Name="Increase Font Size" />
+            <CheckBox x:Name="ChkHighContrast" Margin="14,0,4,0" VerticalAlignment="Center" FontWeight="SemiBold"
+                      Checked="OnHighContrastChanged" Unchecked="OnHighContrastChanged" />
+          </StackPanel>
+        </Border>
         <!-- Trust Pills -->
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,22">
           <Border Background="{StaticResource SuccessLightBrush}" BorderBrush="{StaticResource SuccessBorderBrush}" BorderThickness="1" CornerRadius="16" Padding="14,6" Margin="6,0">
