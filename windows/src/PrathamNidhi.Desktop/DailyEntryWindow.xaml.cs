@@ -8,6 +8,7 @@ using PrathamNidhi.Core.Enums;
 using PrathamNidhi.Core.Interfaces;
 using PrathamNidhi.Infrastructure.Config;
 using PrathamNidhi.Infrastructure.Database;
+using PrathamNidhi.Infrastructure.Localization;
 using PrathamNidhi.Infrastructure.Printing;
 using PrathamNidhi.Infrastructure.Repositories;
 using PrathamNidhi.Infrastructure.Security;
@@ -35,6 +36,7 @@ public partial class DailyEntryWindow : Window
         _dbPath = dbPath;
         _backupFolder = backupFolder;
         InitializeComponent();
+        PopulateAll24Languages();
         ApplyLabels();
         Loaded += async (_, _) => await RefreshDashboardAsync();
     }
@@ -65,6 +67,10 @@ public partial class DailyEntryWindow : Window
         LblAmount.Text = _text.Get("entry.amount_label");
         BtnSaveEntry.Content = _text.Get("entry.btn_save");
         BtnFilterAll.Content = _text.Get("filter.all");
+        BtnFilterCash.Content = _text.Get("entry.mode_cash");
+        BtnFilterUpi.Content = _text.Get("entry.mode_upi");
+        BtnFilterUdhaar.Content = _text.Get("entry.mode_udhaar");
+        BtnFilterExpense.Content = _text.Get("entry.type_expense");
         ChipCash.Content = $"💰 {_text.Get("entry.mode_cash")}";
         ChipUpi.Content = $"📱 {_text.Get("entry.mode_upi")}";
         ChipUdhaar.Content = $"📒 {_text.Get("entry.mode_udhaar")}";
@@ -88,11 +94,22 @@ public partial class DailyEntryWindow : Window
         CmbPaymentMode.SelectedIndex = 0;
     }
 
-    private void OnLangTapClick(object sender, RoutedEventArgs e)
+    private void PopulateAll24Languages()
     {
-        if (sender is Button btn && btn.Tag is string locale)
+        foreach (LocaleOption locale in SupportedLocales.All)
+        {
+            CmbLanguage.Items.Add(new ComboBoxItem { Content = locale.DisplayName, Tag = locale.Code });
+        }
+        CmbLanguage.SelectedIndex = Math.Max(0, SupportedLocales.All.ToList().FindIndex(l => l.Code == _text.CurrentLocale));
+        FlowDirection = SupportedLocales.IsRightToLeft(_text.CurrentLocale) ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+    }
+
+    private void OnLanguageChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (CmbLanguage?.SelectedItem is ComboBoxItem item && item.Tag is string locale)
         {
             _text.SetLocale(locale);
+            FlowDirection = SupportedLocales.IsRightToLeft(locale) ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             SessionPreferences prev = SessionPreferenceService.Load(_backupFolder);
             SessionPreferenceService.Save(_backupFolder, prev with { PreferredLocale = locale });
             ApplyLabels();

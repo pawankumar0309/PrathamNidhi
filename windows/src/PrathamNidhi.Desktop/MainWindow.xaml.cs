@@ -45,6 +45,8 @@ public partial class MainWindow : Window
         if (CmbLanguage?.SelectedItem is ComboBoxItem item && item.Tag is string locale)
         {
             _text.SetLocale(locale);
+            SessionPreferences prev = SessionPreferenceService.Load(_prefsFolder);
+            SessionPreferenceService.Save(_prefsFolder, prev with { PreferredLocale = locale });
             FlowDirection = SupportedLocales.IsRightToLeft(locale) ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             ApplyLocalizedText();
         }
