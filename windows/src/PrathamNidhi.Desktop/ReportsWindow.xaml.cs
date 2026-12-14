@@ -4,12 +4,16 @@ using System.Text;
 using System.Windows;
 using PrathamNidhi.Application.UseCases;
 using PrathamNidhi.Core.Entities;
+using PrathamNidhi.Core.Enums;
 using PrathamNidhi.Core.Interfaces;
 using PrathamNidhi.Infrastructure.Config;
 using PrathamNidhi.Infrastructure.Database;
 using PrathamNidhi.Infrastructure.Repositories;
 
 namespace PrathamNidhi.Desktop;
+
+public sealed record DailyGraphBar(string LabelText, string StatsText, double PaidWidth, double UdhaarWidth, double ExpenseWidth);
+public sealed record PeriodBillRow(string TitleText, string SubText, string AmountText);
 
 public partial class ReportsWindow : Window
 {
@@ -28,7 +32,7 @@ public partial class ReportsWindow : Window
         _shopFolder = shopFolder;
         InitializeComponent();
         ApplyLabels();
-        SetRange(DateTime.Now.ToString("yyyy-MM-dd"), DateTime.Now.ToString("yyyy-MM-dd"));
+        SetRange(DateTime.Now.AddDays(-6).ToString("yyyy-MM-dd"), DateTime.Now.ToString("yyyy-MM-dd"));
         Loaded += async (_, _) => await LoadSummaryAsync();
     }
 
@@ -37,7 +41,9 @@ public partial class ReportsWindow : Window
         Title = _text.Get("report.title");
         TxtReportTitle.Text = _text.Get("report.title");
         BtnToday.Content = _text.Get("report.today");
+        BtnLast7.Content = _text.Get("report.last7");
         BtnMonth.Content = _text.Get("report.month");
+        BtnLastMonth.Content = _text.Get("report.last_month");
         BtnFinancialYear.Content = _text.Get("report.fy");
         BtnApply.Content = _text.Get("report.apply");
         LblCash.Text = _text.Get("summary.cash");
@@ -57,10 +63,23 @@ public partial class ReportsWindow : Window
         await LoadSummaryAsync();
     }
 
+    private async void OnLast7Click(object sender, RoutedEventArgs e)
+    {
+        SetRange(DateTime.Now.AddDays(-6).ToString("yyyy-MM-dd"), DateTime.Now.ToString("yyyy-MM-dd"));
+        await LoadSummaryAsync();
+    }
+
     private async void OnMonthClick(object sender, RoutedEventArgs e)
     {
         DateTime now = DateTime.Now;
         SetRange(new DateTime(now.Year, now.Month, 1).ToString("yyyy-MM-dd"), now.ToString("yyyy-MM-dd"));
+        await LoadSummaryAsync();
+    }
+
+    private async void OnLastMonthClick(object sender, RoutedEventArgs e)
+    {
+        DateTime prev = DateTime.Now.AddMonths(-1);
+        SetRange(new DateTime(prev.Year, prev.Month, 1).ToString("yyyy-MM-dd"), new DateTime(prev.Year, prev.Month, DateTime.DaysInMonth(prev.Year, prev.Month)).ToString("yyyy-MM-dd"));
         await LoadSummaryAsync();
     }
 
@@ -78,14 +97,58 @@ public partial class ReportsWindow : Window
     {
         string from = TxtFromDate.Text.Trim();
         string to = TxtToDate.Text.Trim();
-        _currentSummary = await new GetBusinessSummaryUseCase(new SqlCipherSummaryRepository(_db))
-            .ExecuteAsync(from, to, _user.Role);
-        _rangeBills = await new SqlCipherBillRepository(_db)
-            .GetBillsByRangeAsync(from, to, _user.Role == PrathamNidhi.Core.Enums.UserRole.Owner);
+        GetBusinessSummaryUseCase summaryUseCase = new(new SqlCipherSummaryRepository(_db));
+        _currentSummary = await summaryUseCase.ExecuteAsync(from, to, _user.Role);
+        _rangeBills = await new SqlCipherBillRepository(_db).GetBillsByRangeAsync(from, to, _user.Role == UserRole.Owner);
+
         ValCash.Text = $"₹ {_currentSummary.CashInHand:0.##}";
         ValSales.Text = $"₹ {_currentSummary.TotalSales:0.##}";
         ValProfit.Text = $"₹ {_currentSummary.NetProfit:0.##}";
         ValCredit.Text = $"₹ {_currentSummary.TotalReceivables:0.##}";
+
+        int paidCount = _rangeBills.Count(b => b.PaymentMode is PaymentMode.Cash or PaymentMode.Upi && b.BillType == BillType.Sale);
+        int udhaarCount = _rangeBills.Count(b => b.PaymentMode == PaymentMode.Udhaar);
+        int expCount = _rangeBills.Count(b => b.BillType == BillType.Expense);
+        TxtCountsSummary.Text = $"Total Entries: {_rangeBills.Count}   •   Paid: {paidCount}   •   Udhaar: {udhaarCount}   •   Expense: {expCount}";
+
+        await UpdateMonthComparisonAsync(summaryUseCase);
+        BindGraphAndList();
+    }
+
+    private async Task UpdateMonthComparisonAsync(GetBusinessSummaryUseCase summaryUseCase)
+    {
+        DateTime now = DateTime.Now;
+        DateTime prev = now.AddMonths(-1);
+        BusinessSummary thisM = await summaryUseCase.ExecuteAsync(new DateTime(now.Year, now.Month, 1).ToString("yyyy-MM-dd"), now.ToString("yyyy-MM-dd"), _user.Role);
+        BusinessSummary lastM = await summaryUseCase.ExecuteAsync(new DateTime(prev.Year, prev.Month, 1).ToString("yyyy-MM-dd"), new DateTime(prev.Year, prev.Month, DateTime.DaysInMonth(prev.Year, prev.Month)).ToString("yyyy-MM-dd"), _user.Role);
+        if (lastM.TotalSales > 0)
+        {
+            double pct = ((thisM.TotalSales - lastM.TotalSales) / lastM.TotalSales) * 100.0;
+            TxtComparisonBadge.Text = pct >= 0 ? $"▲ +{pct:0.#}% vs Last Month" : $"▼ {pct:0.#}% vs Last Month";
+        }
+        else { TxtComparisonBadge.Text = $"This Month Sales: ₹ {thisM.TotalSales:0.##}"; }
+    }
+
+    private void BindGraphAndList()
+    {
+        var grouped = _rangeBills.GroupBy(b => b.BillDateLocal).OrderByDescending(g => g.Key).ToList();
+        double maxAmt = Math.Max(1.0, grouped.SelectMany(g => new[] { g.Sum(x => x.CashAmount), g.Sum(x => x.UdhaarAmount), g.Where(x => x.BillType == BillType.Expense).Sum(x => x.TotalAmount) }).DefaultIfEmpty(1.0).Max());
+
+        LstGraphBars.ItemsSource = grouped.Select(g =>
+        {
+            double paid = g.Where(x => x.BillType == BillType.Sale).Sum(x => x.CashAmount);
+            double udhaar = g.Sum(x => x.UdhaarAmount);
+            double exp = g.Where(x => x.BillType == BillType.Expense).Sum(x => x.TotalAmount);
+            return new DailyGraphBar(
+                g.Key,
+                $"({g.Count()} bills)  Paid ₹{paid:0.##} | Udhaar ₹{udhaar:0.##}",
+                Math.Max(4, (paid / maxAmt) * 280),
+                Math.Max(4, (udhaar / maxAmt) * 280),
+                Math.Max(4, (exp / maxAmt) * 280));
+        }).ToList();
+
+        LstPeriodBills.ItemsSource = _rangeBills.Select(b =>
+            new PeriodBillRow($"{b.BillNumber} • {b.BillType} ({b.PaymentMode})", b.BillDateLocal, $"₹ {b.TotalAmount:0.##}")).ToList();
     }
 
     private void OnExportExcelClick(object sender, RoutedEventArgs e)
@@ -102,10 +165,7 @@ public partial class ReportsWindow : Window
         csv.AppendLine($"{_text.Get("summary.receivables")},{_currentSummary.TotalReceivables:0.##}");
         csv.AppendLine();
         csv.AppendLine("BillNumber,Date,Type,PaymentMode,Amount");
-        foreach (Bill b in _rangeBills)
-        {
-            csv.AppendLine($"{b.BillNumber},{b.BillDateLocal},{b.BillType},{b.PaymentMode},{b.TotalAmount:0.##}");
-        }
+        foreach (Bill b in _rangeBills) { csv.AppendLine($"{b.BillNumber},{b.BillDateLocal},{b.BillType},{b.PaymentMode},{b.TotalAmount:0.##}"); }
 
         string path = Path.Combine(Path.GetTempPath(), $"PrathamNidhi_Report_{DateTime.Now:yyyyMMdd_HHmmss}.csv");
         File.WriteAllText(path, csv.ToString(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));

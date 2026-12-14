@@ -491,11 +491,13 @@ public partial class DailyEntryWindow : Window
             .Take(PageSize)
             .Select(b =>
             {
-                Brush accent = b.BillType == BillType.Expense ? red : (b.PaymentMode == PaymentMode.Udhaar ? saffron : green);
-                string typeLbl = b.BillType switch { BillType.Purchase => _text.Get("entry.type_purchase"), BillType.Expense => _text.Get("entry.type_expense"), _ => _text.Get("entry.type_sale") };
-                string modeLbl = b.PaymentMode switch { PaymentMode.Udhaar => _text.Get("entry.mode_udhaar"), PaymentMode.Upi => _text.Get("entry.mode_upi"), _ => _text.Get("entry.mode_cash") };
+                bool isJama = b.BillNumber.StartsWith("JAM-", StringComparison.Ordinal);
+                Brush accent = isJama ? (Brush)FindResource("SuccessDarkBrush")
+                    : (b.BillType == BillType.Expense ? red : (b.PaymentMode == PaymentMode.Udhaar ? saffron : green));
+                string typeLbl = isJama ? "Jama (Paid)" : (b.BillType switch { BillType.Purchase => _text.Get("entry.type_purchase"), BillType.Expense => _text.Get("entry.type_expense"), _ => _text.Get("entry.type_sale") });
+                string modeLbl = isJama ? "Udhaar Recovery" : (b.PaymentMode switch { PaymentMode.Udhaar => _text.Get("entry.mode_udhaar"), PaymentMode.Upi => _text.Get("entry.mode_upi"), _ => _text.Get("entry.mode_cash") });
                 string party = string.IsNullOrWhiteSpace(b.PartyName) ? string.Empty : $"  •  {IndicTransliterator.Transliterate(b.PartyName, _text.CurrentLocale)}";
-                string item = b.Items.Count > 0 ? $" ({b.Items[0].ItemNameSpoken})" : string.Empty;
+                string item = !isJama && b.Items.Count > 0 ? $" ({b.Items[0].ItemNameSpoken})" : string.Empty;
                 Visibility modVis = b.RefBillId == "MODIFIED" ? Visibility.Visible : Visibility.Collapsed;
                 return new BillCardItem(b.BillId, $"{b.BillNumber}  •  ₹ {b.TotalAmount:0.##}{party}", $"{typeLbl} ({modeLbl}){item}  •  {b.BillDateLocal}", printLbl, delLbl, accent, modVis);
             })

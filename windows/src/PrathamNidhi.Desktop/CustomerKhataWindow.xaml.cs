@@ -10,7 +10,7 @@ using PrathamNidhi.Utils.Text;
 
 namespace PrathamNidhi.Desktop;
 
-public sealed record KhataRowItem(string CustomerId, string NameText, string BalanceText, string JamaLabel);
+public sealed record KhataRowItem(string CustomerId, string NameText, string BalanceText, string JamaLabel, Visibility JamaVisibility);
 
 public partial class CustomerKhataWindow : Window
 {
@@ -35,10 +35,21 @@ public partial class CustomerKhataWindow : Window
         _customers = await new SqlCipherCustomerRepository(_db).GetReceivablesAsync();
         string jamaLbl = _text.Get("khata.btn_jama");
         LstCustomers.ItemsSource = _customers
-            .Where(c => c.UdhaarBalance > 0)
-            .Select(c => new KhataRowItem(c.CustomerId, IndicTransliterator.Transliterate(c.Name, _text.CurrentLocale), $"₹ {c.UdhaarBalance:0.##}", jamaLbl))
+            .Select(c =>
+            {
+                string bal = c.UdhaarBalance > 0 ? $"Pending Udhaar: ₹ {c.UdhaarBalance:0.##}" : "Settled (₹ 0)";
+                Visibility vis = c.UdhaarBalance > 0 ? Visibility.Visible : Visibility.Collapsed;
+                return new KhataRowItem(c.CustomerId, IndicTransliterator.Transliterate(c.Name, _text.CurrentLocale), bal, jamaLbl, vis);
+            })
             .ToList();
-        if (_customers.All(c => c.UdhaarBalance <= 0)) { TxtStatus.Text = _text.Get("khata.empty"); }
+        TxtStatus.Text = _customers.Count == 0 ? _text.Get("khata.empty") : string.Empty;
+    }
+
+    private void OnHisabClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button btn || btn.Tag is not string customerId) { return; }
+        Customer? cust = _customers.FirstOrDefault(c => c.CustomerId == customerId);
+        if (cust is not null) { new CustomerHistoryWindow(_db, _user, cust.Name) { Owner = this }.ShowDialog(); }
     }
 
     private async void OnJamaClick(object sender, RoutedEventArgs e)
