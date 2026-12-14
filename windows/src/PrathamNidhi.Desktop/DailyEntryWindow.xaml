@@ -127,7 +127,7 @@
             <Button x:Name="ChipUdhaar" Content="📒 Udhaar" Tag="UDHAAR" Padding="6,7" Margin="2,0" FontSize="12" FontWeight="Bold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
                     BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource BrandPrimaryLightBrush}" Foreground="{StaticResource BrandPrimaryDarkBrush}" Click="OnQuickChipClick" />
             <Button x:Name="ChipExpense" Content="💸 Expense" Tag="EXPENSE" Padding="6,7" Margin="4,0,0,0" FontSize="12" FontWeight="Bold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
-                    BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource DangerLightColor}" Foreground="{StaticResource BrandTilakBrush}" Click="OnQuickChipClick" />
+                    BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource DangerLightBrush}" Foreground="{StaticResource BrandTilakBrush}" Click="OnQuickChipClick" />
           </UniformGrid>
 
           <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
@@ -183,7 +183,7 @@
                                   BorderThickness="1" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource BrandPrimaryLightBrush}"
                                   Foreground="{StaticResource BrandPrimaryDarkBrush}" Click="OnCardPrintClick" />
                           <Button Content="{Binding DeleteLabel}" Tag="{Binding BillId}" Padding="10,5" Margin="6,0,0,0" FontWeight="SemiBold" Style="{StaticResource HoverBtnStyle}"
-                                  BorderThickness="0" Background="{StaticResource DangerLightColor}" Foreground="{StaticResource BrandTilakBrush}" Click="OnCardDeleteClick" />
+                                  BorderThickness="0" Background="{StaticResource DangerLightBrush}" Foreground="{StaticResource BrandTilakBrush}" Click="OnCardDeleteClick" />
                         </StackPanel>
                         <StackPanel>
                           <TextBlock Text="{Binding TitleLine}" FontWeight="Bold" FontSize="13.5" Foreground="{StaticResource TextPrimaryBrush}" />

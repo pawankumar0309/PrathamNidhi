@@ -168,10 +168,18 @@ public partial class AuthWorkspaceWindow : Window
             LastUserId = user.UserId
         });
 
-        Hide();
-        DailyEntryWindow dashboard = new(_text, db, user, _dbPath, _recoveryFolder) { Owner = Owner };
-        dashboard.ShowDialog();
-        Close();
+        try
+        {
+            Hide();
+            DailyEntryWindow dashboard = new(_text, db, user, _dbPath, _recoveryFolder) { Owner = Owner };
+            dashboard.ShowDialog();
+            Close();
+        }
+        catch (Exception ex)
+        {
+            Show();
+            TxtFeedback.Text = ex.Message;
+        }
     }
 
     private OwnerLoginUseCase CreateLoginUseCase()

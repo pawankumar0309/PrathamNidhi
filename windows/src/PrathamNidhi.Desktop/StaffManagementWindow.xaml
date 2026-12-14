@@ -47,7 +47,7 @@
                 <Border Background="{StaticResource AppBgBrush}" BorderBrush="{StaticResource BorderLightBrush}" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,6">
                   <DockPanel>
                     <Button Content="{Binding DisableLabel}" Tag="{Binding UserId}" DockPanel.Dock="Right" Padding="10,4" BorderThickness="0"
-                            Background="{StaticResource DangerLightColor}" Foreground="{StaticResource BrandTilakBrush}" FontWeight="SemiBold"
+                            Background="{StaticResource DangerLightBrush}" Foreground="{StaticResource BrandTilakBrush}" FontWeight="SemiBold"
                             Cursor="Hand" Click="OnDisableStaffClick" />
                     <TextBlock Text="{Binding DisplayText}" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{StaticResource TextPrimaryBrush}" />
                   </DockPanel>
