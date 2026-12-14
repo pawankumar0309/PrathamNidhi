@@ -30,3 +30,14 @@ public sealed record ParsedEntryPreview(
     double Quantity,
     string Unit,
     double TotalAmount);
+
+/// <summary>Intent recognized by the offline Smart AI assistant.</summary>
+public enum AiIntentKind
+{
+    CreateEntry,
+    CustomerHisab,
+    RecordJama
+}
+
+/// <summary>Structured command returned by Smart AI parser.</summary>
+public sealed record SmartAiCommand(AiIntentKind Intent, ParsedEntryPreview Entry);

@@ -58,7 +58,7 @@ public sealed class RecordEntryUseCase(
 
     private static Bill BuildBill(RecordEntryRequest req, string? partyId, string itemId)
     {
-        bool isCash = req.PaymentMode == PaymentMode.Cash;
+        bool isPaid = req.PaymentMode is PaymentMode.Cash or PaymentMode.Upi;
         return new Bill
         {
             BillNumber = $"PN-{DateTime.Now:HHmmss}",
@@ -66,8 +66,8 @@ public sealed class RecordEntryUseCase(
             PaymentMode = req.PaymentMode,
             PartyId = partyId,
             TotalAmount = req.TotalAmount,
-            CashAmount = isCash ? req.TotalAmount : 0,
-            UdhaarAmount = isCash ? 0 : req.TotalAmount,
+            CashAmount = isPaid ? req.TotalAmount : 0,
+            UdhaarAmount = isPaid ? 0 : req.TotalAmount,
             BillDateLocal = req.EntryDateLocal,
             CreatedByUserId = req.UserId,
             OriginDeviceId = req.DeviceId,

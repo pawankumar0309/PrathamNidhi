@@ -4,9 +4,30 @@ using PrathamNidhi.Core.Enums;
 
 namespace PrathamNidhi.Application.UseCases;
 
-/// <summary>Parses Hinglish/Hindi/English quick entry text like 'Rahul 500 chai udhaar'.</summary>
+/// <summary>Parses Hinglish/Hindi/English quick entry and Smart AI commands (Hisab query, Jama, UPI/Online, Cash, Udhaar).</summary>
 public static partial class ParseQuickEntryUseCase
 {
+    public static SmartAiCommand ParseSmartCommand(string? input)
+    {
+        ParsedEntryPreview entry = Parse(input);
+        if (string.IsNullOrWhiteSpace(input)) { return new SmartAiCommand(AiIntentKind.CreateEntry, entry); }
+
+        string lower = input.Trim().ToLowerInvariant();
+        bool isHisabQuery = lower.Contains("hisab") || lower.Contains("history") || lower.Contains("kitna");
+        if (isHisabQuery && entry.TotalAmount <= 0)
+        {
+            return new SmartAiCommand(AiIntentKind.CustomerHisab, entry);
+        }
+
+        bool isJama = lower.Contains("jama") || lower.Contains("de diya") || lower.Contains("diya") || lower.Contains("vasooli");
+        if (isJama && entry.TotalAmount > 0 && !string.IsNullOrWhiteSpace(entry.PartyName))
+        {
+            return new SmartAiCommand(AiIntentKind.RecordJama, entry);
+        }
+
+        return new SmartAiCommand(AiIntentKind.CreateEntry, entry);
+    }
+
     public static ParsedEntryPreview Parse(string? input)
     {
         if (string.IsNullOrWhiteSpace(input))
@@ -30,10 +51,12 @@ public static partial class ParseQuickEntryUseCase
         return BillType.Sale;
     }
 
-    private static PaymentMode DetectPaymentMode(string lower) =>
-        lower.Contains("udhaar") || lower.Contains("udhar") || lower.Contains("credit")
-            ? PaymentMode.Udhaar
-            : PaymentMode.Cash;
+    private static PaymentMode DetectPaymentMode(string lower)
+    {
+        if (lower.Contains("udhaar") || lower.Contains("udhar") || lower.Contains("credit")) { return PaymentMode.Udhaar; }
+        if (lower.Contains("upi") || lower.Contains("online") || lower.Contains("gpay") || lower.Contains("phonepe") || lower.Contains("paytm")) { return PaymentMode.Upi; }
+        return PaymentMode.Cash;
+    }
 
     private static double ExtractFirstNumber(string text)
     {
@@ -49,7 +72,7 @@ public static partial class ParseQuickEntryUseCase
 
     private static string ExtractItemFallback(string lower, string? party)
     {
-        string[] ignore = ["udhaar", "udhar", "credit", "cash", "sale", "purchase", "kharid", "kharcha", "expense", "bikri"];
+        string[] ignore = ["udhaar", "udhar", "credit", "cash", "upi", "online", "gpay", "phonepe", "paytm", "jama", "de", "diya", "kar", "ka", "ne", "hisab", "history", "kitna", "sale", "purchase", "kharid", "kharcha", "expense", "bikri"];
         foreach (string token in lower.Split(' ', StringSplitOptions.RemoveEmptyEntries))
         {
             if (double.TryParse(token, out _) || ignore.Contains(token)) { continue; }

@@ -62,6 +62,25 @@ public sealed class SqlCipherBillRepository(AppDbContext dbContext) : IBillRepos
         return bills;
     }
 
+    public async Task<IReadOnlyList<Bill>> GetBillsByPartyIdAsync(
+        string partyId,
+        bool includePurchaseRates,
+        CancellationToken cancellationToken = default)
+    {
+        await using SqliteConnection conn = await dbContext.OpenConnectionAsync(cancellationToken);
+        await using SqliteCommand cmd = conn.CreateCommand();
+        cmd.CommandText = """
+            SELECT BillId, BillNumber, BillType, PaymentMode, PartyId, TotalAmount, CashAmount, UdhaarAmount,
+                   RefBillId, BillDateLocal, IsLocked, IsActive, CreatedByUserId, OriginDeviceId, CreatedAtUtc
+            FROM Bill WHERE PartyId = $partyId AND IsActive = 1 ORDER BY BillDateLocal DESC, CreatedAtUtc DESC;
+            """;
+        cmd.Parameters.AddWithValue("$partyId", partyId);
+        List<Bill> bills = [];
+        await using SqliteDataReader r = await cmd.ExecuteReaderAsync(cancellationToken);
+        while (await r.ReadAsync(cancellationToken)) { bills.Add(MapBill(r, includePurchaseRates)); }
+        return bills;
+    }
+
     private const string SelectBillsByDateSql = """
         SELECT BillId, BillNumber, BillType, PaymentMode, PartyId, TotalAmount, CashAmount, UdhaarAmount,
                RefBillId, BillDateLocal, IsLocked, IsActive, CreatedByUserId, OriginDeviceId, CreatedAtUtc

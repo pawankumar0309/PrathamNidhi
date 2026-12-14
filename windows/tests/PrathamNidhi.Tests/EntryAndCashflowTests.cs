@@ -96,6 +96,23 @@ public sealed class EntryAndCashflowTests : IDisposable
         Assert.Contains("<html>", fmt.FormatA4HtmlInvoice(bill, "Ramesh Kirana"));
     }
 
+    [Fact]
+    public void ParseQuickEntry_DetectsUpiHisabAndJama()
+    {
+        SmartAiCommand hisab = ParseQuickEntryUseCase.ParseSmartCommand("Rahul ka hisab");
+        Assert.Equal(AiIntentKind.CustomerHisab, hisab.Intent);
+        Assert.Equal("Rahul", hisab.Entry.PartyName);
+
+        SmartAiCommand jama = ParseQuickEntryUseCase.ParseSmartCommand("Rahul ne 500 upi de diya");
+        Assert.Equal(AiIntentKind.RecordJama, jama.Intent);
+        Assert.Equal(PaymentMode.Upi, jama.Entry.PaymentMode);
+        Assert.Equal(500, jama.Entry.TotalAmount);
+
+        SmartAiCommand paidDefault = ParseQuickEntryUseCase.ParseSmartCommand("Rahul 300 chai");
+        Assert.Equal(AiIntentKind.CreateEntry, paidDefault.Intent);
+        Assert.Equal(PaymentMode.Cash, paidDefault.Entry.PaymentMode);
+    }
+
     public void Dispose()
     {
         SqliteConnection.ClearAllPools();

@@ -77,6 +77,7 @@ public partial class DailyEntryWindow : Window
         CmbPaymentMode.Items.Clear();
         CmbPaymentMode.Items.Add(new ComboBoxItem { Content = _text.Get("entry.mode_cash"), Tag = PaymentMode.Cash });
         CmbPaymentMode.Items.Add(new ComboBoxItem { Content = _text.Get("entry.mode_udhaar"), Tag = PaymentMode.Udhaar });
+        CmbPaymentMode.Items.Add(new ComboBoxItem { Content = "UPI / Online", Tag = PaymentMode.Upi });
         CmbPaymentMode.SelectedIndex = 0;
     }
 
@@ -109,14 +110,52 @@ public partial class DailyEntryWindow : Window
         TxtQuickInput.Focus();
     }
 
-    private void OnParseClick(object sender, RoutedEventArgs e)
+    private async void OnParseClick(object sender, RoutedEventArgs e)
     {
-        ParsedEntryPreview parsed = ParseQuickEntryUseCase.Parse(TxtQuickInput.Text);
-        TxtParty.Text = parsed.PartyName ?? string.Empty;
-        TxtItem.Text = parsed.ItemName;
-        TxtAmount.Text = parsed.TotalAmount > 0 ? parsed.TotalAmount.ToString("0.##") : string.Empty;
-        CmbEntryType.SelectedIndex = parsed.EntryType switch { BillType.Purchase => 1, BillType.Expense => 2, _ => 0 };
-        CmbPaymentMode.SelectedIndex = parsed.PaymentMode == PaymentMode.Udhaar ? 1 : 0;
+        SmartAiCommand cmd = ParseQuickEntryUseCase.ParseSmartCommand(TxtQuickInput.Text);
+        if (cmd.Intent == AiIntentKind.CustomerHisab && !string.IsNullOrWhiteSpace(cmd.Entry.PartyName))
+        {
+            new CustomerHistoryWindow(_db, _user, cmd.Entry.PartyName) { Owner = this }.ShowDialog();
+            return;
+        }
+
+        if (cmd.Intent == AiIntentKind.RecordJama && !string.IsNullOrWhiteSpace(cmd.Entry.PartyName))
+        {
+            await RecordJamaPaymentAsync(cmd.Entry.PartyName, cmd.Entry.TotalAmount, cmd.Entry.PaymentMode);
+            return;
+        }
+
+        TxtParty.Text = cmd.Entry.PartyName ?? string.Empty;
+        TxtItem.Text = cmd.Entry.ItemName;
+        TxtAmount.Text = cmd.Entry.TotalAmount > 0 ? cmd.Entry.TotalAmount.ToString("0.##") : string.Empty;
+        CmbEntryType.SelectedIndex = cmd.Entry.EntryType switch { BillType.Purchase => 1, BillType.Expense => 2, _ => 0 };
+        CmbPaymentMode.SelectedIndex = cmd.Entry.PaymentMode switch { PaymentMode.Udhaar => 1, PaymentMode.Upi => 2, _ => 0 };
+    }
+
+    private async Task RecordJamaPaymentAsync(string partyName, double amount, PaymentMode mode)
+    {
+        SqlCipherCustomerRepository custRepo = new(_db);
+        Customer cust = await custRepo.GetOrCreateByNameAsync(partyName);
+        await custRepo.AddCreditAsync(cust.CustomerId, -amount);
+        PaymentMode paidMode = mode == PaymentMode.Upi ? PaymentMode.Upi : PaymentMode.Cash;
+        Bill jamaBill = new()
+        {
+            BillNumber = $"JAM-{DateTime.Now:HHmmss}",
+            BillType = BillType.Sale,
+            PaymentMode = paidMode,
+            PartyId = cust.CustomerId,
+            TotalAmount = amount,
+            CashAmount = amount,
+            UdhaarAmount = 0,
+            BillDateLocal = DateTime.Now.ToString("yyyy-MM-dd"),
+            CreatedByUserId = _user.UserId,
+            OriginDeviceId = Environment.MachineName
+        };
+        await new SaveBillUseCase(new SqlCipherBillRepository(_db)).ExecuteAsync(jamaBill);
+        TxtEntryStatus.Text = $"{cust.Name}: ₹{amount:0.##} Jama ({paidMode})";
+        new WindowsSapiSpeechService().SpeakAsync($"{cust.Name} ke {amount:0} rupaye jama ho gaye.");
+        TxtQuickInput.Clear();
+        await RefreshDashboardAsync();
     }
 
     private async void OnSaveClick(object sender, RoutedEventArgs e)

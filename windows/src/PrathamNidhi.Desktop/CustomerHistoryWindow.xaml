@@ -1,0 +1,56 @@
+<Window x:Class="PrathamNidhi.Desktop.CustomerHistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Customer Hisab"
+        Icon="/Assets/prathamnidhi.ico"
+        Height="560" Width="680" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource AppBgBrush}">
+  <Grid Margin="20">
+    <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderLightBrush}" BorderThickness="1" CornerRadius="12" Padding="20">
+      <DockPanel LastChildFill="True">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+          <TextBlock x:Name="TxtCustomerTitle" FontSize="19" FontWeight="Bold" Foreground="{StaticResource BrandPrimaryDarkBrush}" Margin="0,0,0,10" />
+          <UniformGrid Columns="3">
+            <Border Background="{StaticResource BrandPrimaryLightBrush}" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,6,0">
+              <StackPanel>
+                <TextBlock Text="Total Supply / Sales" FontSize="11.5" Foreground="{StaticResource BrandPrimaryDarkBrush}" FontWeight="SemiBold" />
+                <TextBlock x:Name="ValSupply" FontSize="18" FontWeight="Bold" Foreground="{StaticResource BrandPrimaryDarkBrush}" />
+              </StackPanel>
+            </Border>
+            <Border Background="{StaticResource SuccessLightBrush}" BorderBrush="{StaticResource SuccessBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="10" Margin="3,0">
+              <StackPanel>
+                <TextBlock Text="Total Paid / Jama" FontSize="11.5" Foreground="{StaticResource SuccessDarkBrush}" FontWeight="SemiBold" />
+                <TextBlock x:Name="ValPaid" FontSize="18" FontWeight="Bold" Foreground="{StaticResource SuccessDarkBrush}" />
+              </StackPanel>
+            </Border>
+            <Border Background="{StaticResource AppBgBrush}" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="10" Margin="6,0,0,0">
+              <StackPanel>
+                <TextBlock Text="Pending Udhaar" FontSize="11.5" Foreground="{StaticResource BrandTilakBrush}" FontWeight="SemiBold" />
+                <TextBlock x:Name="ValBalance" FontSize="18" FontWeight="Bold" Foreground="{StaticResource BrandTilakBrush}" />
+              </StackPanel>
+            </Border>
+          </UniformGrid>
+        </StackPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <ItemsControl x:Name="LstHistory">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Background="{StaticResource AppBgBrush}" BorderBrush="{StaticResource BorderLightBrush}" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,6">
+                  <DockPanel>
+                    <TextBlock Text="{Binding AmountText}" DockPanel.Dock="Right" FontWeight="Bold" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                    <StackPanel>
+                      <TextBlock Text="{Binding TitleText}" FontWeight="SemiBold" FontSize="13.5" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{Binding DateText}" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" />
+                    </StackPanel>
+                  </DockPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>

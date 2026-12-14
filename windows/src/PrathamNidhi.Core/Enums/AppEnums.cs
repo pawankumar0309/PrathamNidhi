@@ -23,7 +23,8 @@ public enum PaymentMode
 {
     Cash,
     Udhaar,
-    Mixed
+    Mixed,
+    Upi
 }
 
 /// <summary>Seven unified offline-friendly error states (BR-31).</summary>
