@@ -1,6 +1,6 @@
 # PrathamNidhi — Module Status & Phase Handover
 
-**Last Updated:** 2026-12-14 (Phase 6B Complete • Owner PIN Setup, 5-Try Lockout, ClockTamperingGuard, Midnight Day-Lock & Adjustment)  
+**Last Updated:** 2026-12-14 (Phase 6C Complete • 3-in-1 Entries, Live Cashflow, Receivables, Auto-Learn & Print)  
 **Product Name:** `PrathamNidhi` (प्रथम निधि)  
 **Baseline Version:** `v1.0.0`  
 **Audit Tracker:** [`Document/00_Project_Audit_Tracker_v1.0.0.md`](./Document/00_Project_Audit_Tracker_v1.0.0.md)
@@ -43,7 +43,12 @@
 - **Infrastructure & DB:** `SqlCipherActivityLogRepository`, `SqlCipherDayLockRepository`, `SqlCipherAuthRepository`, `database/Queries/04_DayLockAndActivityQueries.sql`.
 - **Pure WPF UI:** `AuthWorkspaceWindow.xaml` & `.cs` wired to `Get Started →` with zero hardcoded text/colors.
 
-## 4. Next Pending / Future Phases
-- **Phase 6C (3-in-1 Billing, Offline Voice AI & Print):** Daily 3-in-1 billing screen, live Galla & Udhaar ledger, 1-tap mic (Silero VAD + Sherpa-ONNX), 58mm/80mm ESC/POS + A4 PDF.
+## 4. Phase 6C Completed (3-in-1 Entries, Cashflow, Auto-Learn & Print)
+- **Use Cases:** `RecordEntryUseCase`, `GetBusinessSummaryUseCase` (role-isolated profit/purchase hiding), `ParseQuickEntryUseCase` (`Rahul 500 chai udhaar`).
+- **Infrastructure & SQL:** `SqlCipherCustomerRepository`, `SqlCipherItemRepository` (last-10 `ItemRateHistory`), `SqlCipherSummaryRepository`, `ReceiptFormatter` (Thermal + A4 HTML), `database/Queries/05_CashflowAndItemQueries.sql`.
+- **Pure WPF UI:** `DailyEntryWindow.xaml` & `.cs` wired from `AuthWorkspaceWindow`.
+
+## 5. Next Pending / Future Phases
+- **Phase 6D (Offline Voice AI, 24 Languages, GIGW 3.0 Accessibility, ACL & E2EE Sync):** Silero VAD + Sherpa-ONNX offline voice, 24-locale JSON + Urdu RTL, Narrator/NVDA Accessibility Drawer, `SYSTEM` ACL guard, Drive-By/E2EE P2P sync.
 - **Phase 6D (24 Languages, GIGW 3.0 Accessibility & Sync):** 24-locale JSON, Narrator/NVDA + Accessibility Drawer, `SYSTEM` ACL guard, E2EE P2P / USB Force-Pull.
 - **Phase 7 (SuperAdmin Anonymous Count & Notice/Ad Strip — `BR-35`):** Background anonymous install/online heartbeat (`0 KB` shop data, skips offline) + non-intrusive footer/side notice/ad toggle managed from SuperAdmin dashboard.

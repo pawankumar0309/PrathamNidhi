@@ -52,9 +52,12 @@
           <Border Background="{StaticResource SuccessLightBrush}" BorderBrush="{StaticResource SuccessBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,16">
             <TextBlock x:Name="TxtDayLockStatus" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource SuccessDarkBrush}" />
           </Border>
-          <Button x:Name="BtnRunDayLock" Padding="16,10" FontWeight="Bold" BorderThickness="0"
+          <Button x:Name="BtnRunDayLock" Padding="16,10" FontWeight="Bold" BorderThickness="0" Margin="0,0,0,10"
                   Background="{StaticResource BrandPrimaryBrush}" Foreground="{StaticResource SurfaceBrush}"
                   Cursor="Hand" Click="OnRunDayLockClick" />
+          <Button x:Name="BtnOpenEntries" Padding="16,11" FontWeight="Bold" BorderThickness="0"
+                  Background="{StaticResource BrandPrimaryDarkBrush}" Foreground="{StaticResource SurfaceBrush}"
+                  Cursor="Hand" Click="OnOpenEntriesClick" />
         </StackPanel>
 
         <TextBlock x:Name="TxtFeedback" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource BrandTilakBrush}"

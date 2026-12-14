@@ -1,0 +1,32 @@
+using PrathamNidhi.Core.Enums;
+
+namespace PrathamNidhi.Core.Entities;
+
+/// <summary>Live business cashflow and profit summary.</summary>
+public sealed record BusinessSummary(
+    double CashInHand,
+    double TotalSales,
+    double TotalPurchases,
+    double TotalExpenses,
+    double NetProfit,
+    double TotalReceivables);
+
+/// <summary>Learned item master entry.</summary>
+public sealed class CatalogItem
+{
+    public string ItemId { get; init; } = Guid.NewGuid().ToString("N");
+    public required string CanonicalName { get; init; }
+    public string AliasesJson { get; init; } = "[]";
+    public string DefaultUnit { get; init; } = "pcs";
+    public double? LastSaleRate { get; set; }
+}
+
+/// <summary>Parsed quick-entry preview from voice or text command.</summary>
+public sealed record ParsedEntryPreview(
+    BillType EntryType,
+    PaymentMode PaymentMode,
+    string? PartyName,
+    string ItemName,
+    double Quantity,
+    string Unit,
+    double TotalAmount);
