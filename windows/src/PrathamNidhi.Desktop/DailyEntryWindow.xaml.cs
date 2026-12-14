@@ -447,6 +447,7 @@ public partial class DailyEntryWindow : Window
         BusinessSummary summary = await new GetBusinessSummaryUseCase(new SqlCipherSummaryRepository(_db))
             .ExecuteAsync(today, today, _user.Role);
         ValSumCash.Text = $"₹ {summary.CashInHand:0.##}";
+        ValSumCashSplit.Text = $"Cash: ₹ {summary.CashInHand - summary.OnlineUpiTotal:0.##}  •  Online (UPI): ₹ {summary.OnlineUpiTotal:0.##}";
         ValSumSales.Text = $"₹ {summary.TotalSales:0.##}";
         ValSumProfit.Text = $"₹ {summary.NetProfit:0.##}";
         ValSumCredit.Text = $"₹ {summary.TotalReceivables:0.##}";

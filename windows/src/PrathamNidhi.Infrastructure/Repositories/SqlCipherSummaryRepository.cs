@@ -15,7 +15,7 @@ public sealed class SqlCipherSummaryRepository(AppDbContext dbContext) : ISummar
         CancellationToken cancellationToken = default)
     {
         await using SqliteConnection conn = await dbContext.OpenConnectionAsync(cancellationToken);
-        (double cashInHand, double sales, double purchases, double expenses) = await ReadTotalsAsync(conn, fromDate, toDate, cancellationToken);
+        (double cashInHand, double sales, double purchases, double expenses, double upiTotal) = await ReadTotalsAsync(conn, fromDate, toDate, cancellationToken);
         double receivables = await ReadReceivablesAsync(conn, cancellationToken);
 
         double netProfit = includePurchaseAndProfit ? sales - purchases - expenses : 0;
@@ -25,10 +25,11 @@ public sealed class SqlCipherSummaryRepository(AppDbContext dbContext) : ISummar
             includePurchaseAndProfit ? purchases : 0,
             expenses,
             netProfit,
-            receivables);
+            receivables,
+            upiTotal);
     }
 
-    private static async Task<(double CashInHand, double Sales, double Purchases, double Expenses)> ReadTotalsAsync(
+    private static async Task<(double CashInHand, double Sales, double Purchases, double Expenses, double UpiTotal)> ReadTotalsAsync(
         SqliteConnection conn, string fromDate, string toDate, CancellationToken ct)
     {
         await using SqliteCommand cmd = conn.CreateCommand();
@@ -38,13 +39,14 @@ public sealed class SqlCipherSummaryRepository(AppDbContext dbContext) : ISummar
               - COALESCE(SUM(CASE WHEN BillType IN ('PURCHASE','EXPENSE','GALLA_OUT') THEN CashAmount ELSE 0 END), 0),
               COALESCE(SUM(CASE WHEN BillType = 'SALE' THEN TotalAmount ELSE 0 END), 0),
               COALESCE(SUM(CASE WHEN BillType = 'PURCHASE' THEN TotalAmount ELSE 0 END), 0),
-              COALESCE(SUM(CASE WHEN BillType = 'EXPENSE' THEN TotalAmount ELSE 0 END), 0)
+              COALESCE(SUM(CASE WHEN BillType = 'EXPENSE' THEN TotalAmount ELSE 0 END), 0),
+              COALESCE(SUM(CASE WHEN BillType IN ('SALE','GALLA_IN') AND PaymentMode = 'UPI' THEN CashAmount ELSE 0 END), 0)
             FROM Bill WHERE IsActive = 1 AND BillDateLocal BETWEEN $from AND $to;
             """;
         cmd.Parameters.AddWithValue("$from", fromDate);
         cmd.Parameters.AddWithValue("$to", toDate);
         await using SqliteDataReader r = await cmd.ExecuteReaderAsync(ct);
-        return await r.ReadAsync(ct) ? (r.GetDouble(0), r.GetDouble(1), r.GetDouble(2), r.GetDouble(3)) : (0, 0, 0, 0);
+        return await r.ReadAsync(ct) ? (r.GetDouble(0), r.GetDouble(1), r.GetDouble(2), r.GetDouble(3), r.GetDouble(4)) : (0, 0, 0, 0, 0);
     }
 
     private static async Task<double> ReadReceivablesAsync(SqliteConnection conn, CancellationToken ct)

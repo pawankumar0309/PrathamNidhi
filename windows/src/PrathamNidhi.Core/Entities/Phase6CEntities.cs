@@ -9,7 +9,8 @@ public sealed record BusinessSummary(
     double TotalPurchases,
     double TotalExpenses,
     double NetProfit,
-    double TotalReceivables);
+    double TotalReceivables,
+    double OnlineUpiTotal = 0);
 
 /// <summary>Learned item master entry.</summary>
 public sealed class CatalogItem

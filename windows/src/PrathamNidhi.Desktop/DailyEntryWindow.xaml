@@ -64,6 +64,7 @@
         <StackPanel>
           <TextBlock x:Name="LblSumCash" FontSize="12.5" Foreground="{StaticResource SuccessDarkBrush}" FontWeight="SemiBold" />
           <TextBlock x:Name="ValSumCash" FontSize="22" FontWeight="Bold" Foreground="{StaticResource SuccessDarkBrush}" Margin="0,4,0,0" />
+          <TextBlock x:Name="ValSumCashSplit" FontSize="11" Foreground="{StaticResource SuccessDarkBrush}" FontWeight="SemiBold" Margin="0,2,0,0" />
         </StackPanel>
       </Border>
       <Border Background="{StaticResource BrandPrimaryLightBrush}" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="12" Margin="4,0">

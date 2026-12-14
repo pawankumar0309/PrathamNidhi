@@ -102,6 +102,7 @@ public partial class ReportsWindow : Window
         _rangeBills = await new SqlCipherBillRepository(_db).GetBillsByRangeAsync(from, to, _user.Role == UserRole.Owner);
 
         ValCash.Text = $"₹ {_currentSummary.CashInHand:0.##}";
+        ValCashSplit.Text = $"Cash: ₹ {_currentSummary.CashInHand - _currentSummary.OnlineUpiTotal:0.##}  •  Online: ₹ {_currentSummary.OnlineUpiTotal:0.##}";
         ValSales.Text = $"₹ {_currentSummary.TotalSales:0.##}";
         ValProfit.Text = $"₹ {_currentSummary.NetProfit:0.##}";
         ValCredit.Text = $"₹ {_currentSummary.TotalReceivables:0.##}";
