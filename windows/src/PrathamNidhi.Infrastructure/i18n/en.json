@@ -62,5 +62,11 @@
   "summary.cash": "Cash in Hand",
   "summary.sales": "Today's Sales",
   "summary.profit": "Net Profit",
-  "summary.receivables": "Pending Credit"
+  "summary.receivables": "Pending Credit",
+  "a11y.toggle": "Accessibility",
+  "a11y.contrast": "High Contrast",
+  "a11y.font_inc": "A+",
+  "a11y.font_dec": "A−",
+  "a11y.voice_guide": "Voice Guide",
+  "error.backup_pending": "Backup pending: 7+ days since your last encrypted USB backup."
 }
