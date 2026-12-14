@@ -83,5 +83,17 @@
   "entry.delete_locked": "पुरानी तारीख लॉक है। आज की तारीख में एडजस्टमेंट एंट्री करें।",
   "entry.search_hint": "बिल नंबर या प्रकार खोजें...",
   "entry.voice_hint": "ऑफलाइन वॉइस AI: बोलें या लिखें 'Rahul 500 chai udhaar' और AI Auto-Fill दबाएं।",
-  "report.title": "व्यापार सारांश और उधार रिपोर्ट"
+  "report.title": "व्यापार सारांश और उधार रिपोर्ट",
+  "staff.btn": "👥 स्टाफ",
+  "staff.title": "स्टाफ पिन मैनेजमेंट",
+  "staff.name_label": "कर्मचारी का नाम",
+  "staff.pin_label": "स्टाफ पिन (4–8 अंक)",
+  "staff.btn_add": "स्टाफ पिन बनाएं",
+  "staff.btn_disable": "बंद करें",
+  "staff.created_ok": "स्टाफ अकाउंट बन गया! अब वे अपने पिन से लॉगिन कर सकते हैं।",
+  "report.today": "आज",
+  "report.month": "इस महीने (कैलेंडर)",
+  "report.fy": "वित्तीय वर्ष (अप्रैल–मार्च)",
+  "report.apply": "रिपोर्ट देखें",
+  "report.export_a4": "🖨️ A4 रिपोर्ट निकालें"
 }

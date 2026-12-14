@@ -38,6 +38,26 @@ public sealed class SqlCipherUserRepository(AppDbContext dbContext) : IUserRepos
         return await reader.ReadAsync(cancellationToken) ? MapUser(reader) : null;
     }
 
+    public async Task<IReadOnlyList<AppUser>> GetActiveStaffAsync(CancellationToken cancellationToken = default)
+    {
+        await using SqliteConnection conn = await dbContext.OpenConnectionAsync(cancellationToken);
+        await using SqliteCommand cmd = conn.CreateCommand();
+        cmd.CommandText = "SELECT UserId, FullName, Role, PinHash, PreferredLocale, IsActive, CreatedAtUtc FROM AppUser WHERE Role = 'STAFF' AND IsActive = 1 ORDER BY CreatedAtUtc DESC;";
+        await using SqliteDataReader reader = await cmd.ExecuteReaderAsync(cancellationToken);
+        List<AppUser> list = [];
+        while (await reader.ReadAsync(cancellationToken)) { list.Add(MapUser(reader)); }
+        return list;
+    }
+
+    public async Task DeactivateUserAsync(string userId, CancellationToken cancellationToken = default)
+    {
+        await using SqliteConnection conn = await dbContext.OpenConnectionAsync(cancellationToken);
+        await using SqliteCommand cmd = conn.CreateCommand();
+        cmd.CommandText = "UPDATE AppUser SET IsActive = 0 WHERE UserId = $id;";
+        cmd.Parameters.AddWithValue("$id", userId);
+        await cmd.ExecuteNonQueryAsync(cancellationToken);
+    }
+
     private static AppUser MapUser(SqliteDataReader reader) => new()
     {
         UserId = reader.GetString(0),

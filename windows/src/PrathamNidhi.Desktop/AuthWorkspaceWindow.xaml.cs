@@ -111,6 +111,12 @@ public partial class AuthWorkspaceWindow : Window
         string pin = ReadPin(PwdLoginPin, TxtLoginPinVisible, _showLoginPin);
         LoginResult res = await _loginUseCase.LoginAsync(pin, Environment.MachineName);
         if (res.Success && res.User is not null) { await OpenDashboardDirectAsync(res.User); return; }
+
+        if (!_loginUseCase.IsLockedOut)
+        {
+            AppUser? staffUser = await new SqlCipherAuthRepository(new AppDbContext(_dbPath, _dbKey)).FindActiveUserByPinAsync(pin);
+            if (staffUser is not null) { await OpenDashboardDirectAsync(staffUser); return; }
+        }
         PanelRecovery.Visibility = _loginUseCase.IsLockedOut ? Visibility.Visible : Visibility.Collapsed;
         TxtFeedback.Text = _text.Get(_loginUseCase.IsLockedOut ? "error.pin_locked" : "error.pin_failed");
     }

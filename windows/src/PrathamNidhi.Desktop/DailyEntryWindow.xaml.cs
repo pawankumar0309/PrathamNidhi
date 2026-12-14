@@ -40,6 +40,10 @@ public partial class DailyEntryWindow : Window
     {
         Title = _text.Get("entry.window_title");
         TxtOwnerBadge.Text = $"{_user.FullName} ({_user.Role})  •  {DateTime.Now:dd MMM yyyy}";
+        bool isOwner = _user.Role == UserRole.Owner;
+        BtnStaff.Content = _text.Get("staff.btn");
+        BtnStaff.Visibility = isOwner ? Visibility.Visible : Visibility.Collapsed;
+        CardProfit.Visibility = isOwner ? Visibility.Visible : Visibility.Collapsed;
         BtnReports.Content = _text.Get("entry.btn_reports");
         BtnBackup.Content = _text.Get("home.btn_backup");
         BtnLock.Content = _text.Get("entry.btn_lock");
@@ -136,20 +140,11 @@ public partial class DailyEntryWindow : Window
         }
     }
 
-    private async void OnReportsClick(object sender, RoutedEventArgs e)
-    {
-        string today = DateTime.Now.ToString("yyyy-MM-dd");
-        BusinessSummary summary = await new GetBusinessSummaryUseCase(new SqlCipherSummaryRepository(_db))
-            .ExecuteAsync(today, today, _user.Role);
-        string report = $"{_text.Get("report.title")} ({today})\n" +
-                        $"------------------------------------\n" +
-                        $"{_text.Get("summary.cash")}: ₹ {summary.CashInHand:0.##}\n" +
-                        $"{_text.Get("summary.sales")}: ₹ {summary.TotalSales:0.##}\n" +
-                        $"{_text.Get("summary.profit")}: ₹ {summary.NetProfit:0.##}\n" +
-                        $"{_text.Get("summary.receivables")}: ₹ {summary.TotalReceivables:0.##}\n" +
-                        $"Total Entries Today: {_todayBills.Count}";
-        MessageBox.Show(report, _text.Get("report.title"), MessageBoxButton.OK, MessageBoxImage.Information);
-    }
+    private void OnStaffClick(object sender, RoutedEventArgs e) =>
+        new StaffManagementWindow(_text, _db) { Owner = this }.ShowDialog();
+
+    private void OnReportsClick(object sender, RoutedEventArgs e) =>
+        new ReportsWindow(_text, _db, _user) { Owner = this }.ShowDialog();
 
     private async void OnBackupClick(object sender, RoutedEventArgs e)
     {

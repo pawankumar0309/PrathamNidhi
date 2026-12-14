@@ -83,5 +83,17 @@
   "entry.delete_locked": "Past date is locked. Record an Adjustment entry for today instead.",
   "entry.search_hint": "Search bill # or type...",
   "entry.voice_hint": "Offline Voice AI: Speak or type 'Rahul 500 chai udhaar' then click AI Auto-Fill.",
-  "report.title": "Business Summary & Udhaar Report"
+  "report.title": "Business Summary & Udhaar Report",
+  "staff.btn": "👥 Staff",
+  "staff.title": "Staff PIN Management",
+  "staff.name_label": "Employee Name",
+  "staff.pin_label": "Staff PIN (4–8 digits)",
+  "staff.btn_add": "Create Staff PIN",
+  "staff.btn_disable": "Disable",
+  "staff.created_ok": "Staff account created! They can now log in with their PIN.",
+  "report.today": "Today",
+  "report.month": "This Month (Calendar)",
+  "report.fy": "Financial Year (Apr–Mar)",
+  "report.apply": "View Report",
+  "report.export_a4": "🖨️ Export A4 Report"
 }

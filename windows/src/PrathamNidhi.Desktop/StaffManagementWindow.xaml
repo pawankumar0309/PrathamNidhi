@@ -1,0 +1,59 @@
+<Window x:Class="PrathamNidhi.Desktop.StaffManagementWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Staff PIN Management"
+        Icon="/Assets/prathamnidhi.ico"
+        Height="540" Width="560" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource AppBgBrush}">
+  <Grid Margin="20">
+    <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderLightBrush}" BorderThickness="1" CornerRadius="12" Padding="20">
+      <DockPanel LastChildFill="True">
+        <StackPanel DockPanel.Dock="Top">
+          <TextBlock x:Name="TxtTitle" FontSize="18" FontWeight="Bold" Foreground="{StaticResource BrandPrimaryDarkBrush}" Margin="0,0,0,12" />
+          <TextBlock x:Name="LblStaffName" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+          <TextBox x:Name="TxtStaffName" Padding="8,7" Margin="0,4,0,10" FontSize="13.5" />
+
+          <TextBlock x:Name="LblStaffPin" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+          <DockPanel Margin="0,4,0,10">
+            <Button x:Name="BtnTogglePin" DockPanel.Dock="Right" Padding="10,6" Margin="8,0,0,0"
+                    Background="{StaticResource BrandPrimaryLightBrush}" Foreground="{StaticResource BrandPrimaryDarkBrush}"
+                    BorderThickness="0" FontWeight="SemiBold" Cursor="Hand" Click="OnTogglePinClick" />
+            <Grid>
+              <PasswordBox x:Name="PwdStaffPin" Padding="8,7" FontSize="13.5" MaxLength="8" />
+              <TextBox x:Name="TxtStaffPinVisible" Padding="8,7" FontSize="13.5" MaxLength="8" Visibility="Collapsed" />
+            </Grid>
+          </DockPanel>
+
+          <TextBlock x:Name="LblConfirmPin" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+          <Grid Margin="0,4,0,12">
+            <PasswordBox x:Name="PwdConfirmPin" Padding="8,7" FontSize="13.5" MaxLength="8" />
+            <TextBox x:Name="TxtConfirmPinVisible" Padding="8,7" FontSize="13.5" MaxLength="8" Visibility="Collapsed" />
+          </Grid>
+
+          <Button x:Name="BtnAddStaff" Padding="14,10" FontWeight="Bold" BorderThickness="0"
+                  Background="{StaticResource BrandPrimaryBrush}" Foreground="{StaticResource SurfaceBrush}"
+                  Cursor="Hand" Click="OnAddStaffClick" />
+          <TextBlock x:Name="TxtStatus" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource SuccessDarkBrush}" Margin="0,8,0,10" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <ItemsControl x:Name="LstStaff">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Background="{StaticResource AppBgBrush}" BorderBrush="{StaticResource BorderLightBrush}" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,6">
+                  <DockPanel>
+                    <Button Content="{Binding DisableLabel}" Tag="{Binding UserId}" DockPanel.Dock="Right" Padding="10,4" BorderThickness="0"
+                            Background="{StaticResource DangerLightColor}" Foreground="{StaticResource BrandTilakBrush}" FontWeight="SemiBold"
+                            Cursor="Hand" Click="OnDisableStaffClick" />
+                    <TextBlock Text="{Binding DisplayText}" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{StaticResource TextPrimaryBrush}" />
+                  </DockPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>

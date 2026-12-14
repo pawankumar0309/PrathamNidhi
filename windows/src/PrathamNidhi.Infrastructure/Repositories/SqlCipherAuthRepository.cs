@@ -26,6 +26,23 @@ public sealed class SqlCipherAuthRepository(AppDbContext dbContext) : IAuthRepos
     public Task<bool> VerifyPinAsync(string plainPin, string storedHash) =>
         Task.FromResult(PinHashHelper.VerifyPin(plainPin, storedHash));
 
+    public async Task<AppUser?> FindActiveUserByPinAsync(string plainPin, CancellationToken cancellationToken = default)
+    {
+        await using SqliteConnection conn = await dbContext.OpenConnectionAsync(cancellationToken);
+        await using SqliteCommand cmd = conn.CreateCommand();
+        cmd.CommandText = """
+            SELECT UserId, FullName, Role, PinHash, PreferredLocale, IsActive, CreatedAtUtc
+            FROM AppUser WHERE IsActive = 1;
+            """;
+        await using SqliteDataReader r = await cmd.ExecuteReaderAsync(cancellationToken);
+        while (await r.ReadAsync(cancellationToken))
+        {
+            AppUser candidate = MapUser(r);
+            if (PinHashHelper.VerifyPin(plainPin, candidate.PinHash)) { return candidate; }
+        }
+        return null;
+    }
+
     private static AppUser MapUser(SqliteDataReader r) => new()
     {
         UserId = r.GetString(0),

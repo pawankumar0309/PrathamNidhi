@@ -1,0 +1,105 @@
+using System.Diagnostics;
+using System.IO;
+using System.Windows;
+using PrathamNidhi.Application.UseCases;
+using PrathamNidhi.Core.Entities;
+using PrathamNidhi.Core.Interfaces;
+using PrathamNidhi.Infrastructure.Database;
+using PrathamNidhi.Infrastructure.Repositories;
+
+namespace PrathamNidhi.Desktop;
+
+public partial class ReportsWindow : Window
+{
+    private readonly IAppTextService _text;
+    private readonly AppDbContext _db;
+    private readonly AppUser _user;
+    private BusinessSummary? _currentSummary;
+
+    public ReportsWindow(IAppTextService text, AppDbContext db, AppUser user)
+    {
+        _text = text;
+        _db = db;
+        _user = user;
+        InitializeComponent();
+        ApplyLabels();
+        SetRange(DateTime.Now.ToString("yyyy-MM-dd"), DateTime.Now.ToString("yyyy-MM-dd"));
+        Loaded += async (_, _) => await LoadSummaryAsync();
+    }
+
+    private void ApplyLabels()
+    {
+        Title = _text.Get("report.title");
+        TxtReportTitle.Text = _text.Get("report.title");
+        BtnToday.Content = _text.Get("report.today");
+        BtnMonth.Content = _text.Get("report.month");
+        BtnFinancialYear.Content = _text.Get("report.fy");
+        BtnApply.Content = _text.Get("report.apply");
+        LblCash.Text = _text.Get("summary.cash");
+        LblSales.Text = _text.Get("summary.sales");
+        LblProfit.Text = _text.Get("summary.profit");
+        LblCredit.Text = _text.Get("summary.receivables");
+        BtnExportA4.Content = _text.Get("report.export_a4");
+    }
+
+    private void SetRange(string from, string to)
+    {
+        TxtFromDate.Text = from;
+        TxtToDate.Text = to;
+    }
+
+    private async void OnTodayClick(object sender, RoutedEventArgs e)
+    {
+        string d = DateTime.Now.ToString("yyyy-MM-dd");
+        SetRange(d, d);
+        await LoadSummaryAsync();
+    }
+
+    private async void OnMonthClick(object sender, RoutedEventArgs e)
+    {
+        DateTime now = DateTime.Now;
+        SetRange(new DateTime(now.Year, now.Month, 1).ToString("yyyy-MM-dd"), now.ToString("yyyy-MM-dd"));
+        await LoadSummaryAsync();
+    }
+
+    private async void OnFinancialYearClick(object sender, RoutedEventArgs e)
+    {
+        DateTime now = DateTime.Now;
+        int fyStartYear = now.Month >= 4 ? now.Year : now.Year - 1;
+        SetRange($"{fyStartYear}-04-01", $"{fyStartYear + 1}-03-31");
+        await LoadSummaryAsync();
+    }
+
+    private async void OnApplyClick(object sender, RoutedEventArgs e) => await LoadSummaryAsync();
+
+    private async Task LoadSummaryAsync()
+    {
+        _currentSummary = await new GetBusinessSummaryUseCase(new SqlCipherSummaryRepository(_db))
+            .ExecuteAsync(TxtFromDate.Text.Trim(), TxtToDate.Text.Trim(), _user.Role);
+        ValCash.Text = $"₹ {_currentSummary.CashInHand:0.##}";
+        ValSales.Text = $"₹ {_currentSummary.TotalSales:0.##}";
+        ValProfit.Text = $"₹ {_currentSummary.NetProfit:0.##}";
+        ValCredit.Text = $"₹ {_currentSummary.TotalReceivables:0.##}";
+    }
+
+    private void OnExportA4Click(object sender, RoutedEventArgs e)
+    {
+        if (_currentSummary is null) { return; }
+        string html = $"""
+            <html><body style="font-family:Segoe UI,Arial;padding:32px;">
+            <h2 style="color:#E65100;">{_text.Get("brand.name")} — {_text.Get("report.title")}</h2>
+            <p>Period: <b>{TxtFromDate.Text}</b> to <b>{TxtToDate.Text}</b></p>
+            <table border="1" cellspacing="0" cellpadding="10" style="border-collapse:collapse;width:100%;">
+            <tr><th>Metric</th><th>Amount (₹)</th></tr>
+            <tr><td>{_text.Get("summary.cash")}</td><td>₹ {_currentSummary.CashInHand:0.##}</td></tr>
+            <tr><td>{_text.Get("summary.sales")}</td><td>₹ {_currentSummary.TotalSales:0.##}</td></tr>
+            <tr><td>{_text.Get("summary.profit")}</td><td>₹ {_currentSummary.NetProfit:0.##}</td></tr>
+            <tr><td>{_text.Get("summary.receivables")}</td><td>₹ {_currentSummary.TotalReceivables:0.##}</td></tr>
+            </table></body></html>
+            """;
+        string path = Path.Combine(Path.GetTempPath(), $"PrathamNidhi_Report_{DateTime.Now:yyyyMMdd_HHmmss}.html");
+        File.WriteAllText(path, html);
+        Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
+        TxtReportStatus.Text = path;
+    }
+}
