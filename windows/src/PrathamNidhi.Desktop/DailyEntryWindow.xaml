@@ -50,6 +50,9 @@
         <Button x:Name="BtnReports" Padding="11,7" Margin="0,0,6,4" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
                 BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource BrandPrimaryLightBrush}"
                 Foreground="{StaticResource BrandPrimaryDarkBrush}" Click="OnReportsClick" />
+        <Button x:Name="BtnRecoveryKey" Padding="11,7" Margin="0,0,6,4" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"
+                BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource SurfaceBrush}"
+                Foreground="{StaticResource BrandPrimaryDarkBrush}" Click="OnRecoveryKeyClick" />
         <Button x:Name="BtnBackup" Padding="11,7" Margin="0,0,6,4" FontWeight="SemiBold" BorderThickness="0" Style="{StaticResource HoverBtnStyle}"
                 Background="{StaticResource SuccessDarkBrush}" Foreground="{StaticResource SurfaceBrush}" Click="OnBackupClick" />
         <Button x:Name="BtnLock" Padding="11,7" Margin="0,0,0,4" FontWeight="SemiBold" BorderThickness="1" Style="{StaticResource HoverBtnStyle}"

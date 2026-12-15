@@ -59,6 +59,8 @@ public partial class DailyEntryWindow : Window
         BtnStaff.Visibility = isOwner ? Visibility.Visible : Visibility.Collapsed;
         CardProfit.Visibility = isOwner ? Visibility.Visible : Visibility.Collapsed;
         BtnReports.Content = _text.Get("entry.btn_reports");
+        BtnRecoveryKey.Content = _text.Get("home.btn_recovery_view");
+        BtnRecoveryKey.Visibility = isOwner ? Visibility.Visible : Visibility.Collapsed;
         BtnBackup.Content = _text.Get("home.btn_backup");
         BtnLock.Content = _text.Get("entry.btn_lock");
         LblSumCash.Text = _text.Get("summary.cash");
@@ -402,6 +404,19 @@ public partial class DailyEntryWindow : Window
 
     private void OnReportsClick(object sender, RoutedEventArgs e) =>
         new ReportsWindow(_text, _db, _user, _backupFolder) { Owner = this }.ShowDialog();
+
+    private void OnRecoveryKeyClick(object sender, RoutedEventArgs e)
+    {
+        string keyFile = Path.Combine(_backupFolder, "Recovery_Key.txt");
+        if (!File.Exists(keyFile))
+        {
+            MessageBox.Show("Recovery key file not found yet.", "Recovery Key", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        string phrase = File.ReadLines(keyFile).LastOrDefault(l => !string.IsNullOrWhiteSpace(l)) ?? string.Empty;
+        Clipboard.SetText(phrase);
+        MessageBox.Show($"Your 24-Word Recovery Key (Copied to Clipboard):\n\n{phrase}\n\nFile: {keyFile}", "Recovery Key", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
 
     private async void OnBackupClick(object sender, RoutedEventArgs e)
     {

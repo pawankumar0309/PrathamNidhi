@@ -38,7 +38,6 @@ public partial class StaffManagementWindow : Window
         LblStaffPin.Text = _text.Get("staff.pin_label");
         LblConfirmPin.Text = _text.Get("setup.confirm_pin_label");
         BtnAddStaff.Content = _text.Get("staff.btn_add");
-        BtnTogglePin.Content = _text.Get("pin.view");
     }
 
     private void OnTogglePinClick(object sender, RoutedEventArgs e)
@@ -46,7 +45,6 @@ public partial class StaffManagementWindow : Window
         _showPin = !_showPin;
         TogglePair(PwdStaffPin, TxtStaffPinVisible, _showPin);
         TogglePair(PwdConfirmPin, TxtConfirmPinVisible, _showPin);
-        BtnTogglePin.Content = _text.Get(_showPin ? "pin.hide" : "pin.view");
     }
 
     private static void TogglePair(PasswordBox pwd, TextBox txt, bool show)

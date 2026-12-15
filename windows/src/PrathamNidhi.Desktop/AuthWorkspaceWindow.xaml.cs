@@ -58,8 +58,6 @@ public partial class AuthWorkspaceWindow : Window
         BtnUnlock.Content = _text.Get("login.btn_unlock");
         LblRecoveryKey.Text = _text.Get("login.recovery_label");
         BtnRecoveryUnlock.Content = _text.Get("login.btn_recovery");
-        BtnToggleSetupPin.Content = _text.Get("pin.view");
-        BtnToggleLoginPin.Content = _text.Get("pin.view");
     }
 
     private void SwitchInitialPanel()
@@ -77,14 +75,12 @@ public partial class AuthWorkspaceWindow : Window
         _showSetupPin = !_showSetupPin;
         TogglePinPair(PwdSetupPin, TxtSetupPinVisible, _showSetupPin);
         TogglePinPair(PwdConfirmPin, TxtConfirmPinVisible, _showSetupPin);
-        BtnToggleSetupPin.Content = _text.Get(_showSetupPin ? "pin.hide" : "pin.view");
     }
 
     private void OnToggleLoginPinClick(object sender, RoutedEventArgs e)
     {
         _showLoginPin = !_showLoginPin;
         TogglePinPair(PwdLoginPin, TxtLoginPinVisible, _showLoginPin);
-        BtnToggleLoginPin.Content = _text.Get(_showLoginPin ? "pin.hide" : "pin.view");
     }
 
     private static void TogglePinPair(PasswordBox pwd, TextBox txt, bool show)
@@ -110,7 +106,7 @@ public partial class AuthWorkspaceWindow : Window
             AppDbContext db = new(_dbPath, _dbKey);
             InitDatabaseUseCase init = new(new SqlCipherDbInitializer(), new SqlCipherUserRepository(db), new RecoveryKeyService());
             InitDatabaseResult res = await init.ExecuteAsync(_dbPath, _dbKey, name, PinHashHelper.HashPin(pin), _recoveryFolder, _text.CurrentLocale);
-            TxtFeedback.Text = $"{_text.Get("setup.success")} {res.RecoveryKeyPath}";
+            TxtFeedback.Text = _text.Get("setup.success");
             SwitchInitialPanel();
         }
         catch (Exception ex) { TxtFeedback.Text = ex.Message; }

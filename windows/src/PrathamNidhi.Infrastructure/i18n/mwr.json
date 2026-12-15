@@ -38,6 +38,8 @@
   "home.btn_backup": "बैकअप",
   "home.backup_saved": "सुरक्षित बैकअप अठे सेव हुयो:",
   "shop.btn": "दुकान",
+  "setup.btn_create": "अकाउंट बनावो",
+  "home.btn_recovery_view": "रिकवरी की",
   "shop.title": "दुकान प्रोफाइल (बिल अर PDF नाम)",
   "shop.name_label": "दुकान / व्यापार रो नाम",
   "shop.phone_label": "फ़ोन नंबर",

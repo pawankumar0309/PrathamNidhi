@@ -18,15 +18,15 @@
           <ComboBox x:Name="CmbStaffLocale" Padding="8,6" Margin="0,4,0,10" FontSize="13" />
 
           <TextBlock x:Name="LblStaffPin" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
-          <DockPanel Margin="0,4,0,10">
-            <Button x:Name="BtnTogglePin" DockPanel.Dock="Right" Padding="10,6" Margin="8,0,0,0"
-                    Background="{StaticResource BrandPrimaryLightBrush}" Foreground="{StaticResource BrandPrimaryDarkBrush}"
-                    BorderThickness="0" FontWeight="SemiBold" Cursor="Hand" Click="OnTogglePinClick" />
-            <Grid>
-              <PasswordBox x:Name="PwdStaffPin" Padding="8,7" FontSize="13.5" MaxLength="8" />
-              <TextBox x:Name="TxtStaffPinVisible" Padding="8,7" FontSize="13.5" MaxLength="8" Visibility="Collapsed" />
-            </Grid>
-          </DockPanel>
+          <Grid Margin="0,4,0,10">
+            <PasswordBox x:Name="PwdStaffPin" Padding="8,7,38,7" FontSize="13.5" MaxLength="8" />
+            <TextBox x:Name="TxtStaffPinVisible" Padding="8,7,38,7" FontSize="13.5" MaxLength="8" Visibility="Collapsed" />
+            <Button x:Name="BtnTogglePin" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,4,0"
+                    Background="Transparent" BorderThickness="0" Padding="5" Cursor="Hand" ToolTip="View / Hide PIN" Click="OnTogglePinClick">
+              <Path Data="M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"
+                    Fill="{StaticResource BrandPrimaryDarkBrush}" Width="16" Height="16" Stretch="Uniform" />
+            </Button>
+          </Grid>
 
           <TextBlock x:Name="LblConfirmPin" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
           <Grid Margin="0,4,0,12">
