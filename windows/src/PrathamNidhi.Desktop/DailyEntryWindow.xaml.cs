@@ -324,7 +324,14 @@ public partial class DailyEntryWindow : Window
         {
             if (!string.IsNullOrEmpty(_editingBillId))
             {
+                Bill? orig = _todayBills.FirstOrDefault(b => b.BillId == _editingBillId);
                 await new SqlCipherBillRepository(_db).UpdateTodayBillAmountAsync(_editingBillId, amount);
+                if (orig?.PartyId is not null)
+                {
+                    SqlCipherCustomerRepository custRepo = new(_db);
+                    if (orig.PaymentMode == PaymentMode.Udhaar) { await custRepo.AddCreditAsync(orig.PartyId, amount - orig.TotalAmount); }
+                    else if (orig.BillType == BillType.GallaIn) { await custRepo.AddCreditAsync(orig.PartyId, orig.TotalAmount - amount); }
+                }
                 _editingBillId = null;
                 TxtEntryStatus.Text = "Entry modified & moved to top!";
             }
@@ -332,6 +339,12 @@ public partial class DailyEntryWindow : Window
             {
                 BillType type = (BillType)((ComboBoxItem)CmbEntryType.SelectedItem).Tag;
                 PaymentMode mode = (PaymentMode)((ComboBoxItem)CmbPaymentMode.SelectedItem).Tag;
+                if (mode == PaymentMode.Udhaar && string.IsNullOrWhiteSpace(TxtParty.Text))
+                {
+                    TxtEntryStatus.Text = "Please enter Customer Name for Udhaar entry.";
+                    TxtParty.Focus();
+                    return;
+                }
                 RecordEntryUseCase useCase = new(new SaveBillUseCase(new SqlCipherBillRepository(_db)),
                     new SqlCipherCustomerRepository(_db), new SqlCipherItemRepository(_db), new SqlCipherActivityLogRepository(_db));
                 await useCase.ExecuteAsync(new RecordEntryRequest(type, mode, TxtParty.Text, TxtItem.Text, 1, "pcs", amount,
@@ -383,10 +396,17 @@ public partial class DailyEntryWindow : Window
 
     private async Task DeleteBillByIdAsync(string billId)
     {
+        Bill? bill = _todayBills.FirstOrDefault(b => b.BillId == billId);
         DayLockAndAdjustmentUseCase dayLock = new(new SqlCipherDayLockRepository(_db), new SqlCipherBillRepository(_db), new SqlCipherActivityLogRepository(_db));
         try
         {
             await dayLock.SoftDeleteTodayBillAsync(billId, DateTime.Now.ToString("yyyy-MM-dd"), _user.UserId, Environment.MachineName);
+            if (bill?.PartyId is not null)
+            {
+                SqlCipherCustomerRepository custRepo = new(_db);
+                if (bill.PaymentMode == PaymentMode.Udhaar) { await custRepo.AddCreditAsync(bill.PartyId, -bill.UdhaarAmount); }
+                else if (bill.BillType == BillType.GallaIn) { await custRepo.AddCreditAsync(bill.PartyId, bill.CashAmount); }
+            }
             TxtEntryStatus.Text = _text.Get("entry.deleted_ok");
             await RefreshDashboardAsync();
         }

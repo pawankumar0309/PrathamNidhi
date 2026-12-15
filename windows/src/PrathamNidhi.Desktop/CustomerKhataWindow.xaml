@@ -23,6 +23,8 @@
                       <Button Content="Hisab" Tag="{Binding CustomerId}" Padding="10,6" Margin="0,0,6,0" BorderThickness="1"
                               BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource BrandPrimaryLightBrush}"
                               Foreground="{StaticResource BrandPrimaryDarkBrush}" FontWeight="Bold" Cursor="Hand" Click="OnHisabClick" />
+                      <TextBox Text="{Binding JamaAmountText, UpdateSourceTrigger=PropertyChanged}" Width="75" Padding="6,5" Margin="0,0,6,0"
+                               Visibility="{Binding JamaVisibility}" FontWeight="Bold" VerticalContentAlignment="Center" />
                       <Button Content="{Binding JamaLabel}" Tag="{Binding CustomerId}" Visibility="{Binding JamaVisibility}" Padding="12,6" BorderThickness="0"
                               Background="{StaticResource SuccessDarkBrush}" Foreground="{StaticResource SurfaceBrush}" FontWeight="Bold"
                               Cursor="Hand" Click="OnJamaClick" />
