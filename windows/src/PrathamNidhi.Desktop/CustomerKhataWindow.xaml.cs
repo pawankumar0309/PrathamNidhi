@@ -80,7 +80,7 @@ public partial class CustomerKhataWindow : Window
         Bill jamaBill = new()
         {
             BillNumber = $"JAM-{DateTime.Now:HHmmss}",
-            BillType = BillType.GallaIn,
+            BillType = BillType.MoneyIn,
             PaymentMode = PaymentMode.Cash,
             PartyId = cust.CustomerId,
             TotalAmount = payAmount,

@@ -79,6 +79,7 @@ public sealed class SmokeTests : IDisposable
                 _ = new CustomerKhataWindow(text, db, owner);
                 _ = new CustomerHistoryWindow(db, owner, "Rahul");
                 _ = new ShopProfileWindow(text, _tempDir);
+                _ = new OpeningBalanceWindow(text, db, owner, "2026-12-15");
             }
             catch (Exception ex) { uiError = ex; }
         });

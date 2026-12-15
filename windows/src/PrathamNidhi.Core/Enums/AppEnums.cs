@@ -13,8 +13,8 @@ public enum BillType
     Sale,
     Purchase,
     Expense,
-    GallaIn,
-    GallaOut,
+    MoneyIn,
+    MoneyOut,
     Adjustment
 }
 

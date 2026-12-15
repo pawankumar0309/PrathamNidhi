@@ -33,6 +33,7 @@ public partial class DailyEntryWindow : Window
     private string _activeFilter = "ALL";
     private int _currentPage = 1;
     private string? _editingBillId;
+    private DateTime _selectedDate = DateTime.Now.Date;
 
     public DailyEntryWindow(IAppTextService text, AppDbContext db, AppUser user, string dbPath = "", string backupFolder = "")
     {
@@ -50,9 +51,12 @@ public partial class DailyEntryWindow : Window
     private void ApplyLabels()
     {
         Title = _text.Get("entry.window_title");
-        TxtOwnerBadge.Text = $"{_user.FullName} ({_user.Role})  •  {DateTime.Now:dd MMM yyyy}";
+        TxtOwnerBadge.Text = $"{_user.FullName} ({_user.Role})";
+        TxtActiveDate.Text = _selectedDate.ToString("dd MMM yyyy");
         bool isOwner = _user.Role == UserRole.Owner;
         BtnKhata.Content = _text.Get("khata.btn");
+        BtnOpening.Content = _text.Get("opening.btn");
+        BtnOpening.Visibility = isOwner ? Visibility.Visible : Visibility.Collapsed;
         BtnShop.Content = _text.Get("shop.btn");
         BtnShop.Visibility = isOwner ? Visibility.Visible : Visibility.Collapsed;
         BtnStaff.Content = _text.Get("staff.btn");
@@ -123,6 +127,29 @@ public partial class DailyEntryWindow : Window
             ApplyLabels();
             BindBillCards();
         }
+    }
+
+    private async void OnPrevDateClick(object sender, RoutedEventArgs e)
+    {
+        _selectedDate = _selectedDate.AddDays(-1);
+        TxtActiveDate.Text = _selectedDate.ToString("dd MMM yyyy");
+        _currentPage = 1;
+        await RefreshDashboardAsync();
+    }
+
+    private async void OnNextDateClick(object sender, RoutedEventArgs e)
+    {
+        if (_selectedDate >= DateTime.Now.Date) { return; }
+        _selectedDate = _selectedDate.AddDays(1);
+        TxtActiveDate.Text = _selectedDate.ToString("dd MMM yyyy");
+        _currentPage = 1;
+        await RefreshDashboardAsync();
+    }
+
+    private async void OnOpeningClick(object sender, RoutedEventArgs e)
+    {
+        new OpeningBalanceWindow(_text, _db, _user, _selectedDate.ToString("yyyy-MM-dd")) { Owner = this }.ShowDialog();
+        await RefreshDashboardAsync();
     }
 
     private async void OnKhataClick(object sender, RoutedEventArgs e)
@@ -296,7 +323,7 @@ public partial class DailyEntryWindow : Window
         Bill jamaBill = new()
         {
             BillNumber = $"JAM-{DateTime.Now:HHmmss}",
-            BillType = BillType.GallaIn,
+            BillType = BillType.MoneyIn,
             PaymentMode = paidMode,
             PartyId = cust.CustomerId,
             TotalAmount = amount,
@@ -330,7 +357,7 @@ public partial class DailyEntryWindow : Window
                 {
                     SqlCipherCustomerRepository custRepo = new(_db);
                     if (orig.PaymentMode == PaymentMode.Udhaar) { await custRepo.AddCreditAsync(orig.PartyId, amount - orig.TotalAmount); }
-                    else if (orig.BillType == BillType.GallaIn) { await custRepo.AddCreditAsync(orig.PartyId, orig.TotalAmount - amount); }
+                    else if (orig.BillType == BillType.MoneyIn) { await custRepo.AddCreditAsync(orig.PartyId, orig.TotalAmount - amount); }
                 }
                 _editingBillId = null;
                 TxtEntryStatus.Text = "Entry modified & moved to top!";
@@ -405,7 +432,7 @@ public partial class DailyEntryWindow : Window
             {
                 SqlCipherCustomerRepository custRepo = new(_db);
                 if (bill.PaymentMode == PaymentMode.Udhaar) { await custRepo.AddCreditAsync(bill.PartyId, -bill.UdhaarAmount); }
-                else if (bill.BillType == BillType.GallaIn) { await custRepo.AddCreditAsync(bill.PartyId, bill.CashAmount); }
+                else if (bill.BillType == BillType.MoneyIn) { await custRepo.AddCreditAsync(bill.PartyId, bill.CashAmount); }
             }
             TxtEntryStatus.Text = _text.Get("entry.deleted_ok");
             await RefreshDashboardAsync();
@@ -478,11 +505,12 @@ public partial class DailyEntryWindow : Window
 
     private async Task RefreshDashboardAsync()
     {
-        string today = DateTime.Now.ToString("yyyy-MM-dd");
+        string activeDate = _selectedDate.ToString("yyyy-MM-dd");
         BusinessSummary summary = await new GetBusinessSummaryUseCase(new SqlCipherSummaryRepository(_db))
-            .ExecuteAsync(today, today, _user.Role);
+            .ExecuteAsync(activeDate, activeDate, _user.Role);
+        double todayCashOnly = summary.CashInHand - summary.OpeningBalance - summary.OnlineUpiTotal;
         ValSumCash.Text = $"₹ {summary.CashInHand:0.##}";
-        ValSumCashSplit.Text = $"Cash: ₹ {summary.CashInHand - summary.OnlineUpiTotal:0.##}  •  Online (UPI): ₹ {summary.OnlineUpiTotal:0.##}";
+        ValSumCashSplit.Text = $"Opening: ₹ {summary.OpeningBalance:0.##}  •  Cash: ₹ {todayCashOnly:0.##}  •  UPI: ₹ {summary.OnlineUpiTotal:0.##}";
         ValSumSales.Text = $"₹ {summary.TotalSales:0.##}";
         ValSumProfit.Text = $"₹ {summary.NetProfit:0.##}";
         ValSumCredit.Text = $"₹ {summary.TotalReceivables:0.##}";
@@ -492,7 +520,7 @@ public partial class DailyEntryWindow : Window
         PrgCashflow.Value = paidRatio;
         TxtCashflowRatio.Text = $"Paid: {paidRatio:0}%  •  Udhaar: {100 - paidRatio:0}%";
 
-        _todayBills = await new SqlCipherBillRepository(_db).GetBillsByDateAsync(today, _user.Role == UserRole.Owner);
+        _todayBills = await new SqlCipherBillRepository(_db).GetBillsByDateAsync(activeDate, _user.Role == UserRole.Owner);
         BindBillCards();
     }
 

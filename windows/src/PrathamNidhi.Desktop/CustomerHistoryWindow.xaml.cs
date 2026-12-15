@@ -41,7 +41,7 @@ public partial class CustomerHistoryWindow : Window
         TimeZoneInfo ist = TimeZoneInfo.FindSystemTimeZoneById("India Standard Time");
         LstHistory.ItemsSource = bills.Select(b =>
         {
-            string label = b.BillType == BillType.GallaIn || b.BillNumber.StartsWith("JAM-", StringComparison.Ordinal)
+            string label = b.BillType == BillType.MoneyIn || b.BillNumber.StartsWith("JAM-", StringComparison.Ordinal)
                 ? "Payment Received (Jama)" : $"{b.BillType} ({b.PaymentMode})";
             string time = TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(b.CreatedAtUtc, DateTimeKind.Utc), ist).ToString("hh:mm tt");
             return new HistoryRowItem($"{b.BillNumber}  •  {label}", $"{b.BillDateLocal} • {time}", $"₹ {b.TotalAmount:0.##}");

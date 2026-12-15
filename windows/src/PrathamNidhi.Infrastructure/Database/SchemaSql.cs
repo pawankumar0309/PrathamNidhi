@@ -72,7 +72,7 @@ internal static class SchemaSql
         CREATE TABLE IF NOT EXISTS Bill (
             BillId          TEXT PRIMARY KEY,
             BillNumber      TEXT NOT NULL,
-            BillType        TEXT NOT NULL CHECK (BillType IN ('SALE','PURCHASE','EXPENSE','GALLA_IN','GALLA_OUT','ADJUSTMENT')),
+            BillType        TEXT NOT NULL CHECK (BillType IN ('SALE','PURCHASE','EXPENSE','MONEY_IN','MONEY_OUT','GALLA_IN','GALLA_OUT','ADJUSTMENT')),
             PaymentMode     TEXT NOT NULL CHECK (PaymentMode IN ('CASH','UDHAAR','MIXED')),
             PartyId         TEXT,
             TotalAmount     REAL NOT NULL,

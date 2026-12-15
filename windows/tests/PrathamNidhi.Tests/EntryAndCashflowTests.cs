@@ -143,7 +143,7 @@ public sealed class EntryAndCashflowTests : IDisposable
         await new SqlCipherCustomerRepository(db).AddCreditAsync(cust.CustomerId, -100);
         await new SaveBillUseCase(new SqlCipherBillRepository(db)).ExecuteAsync(new Bill
         {
-            BillNumber = "JAM-190000", BillType = BillType.GallaIn, PaymentMode = PaymentMode.Cash,
+            BillNumber = "JAM-190000", BillType = BillType.MoneyIn, PaymentMode = PaymentMode.Cash,
             PartyId = cust.CustomerId, TotalAmount = 100, CashAmount = 100, UdhaarAmount = 0,
             BillDateLocal = "2026-12-14", CreatedByUserId = setup.OwnerUserId, OriginDeviceId = "WIN-01"
         });
@@ -153,6 +153,11 @@ public sealed class EntryAndCashflowTests : IDisposable
         Assert.Equal(100, sum.TotalSales);
         Assert.Equal(100, sum.NetProfit);
         Assert.Equal(0, sum.TotalReceivables);
+
+        // Next day automatically carries forward Rs 100 as OpeningBalance
+        BusinessSummary nextDay = await new GetBusinessSummaryUseCase(new SqlCipherSummaryRepository(db)).ExecuteAsync("2026-12-15", "2026-12-15", UserRole.Owner);
+        Assert.Equal(100, nextDay.OpeningBalance);
+        Assert.Equal(100, nextDay.CashInHand);
     }
 
     public void Dispose()

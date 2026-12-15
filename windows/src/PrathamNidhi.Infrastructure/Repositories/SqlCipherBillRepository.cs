@@ -140,7 +140,13 @@ public sealed class SqlCipherBillRepository(AppDbContext dbContext) : IBillRepos
 
     private static Bill MapBill(SqliteDataReader r, bool includePurchaseRates)
     {
-        BillType type = Enum.Parse<BillType>(r.GetString(2), ignoreCase: true);
+        string rawType = r.GetString(2).ToUpperInvariant();
+        BillType type = rawType switch
+        {
+            "MONEY_IN" or "GALLA_IN" => BillType.MoneyIn,
+            "MONEY_OUT" or "GALLA_OUT" => BillType.MoneyOut,
+            _ => Enum.Parse<BillType>(rawType, ignoreCase: true)
+        };
         bool hideAmount = !includePurchaseRates && type == BillType.Purchase;
         return new Bill
         {
@@ -225,8 +231,8 @@ public sealed class SqlCipherBillRepository(AppDbContext dbContext) : IBillRepos
 
     private static string ToDbBillType(BillType type) => type switch
     {
-        BillType.GallaIn => "GALLA_IN",
-        BillType.GallaOut => "GALLA_OUT",
+        BillType.MoneyIn => "MONEY_IN",
+        BillType.MoneyOut => "MONEY_OUT",
         _ => type.ToString().ToUpperInvariant()
     };
 }
