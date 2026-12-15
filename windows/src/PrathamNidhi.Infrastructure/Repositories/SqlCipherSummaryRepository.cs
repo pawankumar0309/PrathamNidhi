@@ -52,11 +52,13 @@ public sealed class SqlCipherSummaryRepository(AppDbContext dbContext) : ISummar
         cmd.CommandText = """
             SELECT
               COALESCE(SUM(CASE WHEN BillType IN ('SALE','MONEY_IN','GALLA_IN') THEN CashAmount ELSE 0 END), 0)
-              - COALESCE(SUM(CASE WHEN BillType IN ('PURCHASE','EXPENSE','MONEY_OUT','GALLA_OUT') THEN CashAmount ELSE 0 END), 0),
-              COALESCE(SUM(CASE WHEN BillType = 'SALE' THEN TotalAmount ELSE 0 END), 0),
+              - COALESCE(SUM(CASE WHEN BillType IN ('PURCHASE','EXPENSE','MONEY_OUT','GALLA_OUT','ADJUSTMENT') THEN CashAmount ELSE 0 END), 0),
+              COALESCE(SUM(CASE WHEN BillType = 'SALE' THEN TotalAmount ELSE 0 END), 0)
+              - COALESCE(SUM(CASE WHEN BillType = 'ADJUSTMENT' THEN TotalAmount ELSE 0 END), 0),
               COALESCE(SUM(CASE WHEN BillType = 'PURCHASE' THEN TotalAmount ELSE 0 END), 0),
               COALESCE(SUM(CASE WHEN BillType = 'EXPENSE' THEN TotalAmount ELSE 0 END), 0),
               COALESCE(SUM(CASE WHEN BillType IN ('SALE','MONEY_IN','GALLA_IN') AND PaymentMode = 'UPI' THEN CashAmount ELSE 0 END), 0)
+              - COALESCE(SUM(CASE WHEN BillType = 'ADJUSTMENT' AND PaymentMode = 'UPI' THEN CashAmount ELSE 0 END), 0)
             FROM Bill WHERE IsActive = 1 AND BillDateLocal BETWEEN $from AND $to;
             """;
         cmd.Parameters.AddWithValue("$from", fromDate);

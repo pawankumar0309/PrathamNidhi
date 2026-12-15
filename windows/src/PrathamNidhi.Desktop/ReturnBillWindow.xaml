@@ -1,0 +1,28 @@
+<Window x:Class="PrathamNidhi.Desktop.ReturnBillWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Return / Wapsi"
+        Icon="pack://application:,,,/PrathamNidhi.Desktop;component/Assets/prathamnidhi.ico"
+        Height="360" Width="440" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource AppBgBrush}">
+  <Grid Margin="20">
+    <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderLightBrush}" BorderThickness="1" CornerRadius="12" Padding="20">
+      <StackPanel>
+        <TextBlock x:Name="TxtTitle" FontSize="18" FontWeight="Bold" Foreground="{StaticResource BrandTilakBrush}" Margin="0,0,0,6" />
+        <TextBlock x:Name="TxtBillInfo" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,14" TextWrapping="Wrap" />
+
+        <TextBlock Text="Return Amount (₹)" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+        <TextBox x:Name="TxtReturnAmount" Padding="8,7" Margin="0,4,0,10" FontSize="14" FontWeight="Bold" />
+
+        <TextBlock Text="Reason (Optional, e.g. Damaged / Wapsi)" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+        <TextBox x:Name="TxtReason" Padding="8,7" Margin="0,4,0,14" FontSize="13.5" Text="Item Return / Wapsi" />
+
+        <Button Content="Confirm Return" Padding="14,10" FontWeight="Bold" BorderThickness="0"
+                Background="{StaticResource BrandTilakBrush}" Foreground="{StaticResource SurfaceBrush}"
+                Cursor="Hand" Click="OnConfirmReturnClick" />
+        <TextBlock x:Name="TxtStatus" FontSize="12" Foreground="{StaticResource BrandTilakBrush}" Margin="0,8,0,0" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

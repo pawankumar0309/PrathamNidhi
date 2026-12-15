@@ -171,6 +171,21 @@
             <TextBox x:Name="TxtItem" Padding="8,7" Margin="0,4,0,2" FontSize="13.5" TextChanged="OnItemTextChanged" LostFocus="OnItemLostFocus" />
             <ListBox x:Name="LstItemSuggest" Visibility="Collapsed" MaxHeight="90" Margin="0,0,0,6" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" SelectionChanged="OnItemSuggestPicked" />
 
+            <UniformGrid Columns="3" Margin="0,4,0,8">
+              <StackPanel Margin="0,0,4,0">
+                <TextBlock Text="Qty (Optional)" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}" />
+                <TextBox x:Name="TxtQty" Padding="7,6" Margin="0,3,0,0" FontSize="13" TextChanged="OnRateMathChanged" />
+              </StackPanel>
+              <StackPanel Margin="2,0">
+                <TextBlock Text="Rate ₹ (Optional)" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}" />
+                <TextBox x:Name="TxtRate" Padding="7,6" Margin="0,3,0,0" FontSize="13" TextChanged="OnRateMathChanged" />
+              </StackPanel>
+              <StackPanel Margin="4,0,0,0">
+                <TextBlock Text="Discount ₹ (Opt.)" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}" />
+                <TextBox x:Name="TxtDiscount" Padding="7,6" Margin="0,3,0,0" FontSize="13" TextChanged="OnRateMathChanged" />
+              </StackPanel>
+            </UniformGrid>
+
             <TextBlock x:Name="LblAmount" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
             <TextBox x:Name="TxtAmount" Padding="8,7" Margin="0,4,0,12" FontSize="14" FontWeight="Bold" />
             <Button x:Name="BtnSaveEntry" Padding="16,11" FontWeight="Bold" FontSize="14" BorderThickness="0" Style="{StaticResource HoverBtnStyle}"
@@ -217,6 +232,9 @@
                       <Border Width="6" Background="{Binding AccentBrush}" CornerRadius="8,0,0,8" DockPanel.Dock="Left" />
                       <DockPanel Margin="12,10" LastChildFill="True">
                         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                          <Button Content="Return" Tag="{Binding BillId}" Visibility="{Binding ReturnVisibility}" Padding="8,5" Margin="4,0,0,0" FontWeight="SemiBold" Style="{StaticResource HoverBtnStyle}"
+                                  BorderThickness="1" BorderBrush="{StaticResource BrandPrimaryBorderBrush}" Background="{StaticResource SurfaceBrush}"
+                                  Foreground="{StaticResource BrandTilakBrush}" Click="OnCardReturnClick" />
                           <Button Content="Edit" Tag="{Binding BillId}" Padding="9,5" Margin="4,0,0,0" FontWeight="SemiBold" Style="{StaticResource HoverBtnStyle}"
                                   BorderThickness="1" BorderBrush="{StaticResource BorderLightBrush}" Background="{StaticResource SurfaceBrush}"
                                   Foreground="{StaticResource TextPrimaryBrush}" Click="OnCardEditClick" />

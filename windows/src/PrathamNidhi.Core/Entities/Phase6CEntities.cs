@@ -31,7 +31,9 @@ public sealed record ParsedEntryPreview(
     string ItemName,
     double Quantity,
     string Unit,
-    double TotalAmount);
+    double TotalAmount,
+    double UnitRate = 0,
+    double DiscountAmount = 0);
 
 /// <summary>Intent recognized by the offline Smart AI assistant.</summary>
 public enum AiIntentKind
@@ -42,7 +44,8 @@ public enum AiIntentKind
     OpenReports,
     OpenKhata,
     PrintLastBill,
-    DeleteLastBill
+    DeleteLastBill,
+    RecordReturn
 }
 
 /// <summary>Structured command returned by Smart AI parser.</summary>

@@ -4,7 +4,7 @@ using PrathamNidhi.Core.Enums;
 
 namespace PrathamNidhi.Application.UseCases;
 
-/// <summary>Parses Hinglish/Hindi/English quick entry and Smart AI commands (Hisab query, Jama, UPI/Online, Cash, Udhaar).</summary>
+/// <summary>Parses Hinglish/Hindi/English quick entry and Smart AI commands (Hisab, Jama, Return/Wapsi, Qty/Rate/Discount, UPI, Cash, Udhaar).</summary>
 public static partial class ParseQuickEntryUseCase
 {
     public static SmartAiCommand ParseSmartCommand(string? input)
@@ -15,14 +15,12 @@ public static partial class ParseQuickEntryUseCase
         string lower = input.Trim().ToLowerInvariant();
         if (lower.Contains("print") || lower.Contains("rasid") || lower.Contains("रसीद")) { return new SmartAiCommand(AiIntentKind.PrintLastBill, entry); }
         if (lower.Contains("delete") || lower.Contains("hatao") || lower.Contains("हटा")) { return new SmartAiCommand(AiIntentKind.DeleteLastBill, entry); }
+        if (lower.Contains("return") || lower.Contains("wapsi") || lower.Contains("वापसी")) { return new SmartAiCommand(AiIntentKind.RecordReturn, entry); }
         if (lower.Contains("report")) { return new SmartAiCommand(AiIntentKind.OpenReports, entry); }
         if (lower.Contains("khata") && entry.TotalAmount <= 0) { return new SmartAiCommand(AiIntentKind.OpenKhata, entry); }
 
         bool isHisabQuery = lower.Contains("hisab") || lower.Contains("history") || lower.Contains("kitna");
-        if (isHisabQuery && entry.TotalAmount <= 0)
-        {
-            return new SmartAiCommand(AiIntentKind.CustomerHisab, entry);
-        }
+        if (isHisabQuery && entry.TotalAmount <= 0) { return new SmartAiCommand(AiIntentKind.CustomerHisab, entry); }
 
         bool isJama = lower.Contains("jama") || lower.Contains("de diya") || lower.Contains("diya") || lower.Contains("vasooli")
             || lower.Contains("જમા") || lower.Contains("આપ્યા") || lower.Contains("জমা") || lower.Contains("जमा");
@@ -44,10 +42,32 @@ public static partial class ParseQuickEntryUseCase
         string lower = input.Trim().ToLowerInvariant();
         BillType type = DetectEntryType(lower);
         PaymentMode mode = DetectPaymentMode(lower);
-        double amount = ExtractFirstNumber(lower);
         string? party = ExtractPartyName(input);
         string item = ExtractItemFallback(lower, party);
-        return new ParsedEntryPreview(type, mode, party, item, 1, "pcs", amount);
+
+        double discount = ExtractKeywordAmount(lower, "discount|chhoot|छूट");
+        double rate = ExtractKeywordAmount(lower, "rate|bhav|भाव");
+        double[] numbers = NumberRegex().Matches(lower).Select(m => double.TryParse(m.Value, out double v) ? v : 0).Where(v => v > 0).ToArray();
+
+        double qty = 1;
+        double total = numbers.FirstOrDefault();
+        if (rate > 0 && numbers.Length >= 2)
+        {
+            qty = numbers[0];
+            total = Math.Max(0, (qty * rate) - discount);
+        }
+        else if (discount > 0 && numbers.Length >= 2)
+        {
+            total = Math.Max(0, numbers[0] - discount);
+        }
+
+        return new ParsedEntryPreview(type, mode, party, item, qty, "pcs", total, rate, discount);
+    }
+
+    private static double ExtractKeywordAmount(string lower, string keywords)
+    {
+        Match m = Regex.Match(lower, $@"(\d+(?:\.\d+)?)\s*(?:ke\s*)?(?:{keywords})");
+        return m.Success && double.TryParse(m.Groups[1].Value, out double val) ? val : 0;
     }
 
     private static BillType DetectEntryType(string lower)
@@ -65,12 +85,6 @@ public static partial class ParseQuickEntryUseCase
         return PaymentMode.Cash;
     }
 
-    private static double ExtractFirstNumber(string text)
-    {
-        Match m = NumberRegex().Match(text);
-        return m.Success && double.TryParse(m.Value, out double val) ? val : 0;
-    }
-
     private static string? ExtractPartyName(string raw)
     {
         string[] words = raw.Split(' ', StringSplitOptions.RemoveEmptyEntries);
@@ -79,7 +93,7 @@ public static partial class ParseQuickEntryUseCase
 
     private static string ExtractItemFallback(string lower, string? party)
     {
-        string[] ignore = ["udhaar", "udhar", "credit", "cash", "upi", "online", "gpay", "phonepe", "paytm", "jama", "de", "diya", "kar", "ka", "ne", "hisab", "history", "kitna", "sale", "purchase", "kharid", "kharcha", "expense", "bikri"];
+        string[] ignore = ["udhaar", "udhar", "credit", "cash", "upi", "online", "gpay", "phonepe", "paytm", "jama", "de", "diya", "kar", "ka", "ke", "ne", "rate", "bhav", "discount", "return", "wapsi", "hisab", "history", "kitna", "sale", "purchase", "kharid", "kharcha", "expense", "bikri"];
         foreach (string token in lower.Split(' ', StringSplitOptions.RemoveEmptyEntries))
         {
             if (double.TryParse(token, out _) || ignore.Contains(token)) { continue; }

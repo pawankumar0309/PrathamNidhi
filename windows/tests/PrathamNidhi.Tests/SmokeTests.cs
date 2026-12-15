@@ -80,6 +80,7 @@ public sealed class SmokeTests : IDisposable
                 _ = new CustomerHistoryWindow(db, owner, "Rahul");
                 _ = new ShopProfileWindow(text, _tempDir);
                 _ = new OpeningBalanceWindow(text, db, owner, "2026-12-15");
+                _ = new ReturnBillWindow(db, owner, CreateSampleBill("S-1", BillType.Sale, 500, owner.UserId), "2026-12-15");
             }
             catch (Exception ex) { uiError = ex; }
         });

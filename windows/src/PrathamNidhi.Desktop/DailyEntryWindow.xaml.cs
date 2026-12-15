@@ -19,7 +19,7 @@ using PrathamNidhi.Utils.Text;
 
 namespace PrathamNidhi.Desktop;
 
-public sealed record BillCardItem(string BillId, string TitleLine, string SubLine, string PrintLabel, string DeleteLabel, Brush AccentBrush, Visibility ModifiedVisibility);
+public sealed record BillCardItem(string BillId, string TitleLine, string SubLine, string PrintLabel, string DeleteLabel, Brush AccentBrush, Visibility ModifiedVisibility, Visibility ReturnVisibility);
 
 public partial class DailyEntryWindow : Window
 {
@@ -162,7 +162,7 @@ public partial class DailyEntryWindow : Window
     {
         if (!string.IsNullOrWhiteSpace(TxtAmount.Text)) { return; }
         double? lastRate = await new SqlCipherItemRepository(_db).GetLastRateByNameAsync(TxtItem.Text);
-        if (lastRate is > 0) { TxtAmount.Text = lastRate.Value.ToString("0.##"); }
+        if (lastRate is > 0) { TxtRate.Text = lastRate.Value.ToString("0.##"); }
     }
 
     private void OnWindowKeyDown(object sender, KeyEventArgs e)
@@ -283,6 +283,12 @@ public partial class DailyEntryWindow : Window
             await DeleteBillByIdAsync(_todayBills[0].BillId);
             return;
         }
+        if (cmd.Intent == AiIntentKind.RecordReturn && _todayBills.Count > 0)
+        {
+            new ReturnBillWindow(_db, _user, _todayBills[0], _selectedDate.ToString("yyyy-MM-dd")) { Owner = this }.ShowDialog();
+            await RefreshDashboardAsync();
+            return;
+        }
         if (cmd.Intent == AiIntentKind.OpenReports)
         {
             new ReportsWindow(_text, _db, _user, _backupFolder) { Owner = this }.ShowDialog();
@@ -308,6 +314,9 @@ public partial class DailyEntryWindow : Window
 
         TxtParty.Text = cmd.Entry.PartyName ?? string.Empty;
         TxtItem.Text = cmd.Entry.ItemName;
+        TxtQty.Text = cmd.Entry.Quantity > 1 ? cmd.Entry.Quantity.ToString("0.##") : string.Empty;
+        TxtRate.Text = cmd.Entry.UnitRate > 0 ? cmd.Entry.UnitRate.ToString("0.##") : string.Empty;
+        TxtDiscount.Text = cmd.Entry.DiscountAmount > 0 ? cmd.Entry.DiscountAmount.ToString("0.##") : string.Empty;
         TxtAmount.Text = cmd.Entry.TotalAmount > 0 ? cmd.Entry.TotalAmount.ToString("0.##") : string.Empty;
         CmbEntryType.SelectedIndex = cmd.Entry.EntryType switch { BillType.Purchase => 1, BillType.Expense => 2, _ => 0 };
         CmbPaymentMode.SelectedIndex = cmd.Entry.PaymentMode switch { PaymentMode.Udhaar => 1, PaymentMode.Upi => 2, _ => 0 };
@@ -372,18 +381,39 @@ public partial class DailyEntryWindow : Window
                     TxtParty.Focus();
                     return;
                 }
+                double qty = double.TryParse(TxtQty.Text, out double q) && q > 0 ? q : 1;
                 RecordEntryUseCase useCase = new(new SaveBillUseCase(new SqlCipherBillRepository(_db)),
                     new SqlCipherCustomerRepository(_db), new SqlCipherItemRepository(_db), new SqlCipherActivityLogRepository(_db));
-                await useCase.ExecuteAsync(new RecordEntryRequest(type, mode, TxtParty.Text, TxtItem.Text, 1, "pcs", amount,
+                await useCase.ExecuteAsync(new RecordEntryRequest(type, mode, TxtParty.Text, TxtItem.Text, qty, "pcs", amount,
                     DateTime.Now.ToString("yyyy-MM-dd"), _user.UserId, Environment.MachineName));
                 TxtEntryStatus.Text = _text.Get("entry.saved_ok");
             }
             new WindowsSapiSpeechService().SpeakAsync(TxtEntryStatus.Text);
+            TxtQty.Clear();
+            TxtRate.Clear();
+            TxtDiscount.Clear();
             TxtAmount.Clear();
             _currentPage = 1;
             await RefreshDashboardAsync();
         }
         catch (Exception ex) { TxtEntryStatus.Text = ex.Message; }
+    }
+
+    private async void OnCardReturnClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button btn || btn.Tag is not string billId) { return; }
+        Bill? bill = _todayBills.FirstOrDefault(b => b.BillId == billId);
+        if (bill is null) { return; }
+        new ReturnBillWindow(_db, _user, bill, _selectedDate.ToString("yyyy-MM-dd")) { Owner = this }.ShowDialog();
+        await RefreshDashboardAsync();
+    }
+
+    private void OnRateMathChanged(object sender, TextChangedEventArgs e)
+    {
+        if (!double.TryParse(TxtRate.Text, out double rate) || rate <= 0) { return; }
+        double qty = double.TryParse(TxtQty.Text, out double q) && q > 0 ? q : 1;
+        double disc = double.TryParse(TxtDiscount.Text, out double d) && d > 0 ? d : 0;
+        TxtAmount.Text = Math.Max(0, (qty * rate) - disc).ToString("0.##");
     }
 
     private void OnCardEditClick(object sender, RoutedEventArgs e)
@@ -555,16 +585,17 @@ public partial class DailyEntryWindow : Window
             .Take(PageSize)
             .Select(b =>
             {
-                bool isJama = b.BillNumber.StartsWith("JAM-", StringComparison.Ordinal);
-                Brush accent = isJama ? (Brush)FindResource("SuccessDarkBrush")
-                    : (b.BillType == BillType.Expense ? red : (b.PaymentMode == PaymentMode.Udhaar ? saffron : green));
-                string typeLbl = isJama ? "Jama (Paid)" : (b.BillType switch { BillType.Purchase => _text.Get("entry.type_purchase"), BillType.Expense => _text.Get("entry.type_expense"), _ => _text.Get("entry.type_sale") });
+                bool isJama = b.BillType == BillType.MoneyIn || b.BillNumber.StartsWith("JAM-", StringComparison.Ordinal);
+                bool isReturn = b.BillType == BillType.Adjustment || b.BillNumber.StartsWith("RET-", StringComparison.Ordinal);
+                Brush accent = isReturn ? red : (isJama ? green : (b.BillType == BillType.Expense ? red : (b.PaymentMode == PaymentMode.Udhaar ? saffron : green)));
+                string typeLbl = isReturn ? "Return (Wapsi)" : (isJama ? "Jama (Paid)" : (b.BillType switch { BillType.Purchase => _text.Get("entry.type_purchase"), BillType.Expense => _text.Get("entry.type_expense"), _ => _text.Get("entry.type_sale") }));
                 string modeLbl = isJama ? "Udhaar Recovery" : (b.PaymentMode switch { PaymentMode.Udhaar => _text.Get("entry.mode_udhaar"), PaymentMode.Upi => _text.Get("entry.mode_upi"), _ => _text.Get("entry.mode_cash") });
                 string party = string.IsNullOrWhiteSpace(b.PartyName) ? string.Empty : $"  •  {IndicTransliterator.Transliterate(b.PartyName, _text.CurrentLocale)}";
                 string item = !isJama && b.Items.Count > 0 ? $" ({b.Items[0].ItemNameSpoken})" : string.Empty;
                 string istTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(b.CreatedAtUtc, DateTimeKind.Utc), TimeZoneInfo.FindSystemTimeZoneById("India Standard Time")).ToString("hh:mm tt");
                 Visibility modVis = b.RefBillId == "MODIFIED" ? Visibility.Visible : Visibility.Collapsed;
-                return new BillCardItem(b.BillId, $"{b.BillNumber}  •  ₹ {b.TotalAmount:0.##}{party}", $"{typeLbl} ({modeLbl}){item}  •  {b.BillDateLocal} {istTime}", printLbl, delLbl, accent, modVis);
+                Visibility retVis = !isReturn && !isJama && b.BillType == BillType.Sale ? Visibility.Visible : Visibility.Collapsed;
+                return new BillCardItem(b.BillId, $"{b.BillNumber}  •  ₹ {b.TotalAmount:0.##}{party}", $"{typeLbl} ({modeLbl}){item}  •  {b.BillDateLocal} {istTime}", printLbl, delLbl, accent, modVis, retVis);
             })
             .ToList();
     }

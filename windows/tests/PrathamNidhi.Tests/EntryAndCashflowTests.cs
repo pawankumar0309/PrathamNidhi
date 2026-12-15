@@ -160,6 +160,36 @@ public sealed class EntryAndCashflowTests : IDisposable
         Assert.Equal(100, nextDay.CashInHand);
     }
 
+    [Fact]
+    public async Task QtyRateDiscount_And_PartialReturn_AdjustTotalsProperly()
+    {
+        ParsedEntryPreview rateEntry = ParseQuickEntryUseCase.Parse("100 chai 10 ke rate 100 discount");
+        Assert.Equal(100, rateEntry.Quantity);
+        Assert.Equal(10, rateEntry.UnitRate);
+        Assert.Equal(100, rateEntry.DiscountAmount);
+        Assert.Equal(900, rateEntry.TotalAmount);
+
+        const string key = "Test-PrathamNidhi-Key-2026!";
+        AppDbContext db = new(_dbPath, key);
+        InitDatabaseResult setup = await new InitDatabaseUseCase(new SqlCipherDbInitializer(), new SqlCipherUserRepository(db), new RecoveryKeyService())
+            .ExecuteAsync(_dbPath, key, "Pawan", PinHashHelper.HashPin("1234"), _tempDir, "en");
+        SaveBillUseCase save = new(new SqlCipherBillRepository(db));
+        await save.ExecuteAsync(new Bill
+        {
+            BillNumber = "S-500", BillType = BillType.Sale, PaymentMode = PaymentMode.Cash,
+            TotalAmount = 500, CashAmount = 500, BillDateLocal = "2026-12-15", CreatedByUserId = setup.OwnerUserId, OriginDeviceId = "WIN-01"
+        });
+        await save.ExecuteAsync(new Bill
+        {
+            BillNumber = "RET-200", BillType = BillType.Adjustment, PaymentMode = PaymentMode.Cash,
+            TotalAmount = 200, CashAmount = 200, BillDateLocal = "2026-12-15", CreatedByUserId = setup.OwnerUserId, OriginDeviceId = "WIN-01"
+        });
+        BusinessSummary sum = await new GetBusinessSummaryUseCase(new SqlCipherSummaryRepository(db)).ExecuteAsync("2026-12-15", "2026-12-15", UserRole.Owner);
+        Assert.Equal(300, sum.CashInHand);
+        Assert.Equal(300, sum.TotalSales);
+        Assert.Equal(300, sum.NetProfit);
+    }
+
     public void Dispose()
     {
         SqliteConnection.ClearAllPools();

@@ -22,6 +22,7 @@ public sealed class ReceiptFormatter : IReceiptFormatter
             sb.AppendLine($"{item.ItemNameSpoken} x{item.Quantity} {item.Unit}  = Rs.{item.LineTotal:0.##}");
         }
         sb.AppendLine("--------------------------------");
+        if (bill.DiscountAmount > 0) { sb.AppendLine($"Discount: -Rs.{bill.DiscountAmount:0.##}"); }
         sb.AppendLine($"TOTAL: Rs.{bill.TotalAmount:0.##}");
         sb.AppendLine("   Thank you!");
         return sb.ToString();

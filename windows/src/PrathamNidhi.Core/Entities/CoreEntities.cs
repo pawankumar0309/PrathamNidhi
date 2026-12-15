@@ -44,6 +44,7 @@ public sealed class Bill
     public required string OriginDeviceId { get; init; }
     public DateTime CreatedAtUtc { get; init; } = DateTime.UtcNow;
     public string? PartyName { get; set; }
+    public double DiscountAmount { get; set; }
     public List<BillItem> Items { get; init; } = [];
 }
 
